@@ -3,7 +3,7 @@ const PricingSection = () => (
     <div className="max-w-5xl mx-auto text-center">
       <span className="section-badge mb-6">PREÇO</span>
       <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-3 leading-tight">
-        CRM para o corretor que quer{" "}
+        TECNOLOGIA para o corretor que quer{" "}
         <span className="text-primary">VENDER mais</span>
       </h2>
       <p className="text-muted-foreground text-sm sm:text-base mb-8 max-w-lg mx-auto">
