@@ -9,14 +9,14 @@ import CtaSection from "@/components/CtaSection";
 import FaqSection from "@/components/FaqSection";
 import Sabotagesection from "@/components/Sabotagesection";
 import Forwhosection from "@/components/Forwhosection";
+import Featuresstrategicsection from "@/components/Featuresstrategicsection";
 
 const Index = () => (
   <div className="min-h-screen">
     <Navbar />
     <HeroSection />
-
+    <Featuresstrategicsection />
     <Sabotagesection />
-
     <ComparisonSection />
     <FeaturesSection />
     <PricingSection />

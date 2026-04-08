@@ -15,7 +15,7 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 backdrop-blur-xl bg-background/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
         <a href="#" className="text-xl font-bold tracking-tight">
-          Imovel<span className="text-primary">Pro</span>
+          KEL<span className="text-primary">MOR</span>
         </a>
 
         <div className="hidden md:flex items-center gap-8">
