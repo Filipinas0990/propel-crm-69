@@ -7,20 +7,26 @@ import PricingSection from "@/components/PricingSection";
 import SupportSection from "@/components/SupportSection";
 import CtaSection from "@/components/CtaSection";
 import FaqSection from "@/components/FaqSection";
+import Sabotagesection from "@/components/Sabotagesection";
+import Forwhosection from "@/components/Forwhosection";
 
 const Index = () => (
   <div className="min-h-screen">
     <Navbar />
     <HeroSection />
-    <TestimonialsSection />
+
+    <Sabotagesection />
+
     <ComparisonSection />
     <FeaturesSection />
     <PricingSection />
     <SupportSection />
-    <CtaSection />
+    {/* <CtaSection /> */}
+    <Forwhosection />
+    <TestimonialsSection />
     <FaqSection />
     <footer className="border-t border-border/50 py-8 text-center text-xs text-muted-foreground">
-      © 2026 ImovelPro. Todos os direitos reservados.
+      © 2026 Kelmor. Todos os direitos reservados.
     </footer>
   </div>
 );
