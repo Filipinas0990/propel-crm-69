@@ -25,14 +25,12 @@ const ForWhoSection = () => (
     <section className="py-16 sm:py-24 px-4">
         <div className="max-w-5xl mx-auto">
 
-
             <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-center mb-12 sm:mb-16">
 
-
+                {/* Bloco verde */}
                 <div className="w-full md:w-2/5 rounded-2xl p-8 sm:p-10 bg-primary/10 border border-primary/25 text-left relative overflow-hidden">
                     <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-primary/5 border border-primary/10" />
                     <div className="absolute -bottom-8 -left-8 w-28 h-28 rounded-full bg-primary/5 border border-primary/10" />
-
                     <span className="section-badge mb-5 inline-flex">PARA QUEM É</span>
                     <h2 className="text-2xl sm:text-3xl font-black mb-4 leading-tight">
                         Para quem é o{" "}
@@ -43,9 +41,14 @@ const ForWhoSection = () => (
                     </p>
                 </div>
 
-
-                <div className="hidden md:flex w-full md:w-3/5 items-center justify-center">
-                    <svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-w-sm sm:max-w-md">
+                {/* SVG — visível em TODOS os tamanhos, apenas muda o max-w */}
+                <div className="w-full md:w-3/5 flex items-center justify-center">
+                    <svg
+                        viewBox="0 0 360 220"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="w-full max-w-[280px] sm:max-w-sm md:max-w-md"
+                    >
                         <rect x="60" y="20" width="240" height="160" rx="12" fill="#1a1a1a" stroke="#22c55e" strokeWidth="1.5" opacity="0.8" />
                         <rect x="60" y="20" width="240" height="28" rx="12" fill="#111" />
                         <circle cx="80" cy="34" r="4" fill="#ff5f57" />
@@ -78,21 +81,18 @@ const ForWhoSection = () => (
                 </div>
             </div>
 
-
+            {/* Cards de perfil */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {profiles.map((p) => (
                     <div
                         key={p.title}
                         className="rounded-2xl bg-card border border-border/50 hover:border-primary/40 hover:scale-[1.02] transition-all duration-200 overflow-hidden"
                     >
-
                         <div className="w-full flex items-center justify-center py-8 sm:py-6 bg-primary/8 border-b border-border/40">
                             <div className="w-20 h-20 sm:w-16 sm:h-16 rounded-2xl bg-primary/15 border border-primary/25 flex items-center justify-center text-5xl sm:text-4xl">
                                 {p.icon}
                             </div>
                         </div>
-
-
                         <div className="p-5 text-center sm:text-left">
                             <h3 className="font-bold text-base text-primary mb-2">{p.title}</h3>
                             <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>

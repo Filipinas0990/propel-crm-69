@@ -8,30 +8,37 @@ const problems = [
 ];
 
 const FunnelSVG = () => (
-    <svg viewBox="0 0 220 280" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-w-[200px] sm:max-w-[240px] mx-auto">
-        {/* Cifrões */}
-        <text x="28" y="32" fontSize="22" fill="#22c55e" opacity="0.9">$</text>
-        <text x="90" y="24" fontSize="26" fill="#22c55e">$</text>
-        <text x="155" y="32" fontSize="22" fill="#22c55e" opacity="0.9">$</text>
+    <svg
+        viewBox="0 0 260 340"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full max-w-[220px] sm:max-w-[280px] md:max-w-[320px] mx-auto"
+    >
+        <defs>
+            <linearGradient id="funnelGrad" x1="130" y1="54" x2="130" y2="186" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#22c55e" stopOpacity="0.3" />
+                <stop offset="100%" stopColor="#22c55e" stopOpacity="0" />
+            </linearGradient>
+        </defs>
 
-        {/* Funil — corpo */}
-        <path d="M20 44 L200 44 L140 160 L80 160 Z" fill="#166534" opacity="0.8" />
-        {/* Funil — meio */}
-        <path d="M80 160 L140 160 L125 210 L95 210 Z" fill="#15803d" opacity="0.9" />
-        {/* Funil — gargalo */}
-        <path d="M95 210 L125 210 L115 230 L105 230 Z" fill="#16a34a" />
+        <text x="20" y="38" fontSize="32" fill="#22c55e" opacity="0.85" fontWeight="bold">$</text>
+        <text x="100" y="28" fontSize="38" fill="#22c55e" fontWeight="bold">$</text>
+        <text x="185" y="38" fontSize="32" fill="#22c55e" opacity="0.85" fontWeight="bold">$</text>
 
-        {/* Separadores internos */}
-        <line x1="50" y1="90" x2="170" y2="90" stroke="#22c55e" strokeWidth="1" opacity="0.3" />
-        <line x1="65" y1="128" x2="155" y2="128" stroke="#22c55e" strokeWidth="1" opacity="0.3" />
+        <path d="M10 54 L250 54 L170 186 L90 186 Z" fill="#166534" />
+        <path d="M10 54 L250 54 L170 186 L90 186 Z" fill="url(#funnelGrad)" opacity="0.4" />
+        <path d="M90 186 L170 186 L152 240 L108 240 Z" fill="#15803d" />
+        <path d="M108 240 L152 240 L140 268 L120 268 Z" fill="#16a34a" />
 
-        {/* Bolinha triste */}
-        <circle cx="110" cy="254" r="22" fill="#166534" stroke="#22c55e" strokeWidth="1.5" opacity="0.9" />
-        {/* Olhos */}
-        <circle cx="103" cy="250" r="2.5" fill="#22c55e" />
-        <circle cx="117" cy="250" r="2.5" fill="#22c55e" />
-        {/* Boca triste */}
-        <path d="M103 261 Q110 256 117 261" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" fill="none" />
+        <line x1="38" y1="108" x2="222" y2="108" stroke="#22c55e" strokeWidth="1.2" opacity="0.35" />
+        <line x1="58" y1="154" x2="202" y2="154" stroke="#22c55e" strokeWidth="1.2" opacity="0.35" />
+
+        <circle cx="130" cy="306" r="32" fill="#166534" stroke="#22c55e" strokeWidth="2" opacity="0.95" />
+        <circle cx="119" cy="300" r="4" fill="#22c55e" />
+        <circle cx="141" cy="300" r="4" fill="#22c55e" />
+        <path d="M113 292 Q119 288 125 292" stroke="#22c55e" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+        <path d="M135 292 Q141 288 147 292" stroke="#22c55e" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+        <path d="M117 316 Q130 308 143 316" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" fill="none" />
     </svg>
 );
 
@@ -39,7 +46,6 @@ const SabotageSection = () => (
     <section className="py-16 sm:py-24 px-4 overflow-hidden">
         <div className="max-w-5xl mx-auto">
 
-            {/* Cabeçalho centralizado */}
             <div className="text-center mb-10 sm:mb-14">
                 <span className="section-badge mb-6">ATENÇÃO</span>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-3 leading-tight">
@@ -51,11 +57,10 @@ const SabotageSection = () => (
                 </p>
             </div>
 
-            {/* Layout: lista + funil */}
             <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
 
-                {/* Lista de problemas */}
-                <div className="flex-1 w-full">
+                {/* Lista — sempre primeiro no mobile, esquerda no desktop */}
+                <div className="flex-1 w-full order-1">
                     <ul className="space-y-3 sm:space-y-4">
                         {problems.map((item, i) => (
                             <li
@@ -70,29 +75,15 @@ const SabotageSection = () => (
                         ))}
                     </ul>
 
-                    {/* CTA de ancoragem */}
-                    <div className="mt-6 p-4 rounded-xl bg-primary/5 border border-primary/20 text-center">
-                        <p className="text-sm text-muted-foreground mb-3">
-                            O Kelmor resolve cada um desses problemas.{" "}
-                            <span className="text-primary font-semibold">Hoje mesmo.</span>
-                        </p>
-                        <a
-                            href="#preco"
-                            className="inline-block py-2.5 px-6 rounded-lg bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wide hover:opacity-90 active:scale-95 transition-all"
-                        >
-                            Ver solução →
-                        </a>
-                    </div>
+
                 </div>
 
-                {/* Funil ilustrativo */}
-                <div className="w-full md:w-auto md:shrink-0 flex flex-col items-center gap-4">
+
+                <div className="w-full md:w-[340px] md:shrink-0 order-2 flex flex-col items-center gap-3">
                     <FunnelSVG />
-                    <div className="text-center">
-                        <p className="text-xs text-muted-foreground/60 italic max-w-[180px]">
-                            Dinheiro entrando, mas escapando pelo funil quebrado
-                        </p>
-                    </div>
+                    <p className="text-xs text-muted-foreground/60 italic text-center max-w-[200px]">
+                        Dinheiro entrando, mas escapando pelo funil quebrado
+                    </p>
                 </div>
 
             </div>

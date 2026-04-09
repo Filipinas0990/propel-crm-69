@@ -10,7 +10,8 @@ import FaqSection from "@/components/FaqSection";
 import Sabotagesection from "@/components/Sabotagesection";
 import Forwhosection from "@/components/Forwhosection";
 import Featuresstrategicsection from "@/components/Featuresstrategicsection";
-
+import ShowcaseSection from "@/components/Showcasesection";
+import PhoneFeatureSection from "@/components/Phonefeaturesection";
 const Index = () => (
   <div className="min-h-screen">
     <Navbar />
@@ -18,12 +19,19 @@ const Index = () => (
     <Featuresstrategicsection />
     <Sabotagesection />
     <ComparisonSection />
+    <ShowcaseSection />
+
+
+
+
     <FeaturesSection />
-    <PricingSection />
-    <SupportSection />
+
+    {/*<SupportSection />/*}
     {/* <CtaSection /> */}
     <Forwhosection />
-    <TestimonialsSection />
+    <PhoneFeatureSection />
+
+    {/* <TestimonialsSection /> */}
     <FaqSection />
     <footer className="border-t border-border/50 py-8 text-center text-xs text-muted-foreground">
       © 2026 Kelmor. Todos os direitos reservados.

@@ -82,32 +82,11 @@ const FeaturesSection = () => (
         Feito para corretores que querem{" "}
         <span className="text-primary">resultado</span>
       </h2>
-      <p className="text-muted-foreground text-sm sm:text-base mb-10 sm:mb-14 max-w-lg mx-auto">
-        Você só preenche suas informações e começa a usar. Sem aprender sistemas complexos.
-      </p>
 
-      {/* Grid principal */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-14 sm:mb-20">
-        {features.map((f) => (
-          <div
-            key={f.title}
-            className={`rounded-2xl p-5 sm:p-6 text-left border ${f.color} bg-card hover:scale-[1.02] transition-transform duration-200`}
-          >
-            <div className="flex items-start justify-between mb-4">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-secondary flex items-center justify-center text-xl shrink-0">
-                {f.icon}
-              </div>
-              <span className={`text-[10px] font-bold tracking-widest px-2 py-0.5 rounded-full border ${f.color}`}>
-                {f.tag}
-              </span>
-            </div>
-            <h3 className="font-bold text-sm sm:text-base mb-2">{f.title}</h3>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
-          </div>
-        ))}
-      </div>
 
-      {/* Bloco WhatsApp */}
+
+
+
       <div className="relative rounded-2xl overflow-hidden border border-primary/20 bg-card">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary/0 via-primary to-primary/0" />
 
@@ -136,7 +115,7 @@ const FeaturesSection = () => (
               </div>
             ))}
 
-            {/* Card CTA — WhatsApp */}
+
             <div className="rounded-xl p-4 sm:p-5 bg-primary/10 border border-primary/30 flex flex-col justify-between sm:col-span-2 lg:col-span-1">
               <p className="text-sm font-bold text-primary mb-2">
                 Pronto para fechar mais com menos esforço?
