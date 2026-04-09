@@ -68,6 +68,13 @@ const cards = [
     },
 ];
 
+const cargos = [
+    { valor: "Corretor", emoji: "🏠", label: "Corretor" },
+    { valor: "Corretor Autônomo", emoji: "🧑‍💼", label: "Corretor Autônomo" },
+    { valor: "Gerente de Vendas", emoji: "📊", label: "Gerente de Vendas" },
+    { valor: "Dono de Imobiliária", emoji: "🏢", label: "Dono de Imobiliária" },
+];
+
 // ─── Modal de Agendamento ────────────────────────────────────────────────────
 
 const LeadFormModal = ({
@@ -84,7 +91,7 @@ const LeadFormModal = ({
         nome: "",
         whatsapp: "",
         email: "",
-        instagram: "",
+        cargo: "",
     });
 
     if (!isOpen) return null;
@@ -96,7 +103,7 @@ const LeadFormModal = ({
     const handleClose = () => {
         setStep(1);
         setSuccess(false);
-        setForm({ nome: "", whatsapp: "", email: "", instagram: "" });
+        setForm({ nome: "", whatsapp: "", email: "", cargo: "" });
         onClose();
     };
 
@@ -110,115 +117,56 @@ const LeadFormModal = ({
     return (
         <div
             style={{
-                position: "fixed",
-                inset: 0,
-                background: "rgba(0,0,0,0.7)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                zIndex: 1000,
-                padding: "1rem",
+                position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                zIndex: 1000, padding: "1rem",
             }}
             onClick={(e) => e.target === e.currentTarget && handleClose()}
         >
-            <div
-                style={{
-                    background: "#fff",
-                    borderRadius: 20,
-                    padding: "2rem",
-                    width: "100%",
-                    maxWidth: 420,
-                    position: "relative",
-                }}
-            >
+            <div style={{ background: "#fff", borderRadius: 20, padding: "2rem", width: "100%", maxWidth: 420, position: "relative" }}>
                 <button
                     onClick={handleClose}
                     style={{
-                        position: "absolute",
-                        top: 16,
-                        right: 16,
-                        background: "#f1f1f1",
-                        border: "none",
-                        borderRadius: "50%",
-                        width: 32,
-                        height: 32,
-                        fontSize: 18,
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: "#666",
+                        position: "absolute", top: 16, right: 16,
+                        background: "#f1f1f1", border: "none", borderRadius: "50%",
+                        width: 32, height: 32, fontSize: 18, cursor: "pointer",
+                        display: "flex", alignItems: "center", justifyContent: "center", color: "#666",
                     }}
-                >
-                    ×
-                </button>
+                >×</button>
 
                 {success ? (
                     <div style={{ textAlign: "center", padding: "1rem 0" }}>
                         <div style={{ fontSize: 48, marginBottom: 12 }}>🎉</div>
-                        <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 8, color: "#111" }}>
-                            Demonstração agendada!
-                        </h2>
-                        <p style={{ color: "#666", marginBottom: 24 }}>
-                            Entraremos em contato em breve pelo WhatsApp.
-                        </p>
+                        <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 8, color: "#111" }}>Demonstração agendada!</h2>
+                        <p style={{ color: "#666", marginBottom: 24 }}>Entraremos em contato em breve pelo WhatsApp.</p>
                         <button onClick={handleClose} style={btnStyle}>Fechar</button>
                     </div>
                 ) : (
                     <>
-                        <div
-                            style={{
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                gap: 8,
-                                marginBottom: 8,
-                            }}
-                        >
+                        {/* Indicador de passos */}
+                        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, marginBottom: 8 }}>
                             {[1, 2, 3].map((n) => (
                                 <div key={n} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                                    <div
-                                        style={{
-                                            width: 32,
-                                            height: 32,
-                                            borderRadius: "50%",
-                                            display: "flex",
-                                            alignItems: "center",
-                                            justifyContent: "center",
-                                            fontSize: 14,
-                                            fontWeight: 600,
-                                            background: step >= n ? "#22c55e" : "#eee",
-                                            color: step >= n ? "#fff" : "#999",
-                                            transition: "all 0.2s",
-                                        }}
-                                    >
-                                        {n}
-                                    </div>
-                                    {n < 3 && (
-                                        <div
-                                            style={{
-                                                width: 24,
-                                                height: 2,
-                                                background: step > n ? "#22c55e" : "#eee",
-                                                transition: "all 0.2s",
-                                            }}
-                                        />
-                                    )}
+                                    <div style={{
+                                        width: 32, height: 32, borderRadius: "50%",
+                                        display: "flex", alignItems: "center", justifyContent: "center",
+                                        fontSize: 14, fontWeight: 600,
+                                        background: step >= n ? "#22c55e" : "#eee",
+                                        color: step >= n ? "#fff" : "#999",
+                                        transition: "all 0.2s",
+                                    }}>{n}</div>
+                                    {n < 3 && <div style={{ width: 24, height: 2, background: step > n ? "#22c55e" : "#eee", transition: "all 0.2s" }} />}
                                 </div>
                             ))}
                         </div>
 
                         <p style={{ textAlign: "center", color: "#999", fontSize: 13, marginBottom: 4 }}>
-                            Passo {step} de 3 —{" "}
-                            {step === 1 ? "Dados" : step === 2 ? "Contato" : "Confirmação"}
+                            Passo {step} de 3 — {step === 1 ? "Dados" : step === 2 ? "Contato" : "Confirmação"}
                         </p>
-                        <h2 style={{ textAlign: "center", fontSize: 22, fontWeight: 700, marginBottom: 4, color: "#111" }}>
-                            Preencha seus dados
-                        </h2>
-                        <p style={{ textAlign: "center", color: "#888", fontSize: 14, marginBottom: 24 }}>
-                            Para garantir sua vaga na demonstração
-                        </p>
+                        <h2 style={{ textAlign: "center", fontSize: 22, fontWeight: 700, marginBottom: 4, color: "#111" }}>Preencha seus dados</h2>
+                        <p style={{ textAlign: "center", color: "#888", fontSize: 14, marginBottom: 24 }}>Para garantir sua vaga na demonstração</p>
 
+                        {/* Passo 1 */}
                         {step === 1 && (
                             <>
                                 <label style={labelStyle}>Nome completo</label>
@@ -231,19 +179,48 @@ const LeadFormModal = ({
                             </>
                         )}
 
+                        {/* Passo 2 */}
                         {step === 2 && (
                             <>
                                 <label style={labelStyle}>Email</label>
                                 <input name="email" placeholder="seuemail@gmail.com" value={form.email} onChange={handleChange} style={inputStyle} />
-                                <label style={labelStyle}>Instagram (opcional)</label>
-                                <input name="instagram" placeholder="@seuinstagram" value={form.instagram} onChange={handleChange} style={inputStyle} />
-                                <button onClick={() => form.email && setStep(3)} style={{ ...btnStyle, opacity: form.email ? 1 : 0.5 }}>
+
+                                <label style={labelStyle}>Qual cargo você ocupa?</label>
+                                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 16 }}>
+                                    {cargos.map(({ valor, emoji, label }) => (
+                                        <button
+                                            key={valor}
+                                            onClick={() => setForm({ ...form, cargo: valor })}
+                                            style={{
+                                                padding: "12px 8px",
+                                                border: form.cargo === valor ? "2px solid #22c55e" : "2px solid #eee",
+                                                borderRadius: 12,
+                                                background: form.cargo === valor ? "#f0fdf4" : "#fafafa",
+                                                cursor: "pointer",
+                                                textAlign: "center",
+                                                transition: "all 0.15s",
+                                                display: "flex",
+                                                flexDirection: "column",
+                                                alignItems: "center",
+                                                gap: 6,
+                                            }}
+                                        >
+                                            <span style={{ fontSize: 24 }}>{emoji}</span>
+                                            <span style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.3, color: form.cargo === valor ? "#16a34a" : "#555" }}>
+                                                {label}
+                                            </span>
+                                        </button>
+                                    ))}
+                                </div>
+
+                                <button onClick={() => form.email && form.cargo && setStep(3)} style={{ ...btnStyle, opacity: form.email && form.cargo ? 1 : 0.5 }}>
                                     Continuar →
                                 </button>
                                 <button onClick={() => setStep(1)} style={backBtnStyle}>← Voltar</button>
                             </>
                         )}
 
+                        {/* Passo 3 */}
                         {step === 3 && (
                             <>
                                 <div style={{ background: "#f9f9f9", borderRadius: 12, padding: "1rem", marginBottom: 16, fontSize: 14 }}>
@@ -251,7 +228,7 @@ const LeadFormModal = ({
                                         { label: "Nome", value: form.nome },
                                         { label: "WhatsApp", value: form.whatsapp },
                                         { label: "Email", value: form.email },
-                                        { label: "Instagram", value: form.instagram || "—" },
+                                        { label: "Cargo", value: form.cargo },
                                     ].map(({ label, value }) => (
                                         <div key={label} style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", borderBottom: "1px solid #eee" }}>
                                             <span style={{ color: "#888" }}>{label}</span>
@@ -275,47 +252,25 @@ const LeadFormModal = ({
 // ─── Estilos ─────────────────────────────────────────────────────────────────
 
 const inputStyle: React.CSSProperties = {
-    width: "100%",
-    padding: "12px 16px",
-    marginBottom: 16,
-    border: "1.5px solid #e5e5e5",
-    borderRadius: 10,
-    fontSize: 15,
-    boxSizing: "border-box",
-    outline: "none",
-    color: "#111",
+    width: "100%", padding: "12px 16px", marginBottom: 16,
+    border: "1.5px solid #e5e5e5", borderRadius: 10,
+    fontSize: 15, boxSizing: "border-box", outline: "none", color: "#111",
 };
 
 const labelStyle: React.CSSProperties = {
-    display: "block",
-    fontSize: 13,
-    fontWeight: 500,
-    color: "#444",
-    marginBottom: 6,
+    display: "block", fontSize: 13, fontWeight: 500, color: "#444", marginBottom: 8,
 };
 
 const btnStyle: React.CSSProperties = {
-    width: "100%",
-    padding: "14px",
+    width: "100%", padding: "14px",
     background: "linear-gradient(135deg, #22c55e, #16a34a)",
-    color: "#fff",
-    border: "none",
-    borderRadius: 10,
-    fontSize: 15,
-    fontWeight: 600,
-    cursor: "pointer",
-    marginBottom: 8,
+    color: "#fff", border: "none", borderRadius: 10,
+    fontSize: 15, fontWeight: 600, cursor: "pointer", marginBottom: 8,
 };
 
 const backBtnStyle: React.CSSProperties = {
-    width: "100%",
-    padding: "10px",
-    background: "transparent",
-    color: "#888",
-    border: "none",
-    borderRadius: 10,
-    fontSize: 14,
-    cursor: "pointer",
+    width: "100%", padding: "10px", background: "transparent",
+    color: "#888", border: "none", borderRadius: 10, fontSize: 14, cursor: "pointer",
 };
 
 // ─── Phone Mock ───────────────────────────────────────────────────────────────
@@ -327,11 +282,8 @@ const PhoneMock = () => (
         0%, 100% { transform: translateY(0px); }
         50%       { transform: translateY(-18px); }
       }
-      .phone-float {
-        animation: phoneFloat 3s ease-in-out infinite;
-      }
+      .phone-float { animation: phoneFloat 3s ease-in-out infinite; }
     `}</style>
-
         <div className="phone-float relative">
             <div className="relative w-[160px] sm:w-[180px] mx-auto">
                 <svg viewBox="0 0 180 340" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full drop-shadow-2xl">
@@ -381,7 +333,6 @@ const PhoneFeatureSection = () => {
         <>
             <section className="py-16 sm:py-24 px-4 overflow-hidden">
                 <div className="max-w-6xl mx-auto">
-
                     <div className="text-center mb-10 sm:mb-14">
                         <span className="section-badge mb-6">AUTOMAÇÃO</span>
                         <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-3 leading-tight">
@@ -394,7 +345,6 @@ const PhoneFeatureSection = () => {
                     </div>
 
                     <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
-
                         <div className="w-full lg:w-auto lg:shrink-0 flex justify-center order-1 lg:order-2">
                             <PhoneMock />
                         </div>
@@ -402,10 +352,7 @@ const PhoneFeatureSection = () => {
                         <div className="flex-1 w-full order-2 lg:order-1">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {cards.map((card) => (
-                                    <div
-                                        key={card.title}
-                                        className="rounded-2xl p-5 sm:p-6 bg-card border border-border/50 hover:border-primary/40 hover:scale-[1.02] transition-all duration-200 text-left"
-                                    >
+                                    <div key={card.title} className="rounded-2xl p-5 sm:p-6 bg-card border border-border/50 hover:border-primary/40 hover:scale-[1.02] transition-all duration-200 text-left">
                                         <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-4">
                                             {card.icon}
                                         </div>
@@ -422,31 +369,22 @@ const PhoneFeatureSection = () => {
                                 ))}
                             </div>
 
-                            {/* ── Botão de agendamento ── */}
                             <div className="flex justify-center mt-8">
                                 <button
                                     onClick={() => setModalOpen(true)}
                                     style={{
-                                        display: "inline-flex",
-                                        alignItems: "center",
-                                        gap: 10,
+                                        display: "inline-flex", alignItems: "center", gap: 10,
                                         padding: "16px 36px",
                                         background: "linear-gradient(135deg, #22c55e, #16a34a)",
-                                        color: "#fff",
-                                        border: "none",
-                                        borderRadius: 12,
-                                        fontSize: 16,
-                                        fontWeight: 700,
-                                        cursor: "pointer",
-                                        boxShadow: "0 0 32px rgba(34,197,94,0.35)",
-                                        letterSpacing: "0.02em",
+                                        color: "#fff", border: "none", borderRadius: 12,
+                                        fontSize: 16, fontWeight: 700, cursor: "pointer",
+                                        boxShadow: "0 0 32px rgba(34,197,94,0.35)", letterSpacing: "0.02em",
                                     }}
                                 >
                                     📅 Agendar demonstração gratuita
                                 </button>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </section>
