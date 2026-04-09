@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { supabase } from "../lib/supabaseClient";
 
 const navLinks = [
   { label: "Depoimentos", href: "#depoimentos" },
@@ -8,48 +9,245 @@ const navLinks = [
   { label: "FAQ", href: "#faq" },
 ];
 
-const Navbar = () => {
-  const [open, setOpen] = useState(false);
+// ─── Modal de Agendamento ────────────────────────────────────────────────────
+
+const LeadFormModal = ({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) => {
+  const [step, setStep] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [form, setForm] = useState({
+    nome: "",
+    whatsapp: "",
+    email: "",
+    instagram: "",
+  });
+
+  if (!isOpen) return null;
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleClose = () => {
+    setStep(1);
+    setSuccess(false);
+    setForm({ nome: "", whatsapp: "", email: "", instagram: "" });
+    onClose();
+  };
+
+  const handleSubmit = async () => {
+    setLoading(true);
+    const { error } = await supabase.from("leads").insert([form]);
+    setLoading(false);
+    if (!error) setSuccess(true);
+  };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 backdrop-blur-xl bg-background/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
-        <a href="#" className="text-xl font-bold tracking-tight">
-          KEL<span className="text-primary">MOR</span>
-        </a>
-
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              {l.label}
-            </a>
-          ))}
-        </div>
-
-        <a href="#preco" className="hidden md:inline-flex items-center px-5 py-2 rounded-lg border border-primary text-primary text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-all">
-          Começar Agora
-        </a>
-
-        <button onClick={() => setOpen(!open)} className="md:hidden text-foreground" aria-label="Menu">
-          <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-            {open ? <path d="M6 18L18 6M6 6l12 12" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
-          </svg>
+    <div
+      style={{
+        position: "fixed",
+        inset: 0,
+        background: "rgba(0,0,0,0.7)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        zIndex: 9999,
+        padding: "1rem",
+      }}
+      onClick={(e) => e.target === e.currentTarget && handleClose()}
+    >
+      <div
+        style={{
+          background: "#fff",
+          borderRadius: 20,
+          padding: "2rem",
+          width: "100%",
+          maxWidth: 420,
+          position: "relative",
+        }}
+      >
+        <button
+          onClick={handleClose}
+          style={{
+            position: "absolute", top: 16, right: 16,
+            background: "#f1f1f1", border: "none", borderRadius: "50%",
+            width: 32, height: 32, fontSize: 18, cursor: "pointer",
+            display: "flex", alignItems: "center", justifyContent: "center", color: "#666",
+          }}
+        >
+          ×
         </button>
-      </div>
 
-      {open && (
-        <div className="md:hidden border-t border-border/50 bg-background/95 backdrop-blur-xl px-4 pb-4 pt-2 space-y-3">
-          {navLinks.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block text-sm text-muted-foreground hover:text-foreground py-1">
-              {l.label}
-            </a>
-          ))}
-          <a href="#preco" className="block text-center px-5 py-2 rounded-lg border border-primary text-primary text-sm font-semibold">
-            Começar Agora
+        {success ? (
+          <div style={{ textAlign: "center", padding: "1rem 0" }}>
+            <div style={{ fontSize: 48, marginBottom: 12 }}>🎉</div>
+            <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 8, color: "#111" }}>
+              Demonstração agendada!
+            </h2>
+            <p style={{ color: "#666", marginBottom: 24 }}>
+              Entraremos em contato em breve pelo WhatsApp.
+            </p>
+            <button onClick={handleClose} style={btnStyle}>Fechar</button>
+          </div>
+        ) : (
+          <>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, marginBottom: 8 }}>
+              {[1, 2, 3].map((n) => (
+                <div key={n} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <div
+                    style={{
+                      width: 32, height: 32, borderRadius: "50%",
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      fontSize: 14, fontWeight: 600,
+                      background: step >= n ? "#22c55e" : "#eee",
+                      color: step >= n ? "#fff" : "#999",
+                      transition: "all 0.2s",
+                    }}
+                  >
+                    {n}
+                  </div>
+                  {n < 3 && (
+                    <div style={{ width: 24, height: 2, background: step > n ? "#22c55e" : "#eee", transition: "all 0.2s" }} />
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <p style={{ textAlign: "center", color: "#999", fontSize: 13, marginBottom: 4 }}>
+              Passo {step} de 3 — {step === 1 ? "Dados" : step === 2 ? "Contato" : "Confirmação"}
+            </p>
+            <h2 style={{ textAlign: "center", fontSize: 22, fontWeight: 700, marginBottom: 4, color: "#111" }}>
+              Preencha seus dados
+            </h2>
+            <p style={{ textAlign: "center", color: "#888", fontSize: 14, marginBottom: 24 }}>
+              Para garantir sua vaga na demonstração
+            </p>
+
+            {step === 1 && (
+              <>
+                <label style={labelStyle}>Nome completo</label>
+                <input name="nome" placeholder="Ex: João Silva" value={form.nome} onChange={handleChange} style={inputStyle} />
+                <label style={labelStyle}>WhatsApp</label>
+                <input name="whatsapp" placeholder="(64) 99999-9999" value={form.whatsapp} onChange={handleChange} style={inputStyle} />
+                <button onClick={() => form.nome && form.whatsapp && setStep(2)} style={{ ...btnStyle, opacity: form.nome && form.whatsapp ? 1 : 0.5 }}>
+                  Continuar →
+                </button>
+              </>
+            )}
+
+            {step === 2 && (
+              <>
+                <label style={labelStyle}>Email</label>
+                <input name="email" placeholder="seuemail@gmail.com" value={form.email} onChange={handleChange} style={inputStyle} />
+                <label style={labelStyle}>Instagram (opcional)</label>
+                <input name="instagram" placeholder="@seuinstagram" value={form.instagram} onChange={handleChange} style={inputStyle} />
+                <button onClick={() => form.email && setStep(3)} style={{ ...btnStyle, opacity: form.email ? 1 : 0.5 }}>
+                  Continuar →
+                </button>
+                <button onClick={() => setStep(1)} style={backBtnStyle}>← Voltar</button>
+              </>
+            )}
+
+            {step === 3 && (
+              <>
+                <div style={{ background: "#f9f9f9", borderRadius: 12, padding: "1rem", marginBottom: 16, fontSize: 14 }}>
+                  {[
+                    { label: "Nome", value: form.nome },
+                    { label: "WhatsApp", value: form.whatsapp },
+                    { label: "Email", value: form.email },
+                    { label: "Instagram", value: form.instagram || "—" },
+                  ].map(({ label, value }) => (
+                    <div key={label} style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", borderBottom: "1px solid #eee" }}>
+                      <span style={{ color: "#888" }}>{label}</span>
+                      <span style={{ color: "#111", fontWeight: 500 }}>{value}</span>
+                    </div>
+                  ))}
+                </div>
+                <button onClick={handleSubmit} disabled={loading} style={btnStyle}>
+                  {loading ? "Enviando..." : "✓ Confirmar agendamento"}
+                </button>
+                <button onClick={() => setStep(2)} style={backBtnStyle}>← Voltar</button>
+              </>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+};
+
+// ─── Estilos ─────────────────────────────────────────────────────────────────
+
+const inputStyle: React.CSSProperties = {
+  width: "100%", padding: "12px 16px", marginBottom: 16,
+  border: "1.5px solid #e5e5e5", borderRadius: 10,
+  fontSize: 15, boxSizing: "border-box", outline: "none", color: "#111",
+};
+
+const labelStyle: React.CSSProperties = {
+  display: "block", fontSize: 13, fontWeight: 500, color: "#444", marginBottom: 6,
+};
+
+const btnStyle: React.CSSProperties = {
+  width: "100%", padding: "14px",
+  background: "linear-gradient(135deg, #22c55e, #16a34a)",
+  color: "#fff", border: "none", borderRadius: 10,
+  fontSize: 15, fontWeight: 600, cursor: "pointer", marginBottom: 8,
+};
+
+const backBtnStyle: React.CSSProperties = {
+  width: "100%", padding: "10px", background: "transparent",
+  color: "#888", border: "none", borderRadius: 10, fontSize: 14, cursor: "pointer",
+};
+
+// ─── Navbar ───────────────────────────────────────────────────────────────────
+
+const Navbar = () => {
+  const [modalOpen, setModalOpen] = useState(false);
+
+  return (
+    <>
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 backdrop-blur-xl bg-background/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+
+          {/* Logo */}
+          <a href="#" className="text-xl font-bold tracking-tight">
+            KEL<span className="text-primary">MOR</span>
           </a>
+
+          {/* Links — só no desktop */}
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+
+          <button
+            onClick={() => setModalOpen(true)}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-primary text-primary text-sm font-semibold hover:bg-primary hover:text-primary-foreground transition-all whitespace-nowrap"
+          >
+
+            <span className="md:hidden">📅 DEMOSTRAÇÂO</span>
+            <span className="hidden md:inline">📅 DEMOSTRAÇÂO</span>
+          </button>
+
         </div>
-      )}
-    </nav>
+      </nav>
+
+      <LeadFormModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+    </>
   );
 };
 

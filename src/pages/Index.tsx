@@ -19,17 +19,14 @@ const Index = () => (
     <Featuresstrategicsection />
     <Sabotagesection />
     <ComparisonSection />
+    <FeaturesSection />
+    {/*<SupportSection />/*}
+{/* <CtaSection /> */}
+
     <ShowcaseSection />
 
-
-
-
-    <FeaturesSection />
-
-    {/*<SupportSection />/*}
-    {/* <CtaSection /> */}
-    <Forwhosection />
     <PhoneFeatureSection />
+    <Forwhosection />
 
     {/* <TestimonialsSection /> */}
     <FaqSection />

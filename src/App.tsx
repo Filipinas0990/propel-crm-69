@@ -8,6 +8,8 @@ import NotFound from "./pages/NotFound.tsx";
 
 import Sabotagesection from "@/components/Sabotagesection.tsx";
 
+import Admin from "@/pages/admin.tsx";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -20,6 +22,7 @@ const App = () => (
 
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/admin" element={<Admin />} />
 
           <Route path="*" element={<NotFound />} />
 
