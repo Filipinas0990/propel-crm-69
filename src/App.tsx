@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import Metrics from "@/pages/metrics.tsx";
+
 
 import Sabotagesection from "@/components/Sabotagesection.tsx";
 
@@ -20,9 +22,12 @@ const App = () => (
 
       <BrowserRouter>
 
+
+
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/metrics" element={<Metrics />} />
 
           <Route path="*" element={<NotFound />} />
 

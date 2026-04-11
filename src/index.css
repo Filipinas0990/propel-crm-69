@@ -6,38 +6,43 @@
 
 @layer base {
   :root {
-    --background: 150 20% 6%;
+    --background: 225 30% 5%;
     --foreground: 0 0% 100%;
 
-    --card: 150 15% 9%;
+    --card: 221 20% 11%;
     --card-foreground: 0 0% 100%;
 
-    --popover: 150 15% 9%;
+    --popover: 221 20% 11%;
     --popover-foreground: 0 0% 100%;
 
-    --primary: 152 100% 45%;
-    --primary-foreground: 150 20% 6%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 150 10% 14%;
+    --secondary: 221 15% 16%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 150 8% 16%;
-    --muted-foreground: 150 5% 55%;
+    --muted: 221 12% 18%;
+    --muted-foreground: 221 8% 58%;
 
-    --accent: 152 100% 45%;
-    --accent-foreground: 150 20% 6%;
+    --accent: 221 83% 53%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 152 40% 18%;
-    --input: 150 10% 14%;
-    --ring: 152 100% 45%;
+    --border: 221 40% 20%;
+    --input: 221 15% 16%;
+    --ring: 221 83% 53%;
 
     --radius: 0.75rem;
 
-    --gradient-radial: radial-gradient(ellipse at top center, hsl(152 100% 45% / 0.08) 0%, transparent 60%);
-    --gradient-card: linear-gradient(180deg, hsl(150 15% 11%) 0%, hsl(150 15% 8%) 100%);
+    /* Efeito esfera/planeta: glow azul central + anel na base */
+    --gradient-radial:
+      radial-gradient(ellipse 60% 40% at 50% 38%, hsl(221 83% 53% / 0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 100% 18% at 50% 72%, hsl(221 83% 65% / 0.22) 0%, transparent 60%),
+      radial-gradient(ellipse 140% 8% at 50% 74%, hsl(221 83% 70% / 0.10) 0%, transparent 55%);
+
+    --gradient-card: linear-gradient(180deg, hsl(221 20% 13%) 0%, hsl(221 20% 10%) 100%);
   }
 }
 
@@ -49,12 +54,35 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Inter', sans-serif;
+    /* Estrelinhas via background-image com pontos brancos aleatórios */
+    background-image:
+      radial-gradient(1px 1px at 15% 12%, rgba(255, 255, 255, 0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 72% 8%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 38% 22%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 18%, rgba(255, 255, 255, 0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 35%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 5%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 42%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 48%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 30%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 60%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 55%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 45% 15%, rgba(255, 255, 255, 0.7) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 3% 20%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 97% 28%, rgba(255, 255, 255, 0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 50%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 33% 10%, rgba(255, 255, 255, 0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 78% 38%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 68%, rgba(255, 255, 255, 0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 72%, rgba(255, 255, 255, 0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 70%, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+    background-color: hsl(var(--background));
   }
 }
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-emerald-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-400;
   }
 
   .glow-border {
