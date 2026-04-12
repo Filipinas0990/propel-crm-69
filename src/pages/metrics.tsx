@@ -1,16 +1,21 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
+import { AdminLayout } from "./Adminlayout";
 import type { Session } from "@supabase/supabase-js";
+import {
+    LineChart, Line, BarChart, Bar, PieChart, Pie, Cell,
+    XAxis, YAxis, CartesianGrid, Tooltip, Legend,
+    ResponsiveContainer,
+} from "recharts";
 
 interface Lead {
     id: string;
-    nome: string;
     cargo: string;
     status: string;
     created_at: string;
 }
 
-// ─── Utilitários ──────────────────────────────────────────────────────────────
+// ─── Utils ────────────────────────────────────────────────────────────────────
 
 const pct = (parte: number, total: number) =>
     total === 0 ? 0 : Math.round((parte / total) * 100);
@@ -21,7 +26,17 @@ const filterByDays = (leads: Lead[], dias: number) => {
     return leads.filter((l) => new Date(l.created_at) >= limite);
 };
 
-const diasOpcoes = [3, 5, 7, 15, 30];
+const diasOpcoes = [7, 15, 30];
+
+const STATUS_CORES: Record<string, string> = {
+    Novo: "#3b82f6",
+    Qualificado: "#22c55e",
+    "Em contato": "#f59e0b",
+    Ruim: "#ef4444",
+    Arquivado: "#6b7280",
+};
+
+const CARGO_CORES = ["#22c55e", "#3b82f6", "#f59e0b", "#a855f7"];
 
 const cargoEmoji: Record<string, string> = {
     "Corretor": "🏠",
@@ -30,343 +45,312 @@ const cargoEmoji: Record<string, string> = {
     "Dono de Imobiliária": "🏢",
 };
 
-// ─── Mini gráfico de barras ───────────────────────────────────────────────────
+// ─── Tooltip customizado ──────────────────────────────────────────────────────
 
-const BarChart = ({ leads, dias }: { leads: Lead[]; dias: number }) => {
-    const buckets: { label: string; count: number }[] = [];
-    const hoje = new Date();
-
-    if (dias <= 7) {
-        // por dia
-        for (let i = dias - 1; i >= 0; i--) {
-            const d = new Date(hoje);
-            d.setDate(d.getDate() - i);
-            const label = d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
-            const count = leads.filter((l) => {
-                const ld = new Date(l.created_at);
-                return ld.toDateString() === d.toDateString();
-            }).length;
-            buckets.push({ label, count });
-        }
-    } else {
-        // por semana
-        const semanas = Math.ceil(dias / 7);
-        for (let i = semanas - 1; i >= 0; i--) {
-            const fim = new Date(hoje);
-            fim.setDate(fim.getDate() - i * 7);
-            const ini = new Date(fim);
-            ini.setDate(ini.getDate() - 6);
-            const label = `${ini.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}`;
-            const count = leads.filter((l) => {
-                const ld = new Date(l.created_at);
-                return ld >= ini && ld <= fim;
-            }).length;
-            buckets.push({ label, count });
-        }
-    }
-
-    const maxVal = Math.max(...buckets.map((b) => b.count), 1);
-
+const CustomTooltip = ({ active, payload, label }: any) => {
+    if (!active || !payload?.length) return null;
     return (
-        <div style={{ width: "100%", paddingTop: 8 }}>
-            <div style={{ display: "flex", alignItems: "flex-end", gap: 6, height: 100 }}>
-                {buckets.map((b, i) => (
-                    <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 4, height: "100%" }}>
-                        <div style={{ flex: 1, display: "flex", alignItems: "flex-end", width: "100%" }}>
-                            <div
-                                style={{
-                                    width: "100%",
-                                    height: `${Math.max((b.count / maxVal) * 100, b.count > 0 ? 8 : 2)}%`,
-                                    background: b.count > 0
-                                        ? "linear-gradient(180deg, #22c55e, #16a34a)"
-                                        : "#1f1f1f",
-                                    borderRadius: "4px 4px 0 0",
-                                    transition: "height 0.4s ease",
-                                    position: "relative",
-                                }}
-                            >
-                                {b.count > 0 && (
-                                    <span style={{
-                                        position: "absolute", top: -18, left: "50%", transform: "translateX(-50%)",
-                                        fontSize: 10, color: "#22c55e", fontWeight: 700,
-                                    }}>{b.count}</span>
-                                )}
-                            </div>
-                        </div>
-                        <span style={{ fontSize: 9, color: "#555", whiteSpace: "nowrap" }}>{b.label}</span>
-                    </div>
-                ))}
-            </div>
+        <div style={{ background: "#1a1a1a", border: "1px solid #2a2a2a", borderRadius: 10, padding: "10px 14px", fontSize: 12 }}>
+            {label && <p style={{ color: "#888", marginBottom: 6 }}>{label}</p>}
+            {payload.map((p: any, i: number) => (
+                <p key={i} style={{ color: p.color, fontWeight: 600 }}>{p.name}: {p.value}</p>
+            ))}
         </div>
     );
 };
-
-// ─── Barra de progresso ───────────────────────────────────────────────────────
-
-const ProgressBar = ({ valor, cor, bg }: { valor: number; cor: string; bg: string }) => (
-    <div style={{ width: "100%", height: 6, background: "#1f1f1f", borderRadius: 99, overflow: "hidden" }}>
-        <div style={{ height: "100%", width: `${valor}%`, background: cor, borderRadius: 99, transition: "width 0.6s ease" }} />
-    </div>
-);
 
 // ─── Card de métrica ──────────────────────────────────────────────────────────
 
-const MetricCard = ({
-    label, value, sub, cor = "#22c55e", icon,
-}: {
+const KpiCard = ({ label, value, sub, cor = "#22c55e", icon }: {
     label: string; value: string | number; sub?: string; cor?: string; icon: string;
 }) => (
-    <div style={{ background: "#111", border: "1px solid #1f1f1f", borderRadius: 14, padding: "18px 20px" }}>
+    <div style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 14, padding: "20px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
-            <p style={{ fontSize: 12, color: "#555", fontWeight: 500 }}>{label}</p>
+            <p style={{ fontSize: 12, color: "#6b7280", fontWeight: 500 }}>{label}</p>
             <span style={{ fontSize: 20 }}>{icon}</span>
         </div>
-        <p style={{ fontSize: 32, fontWeight: 800, color: cor, marginBottom: 4, lineHeight: 1 }}>{value}</p>
-        {sub && <p style={{ fontSize: 11, color: "#444" }}>{sub}</p>}
+        <p style={{ fontSize: 34, fontWeight: 800, color: cor, lineHeight: 1, marginBottom: 4 }}>{value}</p>
+        {sub && <p style={{ fontSize: 11, color: "#4b5563" }}>{sub}</p>}
     </div>
 );
 
-// ─── Login ────────────────────────────────────────────────────────────────────
+// ─── Card de gráfico ──────────────────────────────────────────────────────────
 
-const LoginScreen = () => {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
+const ChartCard = ({ title, sub, children }: { title: string; sub?: string; children: React.ReactNode }) => (
+    <div style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 14, padding: "24px" }}>
+        <p style={{ fontWeight: 700, fontSize: 15, color: "#fff", marginBottom: sub ? 4 : 20 }}>{title}</p>
+        {sub && <p style={{ fontSize: 12, color: "#6b7280", marginBottom: 20 }}>{sub}</p>}
+        {children}
+    </div>
+);
 
-    const handleLogin = async () => {
-        setLoading(true);
-        setError("");
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) setError("Email ou senha incorretos.");
-        setLoading(false);
-    };
+// ─── Conteúdo ─────────────────────────────────────────────────────────────────
 
-    return (
-        <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#0a0a0a", padding: "1rem" }}>
-            <div style={{ background: "#111", border: "1px solid #222", borderRadius: 20, padding: "2.5rem 2rem", width: "100%", maxWidth: 380 }}>
-                <div style={{ textAlign: "center", marginBottom: 32 }}>
-                    <p style={{ fontSize: 24, fontWeight: 800, color: "#fff", marginBottom: 4 }}>KEL<span style={{ color: "#22c55e" }}>MOR</span></p>
-                    <p style={{ fontSize: 13, color: "#555" }}>Painel de métricas</p>
-                </div>
-                <label style={labelStyle}>Email</label>
-                <input type="email" placeholder="seu@email.com" value={email} onChange={(e) => setEmail(e.target.value)} style={inputStyle} onKeyDown={(e) => e.key === "Enter" && handleLogin()} />
-                <label style={labelStyle}>Senha</label>
-                <input type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} style={inputStyle} onKeyDown={(e) => e.key === "Enter" && handleLogin()} />
-                {error && <p style={{ color: "#f87171", fontSize: 13, marginBottom: 12, textAlign: "center" }}>{error}</p>}
-                <button onClick={handleLogin} disabled={loading} style={{ width: "100%", padding: "13px", background: loading ? "#15803d88" : "linear-gradient(135deg, #22c55e, #16a34a)", color: "#fff", border: "none", borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: "pointer", marginTop: 4 }}>
-                    {loading ? "Entrando..." : "Entrar"}
-                </button>
-            </div>
-        </div>
-    );
-};
-
-// ─── Dashboard de métricas ────────────────────────────────────────────────────
-
-const MetricsDashboard = ({ session }: { session: Session }) => {
+const MetricsContent = () => {
     const [leads, setLeads] = useState<Lead[]>([]);
     const [loading, setLoading] = useState(true);
     const [dias, setDias] = useState(30);
     const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
     useEffect(() => {
-        const handler = () => setIsMobile(window.innerWidth < 768);
-        window.addEventListener("resize", handler);
-        return () => window.removeEventListener("resize", handler);
+        const h = () => setIsMobile(window.innerWidth < 768);
+        window.addEventListener("resize", h);
+        return () => window.removeEventListener("resize", h);
     }, []);
 
     useEffect(() => {
-        supabase.from("leads").select("id, nome, cargo, status, created_at")
+        supabase.from("leads")
+            .select("id, cargo, status, created_at")
             .order("created_at", { ascending: true })
             .then(({ data }) => { setLeads(data ?? []); setLoading(false); });
     }, []);
 
     const periodo = filterByDays(leads, dias);
     const total = periodo.length;
-    const totalGeral = leads.length;
-
     const ruins = periodo.filter((l) => l.status === "Ruim").length;
     const bons = periodo.filter((l) => l.status === "Qualificado").length;
-    const novos = periodo.filter((l) => !l.status || l.status === "Novo").length;
     const contato = periodo.filter((l) => l.status === "Em contato").length;
+    const novos = periodo.filter((l) => !l.status || l.status === "Novo").length;
     const arq = periodo.filter((l) => l.status === "Arquivado").length;
 
     const pctRuins = pct(ruins, total);
     const pctBons = pct(bons, total);
     const pctConv = pct(bons + contato, total);
 
-    // Taxa de crescimento: compara 1ª metade vs 2ª metade do período
+    // Crescimento
     const meioIdx = Math.floor(total / 2);
-    const primMetade = periodo.slice(0, meioIdx).length;
-    const segMetade = periodo.slice(meioIdx).length;
-    const crescimento = primMetade === 0 ? 100 : Math.round(((segMetade - primMetade) / primMetade) * 100);
+    const crescimento = meioIdx === 0 ? 0
+        : Math.round(((periodo.slice(meioIdx).length - meioIdx) / meioIdx) * 100);
 
-    // Cargo mais frequente
-    const cargoCounts: Record<string, number> = {};
-    periodo.forEach((l) => { if (l.cargo) cargoCounts[l.cargo] = (cargoCounts[l.cargo] ?? 0) + 1; });
-    const topCargo = Object.entries(cargoCounts).sort((a, b) => b[1] - a[1])[0];
-
-    // Dia mais ativo
-    const diaCounts: Record<string, number> = {};
+    // ── Dados: linha de evolução ──
+    const evolucaoMap: Record<string, { total: number; bons: number; ruins: number }> = {};
+    const hoje = new Date();
+    for (let i = dias - 1; i >= 0; i--) {
+        const d = new Date(hoje);
+        d.setDate(d.getDate() - i);
+        const key = dias <= 7
+            ? d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })
+            : d.getDate().toString();
+        evolucaoMap[key] = { total: 0, bons: 0, ruins: 0 };
+    }
     periodo.forEach((l) => {
-        const d = new Date(l.created_at).toLocaleDateString("pt-BR", { weekday: "long" });
-        diaCounts[d] = (diaCounts[d] ?? 0) + 1;
+        const d = new Date(l.created_at);
+        const key = dias <= 7
+            ? d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })
+            : d.getDate().toString();
+        if (evolucaoMap[key] !== undefined) {
+            evolucaoMap[key].total++;
+            if (l.status === "Qualificado") evolucaoMap[key].bons++;
+            if (l.status === "Ruim") evolucaoMap[key].ruins++;
+        }
     });
-    const topDia = Object.entries(diaCounts).sort((a, b) => b[1] - a[1])[0];
+    const evolucaoData = Object.entries(evolucaoMap).map(([dia, v]) => ({ dia, ...v }));
 
-    const grid2 = { display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)", gap: 12 } as React.CSSProperties;
-    const grid3 = { display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: 12 } as React.CSSProperties;
+    // ── Dados: donut de status ──
+    const statusData = [
+        { name: "Novo", value: novos, cor: "#3b82f6" },
+        { name: "Qualificado", value: bons, cor: "#22c55e" },
+        { name: "Em contato", value: contato, cor: "#f59e0b" },
+        { name: "Ruim", value: ruins, cor: "#ef4444" },
+        { name: "Arquivado", value: arq, cor: "#6b7280" },
+    ].filter((s) => s.value > 0);
+
+    // ── Dados: barras de cargo ──
+    const cargos = ["Corretor", "Corretor Autônomo", "Gerente de Vendas", "Dono de Imobiliária"];
+    const cargoData = cargos.map((cargo, i) => ({
+        cargo: isMobile ? cargoEmoji[cargo] : cargo.split(" ").slice(0, 2).join(" "),
+        total: periodo.filter((l) => l.cargo === cargo).length,
+        cor: CARGO_CORES[i],
+    }));
+
+    // ── Dados: linha dupla bons vs ruins ──
+    // Agrupado por semana se > 7 dias
+    const comparativoData = evolucaoData.map((d) => ({
+        dia: d.dia, Qualificados: d.bons, Ruins: d.ruins,
+    }));
+
+    if (loading) return (
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "60vh" }}>
+            <p style={{ color: "#4b5563", fontSize: 14 }}>Carregando métricas...</p>
+        </div>
+    );
 
     return (
-        <div style={{ minHeight: "100vh", background: "#0a0a0a", color: "#fff" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: isMobile ? "16px 12px" : "28px 28px" }}>
 
-            {/* Header */}
-            <div style={{ background: "#111", borderBottom: "1px solid #1f1f1f", padding: "0 16px", height: 56, display: "flex", alignItems: "center", justifyContent: "space-between", position: "sticky", top: 0, zIndex: 50 }}>
-                <p style={{ fontWeight: 800, fontSize: 18 }}>KEL<span style={{ color: "#22c55e" }}>MOR</span> <span style={{ fontSize: 11, fontWeight: 400, color: "#555" }}>Métricas</span></p>
-                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    {!isMobile && <span style={{ fontSize: 12, color: "#555" }}>{session.user.email}</span>}
-                    <button onClick={() => supabase.auth.signOut()} style={{ background: "transparent", border: "1px solid #333", borderRadius: 8, color: "#888", fontSize: 12, padding: "6px 12px", cursor: "pointer" }}>Sair</button>
-                </div>
+            {/* Filtro período */}
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24, flexWrap: "wrap" }}>
+                <span style={{ fontSize: 12, color: "#6b7280", marginRight: 4 }}>Período:</span>
+                {diasOpcoes.map((d) => (
+                    <button key={d} onClick={() => setDias(d)} style={{
+                        padding: "6px 16px", borderRadius: 20, fontSize: 12, fontWeight: 600, cursor: "pointer",
+                        border: dias === d ? "1.5px solid #22c55e" : "1.5px solid rgba(255,255,255,0.08)",
+                        background: dias === d ? "rgba(34,197,94,0.12)" : "transparent",
+                        color: dias === d ? "#22c55e" : "#6b7280", transition: "all 0.15s",
+                    }}>
+                        {d} dias
+                    </button>
+                ))}
+                <span style={{ marginLeft: "auto", fontSize: 12, color: "#4b5563" }}>
+                    {total} lead{total !== 1 ? "s" : ""} no período · {leads.length} total
+                </span>
             </div>
 
-            <div style={{ maxWidth: 1200, margin: "0 auto", padding: isMobile ? "16px 12px" : "28px 24px" }}>
+            {/* ── KPIs ── */}
+            <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)", gap: 12, marginBottom: 20 }}>
+                <KpiCard label="Total no período" value={total} icon="📋" sub={`${leads.length} leads no total`} />
+                <KpiCard label="Leads qualificados" value={`${pctBons}%`} cor="#22c55e" icon="🟢" sub={`${bons} leads`} />
+                <KpiCard label="Leads ruins" value={`${pctRuins}%`} cor={pctRuins > 50 ? "#ef4444" : "#f59e0b"} icon="🔴" sub={`${ruins} leads`} />
+                <KpiCard label="Taxa de conversão" value={`${pctConv}%`} cor={pctConv >= 30 ? "#22c55e" : "#f59e0b"} icon="🎯" sub="qualif. + em contato" />
+            </div>
 
-                {/* Filtro de período */}
-                <div style={{ display: "flex", gap: 8, marginBottom: 20, flexWrap: "wrap", alignItems: "center" }}>
-                    <span style={{ fontSize: 12, color: "#555", marginRight: 4 }}>Período:</span>
-                    {diasOpcoes.map((d) => (
-                        <button key={d} onClick={() => setDias(d)} style={{
-                            padding: "6px 14px", borderRadius: 20, fontSize: 12, fontWeight: 600, cursor: "pointer",
-                            border: dias === d ? "1.5px solid #22c55e" : "1.5px solid #2a2a2a",
-                            background: dias === d ? "#0f2d1a" : "#111",
-                            color: dias === d ? "#22c55e" : "#555",
-                            transition: "all 0.15s",
-                        }}>
-                            {d} dias
-                        </button>
-                    ))}
-                    <span style={{ marginLeft: "auto", fontSize: 12, color: "#444" }}>
-                        {total} lead{total !== 1 ? "s" : ""} no período · {totalGeral} no total
-                    </span>
-                </div>
+            <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)", gap: 12, marginBottom: 20 }}>
+                <KpiCard
+                    label="Crescimento"
+                    value={crescimento >= 0 ? `+${crescimento}%` : `${crescimento}%`}
+                    cor={crescimento >= 0 ? "#22c55e" : "#ef4444"}
+                    icon={crescimento >= 0 ? "📈" : "📉"}
+                    sub="1ª vs 2ª metade do período"
+                />
+                <KpiCard
+                    label="Perfil mais frequente"
+                    value={(() => { const top = Object.entries(Object.fromEntries(cargos.map((c) => [c, periodo.filter((l) => l.cargo === c).length]))).sort((a, b) => b[1] - a[1])[0]; return top && top[1] > 0 ? `${cargoEmoji[top[0]]} ${top[0].split(" ")[0]}` : "—"; })()}
+                    cor="#f59e0b" icon="👑" sub="cargo mais cadastrado"
+                />
+                <KpiCard
+                    label="Arquivados"
+                    value={arq}
+                    cor="#6b7280" icon="⚫"
+                    sub="aguardando exclusão"
+                />
+            </div>
 
-                {loading ? (
-                    <p style={{ textAlign: "center", color: "#444", padding: "4rem" }}>Carregando métricas...</p>
-                ) : (
-                    <>
-                        {/* ── Linha 1: KPIs principais ── */}
-                        <div style={{ ...grid2, marginBottom: 12 }}>
-                            <MetricCard label="Leads no período" value={total} icon="📋" sub={`${totalGeral} no total`} />
-                            <MetricCard label="Leads bons" value={`${pctBons}%`} cor="#22c55e" icon="🟢" sub={`${bons} qualificados`} />
-                            <MetricCard label="Leads ruins" value={`${pctRuins}%`} cor={pctRuins > 50 ? "#ef4444" : "#f59e0b"} icon="🔴" sub={`${ruins} marcados como ruins`} />
-                            <MetricCard label="Taxa de conversão" value={`${pctConv}%`} cor={pctConv >= 30 ? "#22c55e" : "#f59e0b"} icon="🎯" sub="qualificados + em contato" />
+            {/* ── Gráfico 1: Evolução de leads (linha) ── */}
+            <div style={{ marginBottom: 20 }}>
+                <ChartCard title="Evolução de leads" sub={`Criação de leads nos últimos ${dias} dias`}>
+                    <ResponsiveContainer width="100%" height={220}>
+                        <LineChart data={evolucaoData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+                            <XAxis dataKey="dia" tick={{ fill: "#6b7280", fontSize: 11 }} axisLine={false} tickLine={false} interval={dias > 15 ? 4 : 0} />
+                            <YAxis tick={{ fill: "#6b7280", fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
+                            <Tooltip content={<CustomTooltip />} />
+                            <Line type="monotone" dataKey="total" stroke="#22c55e" strokeWidth={2.5} dot={false} name="Total" activeDot={{ r: 5, fill: "#22c55e" }} />
+                        </LineChart>
+                    </ResponsiveContainer>
+                </ChartCard>
+            </div>
+
+            {/* ── Gráficos 2 e 3 lado a lado ── */}
+            <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 20, marginBottom: 20 }}>
+
+                {/* Donut de status */}
+                <ChartCard title="Distribuição por status" sub="Proporção de cada status no período">
+                    {statusData.length === 0 ? (
+                        <div style={{ height: 220, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <p style={{ color: "#4b5563", fontSize: 13 }}>Nenhum dado no período</p>
                         </div>
+                    ) : (
+                        <ResponsiveContainer width="100%" height={220}>
+                            <PieChart>
+                                <Pie
+                                    data={statusData}
+                                    cx="50%" cy="50%"
+                                    innerRadius={60} outerRadius={90}
+                                    paddingAngle={3}
+                                    dataKey="value"
+                                >
+                                    {statusData.map((entry, index) => (
+                                        <Cell key={index} fill={entry.cor} stroke="transparent" />
+                                    ))}
+                                </Pie>
+                                <Tooltip content={<CustomTooltip />} />
+                                <Legend
+                                    formatter={(value) => <span style={{ color: "#9ca3af", fontSize: 11 }}>{value}</span>}
+                                    iconSize={10}
+                                    iconType="circle"
+                                />
+                            </PieChart>
+                        </ResponsiveContainer>
+                    )}
+                </ChartCard>
 
-                        {/* ── Linha 2: métricas secundárias ── */}
-                        <div style={{ ...grid3, marginBottom: 12 }}>
-                            <MetricCard label="Crescimento no período" value={crescimento >= 0 ? `+${crescimento}%` : `${crescimento}%`} cor={crescimento >= 0 ? "#22c55e" : "#ef4444"} icon={crescimento >= 0 ? "📈" : "📉"} sub="comparando 1ª vs 2ª metade" />
-                            <MetricCard label="Perfil mais frequente" value={topCargo ? `${cargoEmoji[topCargo[0]] ?? ""} ${topCargo[0]}` : "—"} cor="#f59e0b" icon="👑" sub={topCargo ? `${topCargo[1]} lead${topCargo[1] > 1 ? "s" : ""}` : ""} />
-                            <MetricCard label="Dia mais ativo" value={topDia ? topDia[0] : "—"} cor="#3b82f6" icon="📅" sub={topDia ? `${topDia[1]} lead${topDia[1] > 1 ? "s" : ""}` : ""} />
-                        </div>
-
-                        {/* ── Gráfico de criação de leads ── */}
-                        <div style={{ background: "#111", border: "1px solid #1f1f1f", borderRadius: 14, padding: "20px", marginBottom: 12 }}>
-                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                                <p style={{ fontWeight: 600, fontSize: 14 }}>📊 Criação de leads</p>
-                                <span style={{ fontSize: 12, color: "#555" }}>últimos {dias} dias</span>
-                            </div>
-                            <BarChart leads={periodo} dias={dias} />
-                        </div>
-
-                        {/* ── Distribuição de status ── */}
-                        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 12, marginBottom: 12 }}>
-
-                            <div style={{ background: "#111", border: "1px solid #1f1f1f", borderRadius: 14, padding: "20px" }}>
-                                <p style={{ fontWeight: 600, fontSize: 14, marginBottom: 16 }}>🏷 Distribuição por status</p>
-                                {[
-                                    { label: "Novo", count: novos, cor: "#3b82f6" },
-                                    { label: "Qualificado", count: bons, cor: "#22c55e" },
-                                    { label: "Em contato", count: contato, cor: "#f59e0b" },
-                                    { label: "Ruim", count: ruins, cor: "#ef4444" },
-                                    { label: "Arquivado", count: arq, cor: "#6b7280" },
-                                ].map(({ label, count, cor }) => (
-                                    <div key={label} style={{ marginBottom: 12 }}>
-                                        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 5 }}>
-                                            <span style={{ fontSize: 12, color: "#888" }}>{label}</span>
-                                            <span style={{ fontSize: 12, fontWeight: 600, color: cor }}>{count} ({pct(count, total)}%)</span>
-                                        </div>
-                                        <ProgressBar valor={pct(count, total)} cor={cor} bg="#1f1f1f" />
-                                    </div>
+                {/* Barras por cargo */}
+                <ChartCard title="Leads por cargo" sub="Quantidade de leads por perfil">
+                    <ResponsiveContainer width="100%" height={220}>
+                        <BarChart data={cargoData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }} layout="vertical">
+                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" horizontal={false} />
+                            <XAxis type="number" tick={{ fill: "#6b7280", fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
+                            <YAxis type="category" dataKey="cargo" tick={{ fill: "#9ca3af", fontSize: 11 }} axisLine={false} tickLine={false} width={isMobile ? 30 : 120} />
+                            <Tooltip content={<CustomTooltip />} />
+                            <Bar dataKey="total" radius={[0, 6, 6, 0]} name="Leads">
+                                {cargoData.map((entry, index) => (
+                                    <Cell key={index} fill={entry.cor} />
                                 ))}
-                            </div>
-
-                            <div style={{ background: "#111", border: "1px solid #1f1f1f", borderRadius: 14, padding: "20px" }}>
-                                <p style={{ fontWeight: 600, fontSize: 14, marginBottom: 16 }}>👤 Distribuição por cargo</p>
-                                {Object.entries({
-                                    "Corretor": "🏠",
-                                    "Corretor Autônomo": "🧑‍💼",
-                                    "Gerente de Vendas": "📊",
-                                    "Dono de Imobiliária": "🏢",
-                                }).map(([cargo, emoji]) => {
-                                    const count = periodo.filter((l) => l.cargo === cargo).length;
-                                    return (
-                                        <div key={cargo} style={{ marginBottom: 12 }}>
-                                            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 5 }}>
-                                                <span style={{ fontSize: 12, color: "#888" }}>{emoji} {cargo}</span>
-                                                <span style={{ fontSize: 12, fontWeight: 600, color: "#22c55e" }}>{count} ({pct(count, total)}%)</span>
-                                            </div>
-                                            <ProgressBar valor={pct(count, total)} cor="#22c55e" bg="#1f1f1f" />
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-
-                        {/* ── Alertas inteligentes ── */}
-                        <div style={{ background: "#111", border: "1px solid #1f1f1f", borderRadius: 14, padding: "20px" }}>
-                            <p style={{ fontWeight: 600, fontSize: 14, marginBottom: 14 }}>⚡ Alertas</p>
-                            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                                {pctRuins > 50 && (
-                                    <div style={{ background: "#2d0f0f", border: "1px solid #ef444444", borderRadius: 10, padding: "12px 16px", display: "flex", gap: 10, alignItems: "center" }}>
-                                        <span style={{ fontSize: 20 }}>🚨</span>
-                                        <p style={{ fontSize: 13, color: "#fca5a5" }}>Mais de {pctRuins}% dos leads no período são ruins. Revise a qualidade do tráfego ou o formulário.</p>
-                                    </div>
-                                )}
-                                {crescimento < 0 && (
-                                    <div style={{ background: "#2d1f0a", border: "1px solid #f59e0b44", borderRadius: 10, padding: "12px 16px", display: "flex", gap: 10, alignItems: "center" }}>
-                                        <span style={{ fontSize: 20 }}>📉</span>
-                                        <p style={{ fontSize: 13, color: "#fcd34d" }}>Captação de leads caiu {Math.abs(crescimento)}% na segunda metade do período. Atenção ao tráfego!</p>
-                                    </div>
-                                )}
-                                {pctBons >= 50 && (
-                                    <div style={{ background: "#0f2d1a", border: "1px solid #22c55e44", borderRadius: 10, padding: "12px 16px", display: "flex", gap: 10, alignItems: "center" }}>
-                                        <span style={{ fontSize: 20 }}>🎉</span>
-                                        <p style={{ fontSize: 13, color: "#86efac" }}>Excelente! {pctBons}% dos leads são qualificados. Continue com essa estratégia!</p>
-                                    </div>
-                                )}
-                                {total === 0 && (
-                                    <div style={{ background: "#1a1a1a", border: "1px solid #2a2a2a", borderRadius: 10, padding: "12px 16px", display: "flex", gap: 10, alignItems: "center" }}>
-                                        <span style={{ fontSize: 20 }}>😶</span>
-                                        <p style={{ fontSize: 13, color: "#555" }}>Nenhum lead no período selecionado. Tente ampliar o filtro de dias.</p>
-                                    </div>
-                                )}
-                                {total > 0 && pctRuins <= 50 && crescimento >= 0 && pctBons < 50 && (
-                                    <div style={{ background: "#1e3a5f22", border: "1px solid #3b82f644", borderRadius: 10, padding: "12px 16px", display: "flex", gap: 10, alignItems: "center" }}>
-                                        <span style={{ fontSize: 20 }}>💡</span>
-                                        <p style={{ fontSize: 13, color: "#93c5fd" }}>Tudo estável! Foque em qualificar mais os leads para aumentar a taxa de conversão acima de 50%.</p>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-                    </>
-                )}
+                            </Bar>
+                        </BarChart>
+                    </ResponsiveContainer>
+                </ChartCard>
             </div>
+
+            {/* ── Gráfico 4: Linha dupla bons vs ruins ── */}
+            <div style={{ marginBottom: 20 }}>
+                <ChartCard title="Qualificados vs Ruins" sub="Comparativo ao longo do período">
+                    <ResponsiveContainer width="100%" height={220}>
+                        <LineChart data={comparativoData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+                            <XAxis dataKey="dia" tick={{ fill: "#6b7280", fontSize: 11 }} axisLine={false} tickLine={false} interval={dias > 15 ? 4 : 0} />
+                            <YAxis tick={{ fill: "#6b7280", fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
+                            <Tooltip content={<CustomTooltip />} />
+                            <Legend formatter={(value) => <span style={{ color: "#9ca3af", fontSize: 11 }}>{value}</span>} iconSize={10} />
+                            <Line type="monotone" dataKey="Qualificados" stroke="#22c55e" strokeWidth={2.5} dot={false} activeDot={{ r: 5 }} />
+                            <Line type="monotone" dataKey="Ruins" stroke="#ef4444" strokeWidth={2.5} dot={false} activeDot={{ r: 5 }} />
+                        </LineChart>
+                    </ResponsiveContainer>
+                </ChartCard>
+            </div>
+
+            {/* ── Alertas ── */}
+            <div style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 14, padding: "24px" }}>
+                <p style={{ fontWeight: 700, fontSize: 15, color: "#fff", marginBottom: 14 }}>⚡ Alertas inteligentes</p>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                    {pctRuins > 50 && (
+                        <div style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 10, padding: "12px 16px", display: "flex", gap: 10, alignItems: "center" }}>
+                            <span style={{ fontSize: 18 }}>🚨</span>
+                            <p style={{ fontSize: 13, color: "#fca5a5" }}>{pctRuins}% dos leads são ruins. Revise a qualidade do tráfego ou o formulário de captação.</p>
+                        </div>
+                    )}
+                    {crescimento < 0 && (
+                        <div style={{ background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.2)", borderRadius: 10, padding: "12px 16px", display: "flex", gap: 10, alignItems: "center" }}>
+                            <span style={{ fontSize: 18 }}>📉</span>
+                            <p style={{ fontSize: 13, color: "#fcd34d" }}>Captação caiu {Math.abs(crescimento)}% na segunda metade do período. Verifique seu tráfego.</p>
+                        </div>
+                    )}
+                    {pctBons >= 50 && (
+                        <div style={{ background: "rgba(34,197,94,0.08)", border: "1px solid rgba(34,197,94,0.2)", borderRadius: 10, padding: "12px 16px", display: "flex", gap: 10, alignItems: "center" }}>
+                            <span style={{ fontSize: 18 }}>🎉</span>
+                            <p style={{ fontSize: 13, color: "#86efac" }}>Excelente! {pctBons}% dos leads estão qualificados. Continue com essa estratégia!</p>
+                        </div>
+                    )}
+                    {total === 0 && (
+                        <div style={{ background: "rgba(107,114,128,0.08)", border: "1px solid rgba(107,114,128,0.15)", borderRadius: 10, padding: "12px 16px", display: "flex", gap: 10, alignItems: "center" }}>
+                            <span style={{ fontSize: 18 }}>😶</span>
+                            <p style={{ fontSize: 13, color: "#9ca3af" }}>Nenhum lead no período selecionado. Tente ampliar o filtro.</p>
+                        </div>
+                    )}
+                    {total > 0 && pctRuins <= 50 && crescimento >= 0 && pctBons < 50 && (
+                        <div style={{ background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.2)", borderRadius: 10, padding: "12px 16px", display: "flex", gap: 10, alignItems: "center" }}>
+                            <span style={{ fontSize: 18 }}>💡</span>
+                            <p style={{ fontSize: 13, color: "#93c5fd" }}>Tudo estável! Foque em qualificar mais leads para superar 50% de conversão.</p>
+                        </div>
+                    )}
+                </div>
+            </div>
+
         </div>
     );
 };
 
-// ─── Página principal ─────────────────────────────────────────────────────────
+// ─── Página Metrics ───────────────────────────────────────────────────────────
 
 const Metrics = () => {
     const [session, setSession] = useState<Session | null>(null);
@@ -379,24 +363,22 @@ const Metrics = () => {
     }, []);
 
     if (checking) return (
-        <div style={{ minHeight: "100vh", background: "#0a0a0a", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <p style={{ color: "#333" }}>Carregando...</p>
+        <div style={{ minHeight: "100vh", background: "#0d0d0d", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <p style={{ color: "#4b5563" }}>Carregando...</p>
         </div>
     );
 
-    return session ? <MetricsDashboard session={session} /> : <LoginScreen />;
+    if (!session) return (
+        <div style={{ minHeight: "100vh", background: "#0d0d0d", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <p style={{ color: "#6b7280" }}>Acesse via <a href="/admin" style={{ color: "#22c55e" }}>/admin</a> primeiro.</p>
+        </div>
+    );
+
+    return (
+        <AdminLayout session={session}>
+            <MetricsContent />
+        </AdminLayout>
+    );
 };
 
 export default Metrics;
-
-// ─── Estilos ──────────────────────────────────────────────────────────────────
-
-const inputStyle: React.CSSProperties = {
-    width: "100%", padding: "11px 14px", marginBottom: 16,
-    background: "#1a1a1a", border: "1px solid #2a2a2a", borderRadius: 10,
-    fontSize: 14, color: "#fff", boxSizing: "border-box", outline: "none",
-};
-
-const labelStyle: React.CSSProperties = {
-    display: "block", fontSize: 12, fontWeight: 500, color: "#555", marginBottom: 6,
-};

@@ -225,7 +225,6 @@ const PhoneFeatureSection = () => {
             <section className="py-16 sm:py-24 px-4 overflow-hidden">
                 <div className="max-w-6xl mx-auto">
 
-                    {/* Header centralizado */}
                     <div className="text-center mb-10 sm:mb-14">
                         <span className="section-badge mb-6">AUTOMAÇÃO</span>
                         <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-3 leading-tight">
@@ -237,15 +236,12 @@ const PhoneFeatureSection = () => {
                         </p>
                     </div>
 
-                    {/* Layout: celular ESQUERDA | cards DIREITA */}
                     <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
 
-                        {/* Celular — esquerda no desktop, primeiro no mobile */}
                         <div className="w-full lg:w-auto lg:shrink-0 flex justify-center">
                             <PhoneMock />
                         </div>
 
-                        {/* Cards à direita */}
                         <div className="flex-1 w-full">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {cards.map((card) => (
@@ -253,12 +249,22 @@ const PhoneFeatureSection = () => {
                                         <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-4">
                                             {card.icon}
                                         </div>
-                                        <h3 className="font-bold text-sm sm:text-base text-primary mb-2">{card.title}</h3>
-                                        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">{card.desc}</p>
+
+                                        {/* ✅ Título branco */}
+                                        <h3 className="font-bold text-sm sm:text-base mb-2" style={{ color: "#ffffff" }}>
+                                            {card.title}
+                                        </h3>
+
+                                        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
+                                            {card.desc}
+                                        </p>
+
                                         <ul className="space-y-1.5">
                                             {card.bullets.map((b) => (
-                                                <li key={b} className="flex gap-2 items-center text-xs text-muted-foreground">
-                                                    <span className="text-primary font-bold shrink-0">✓</span> {b}
+                                                <li key={b} className="flex gap-2 items-center text-xs" style={{ color: "#ffffff" }}>
+                                                    {/* ✅ Bullet e texto brancos */}
+                                                    <span style={{ color: "#1452B0", fontWeight: 700, flexShrink: 0 }}>✓</span>
+                                                    {b}
                                                 </li>
                                             ))}
                                         </ul>
@@ -266,7 +272,6 @@ const PhoneFeatureSection = () => {
                                 ))}
                             </div>
 
-                            {/* Botão de agendamento */}
                             <div className="flex justify-center mt-8">
                                 <button
                                     onClick={() => setModalOpen(true)}
