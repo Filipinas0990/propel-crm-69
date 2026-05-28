@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
+      "Bash(npx tsc *)",
+      "WebFetch(domain:fap01.fullsalessystem.com)",
+      "Bash(ls \"C:\\\\Users\\\\Filipe\\\\.claude\\\\projects\\\\c--Users-Filipe-OneDrive-Desktop-KELMOR-LANDIPAGE\\\\memory\" 2>&1)",
+      "Read(//c/Users/Filipe/.claude/projects/c--Users-Filipe-OneDrive-Desktop-KELMOR-LANDIPAGE/memory/**)",
+      "Bash(Copy-Item \"c:\\\\Users\\\\Filipe\\\\OneDrive\\\\Desktop\\\\KELMOR-LANDIPAGE\\\\src\\\\components\\\\Captura de tela 2026-05-25 224158.png\" \"c:\\\\Users\\\\Filipe\\\\OneDrive\\\\Desktop\\\\KELMOR-LANDIPAGE\\\\public\\\\dashboard.png\")"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\Filipe\\OneDrive\\Desktop\\KELMOR-LANDIPAGE\\src\\components"
+    ]
+  }
+}

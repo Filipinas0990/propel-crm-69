@@ -1,9 +1,16 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+let instance: SupabaseClient | null = null;
 
-console.log("URL:", supabaseUrl)
-console.log("KEY:", supabaseKey)
+function getSupabaseClient(): SupabaseClient {
+    if (instance) return instance;
 
-export const supabase = createClient(supabaseUrl, supabaseKey)
+    instance = createClient(
+        import.meta.env.VITE_SUPABASE_URL!,
+        import.meta.env.VITE_SUPABASE_ANON_KEY!
+    );
+
+    return instance;
+}
+
+export const supabase = getSupabaseClient();

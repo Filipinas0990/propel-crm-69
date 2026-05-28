@@ -6,11 +6,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Metrics from "@/pages/metrics.tsx";
-
-
-import Sabotagesection from "@/components/Sabotagesection.tsx";
-
 import Admin from "@/pages/admin.tsx";
+import GestaoPage from "@/pages/GestaoPage.tsx";
+import IaPage from "@/pages/IaPage.tsx";
+import ChatPage from "@/pages/ChatPage.tsx";
+import SitesPage from "@/pages/SitesPage.tsx";
+import WhatsappPage from "@/pages/WhatsappPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -21,20 +22,17 @@ const App = () => (
       <Sonner />
 
       <BrowserRouter>
-
-
-
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/gestao" element={<GestaoPage />} />
+          <Route path="/ia" element={<IaPage />} />
+          <Route path="/chat" element={<ChatPage />} />
+          <Route path="/whatsapp" element={<WhatsappPage />} />
+          <Route path="/sites" element={<SitesPage />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/metrics" element={<Metrics />} />
-
           <Route path="*" element={<NotFound />} />
-
-
         </Routes>
-
-
       </BrowserRouter>
 
     </TooltipProvider>

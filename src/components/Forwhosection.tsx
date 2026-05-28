@@ -1,108 +1,109 @@
-const profiles = [
-    {
-        icon: "🧑‍💼",
-        title: "Corretor CLT",
-        desc: "Trabalha em imobiliária e precisa organizar sua carteira, acompanhar leads e não perder nenhuma oportunidade de fechamento.",
-    },
-    {
-        icon: "🚀",
-        title: "Corretor Autônomo",
-        desc: "Trabalha sozinho e acumula tudo na cabeça. Com o Kelmor você tem um sistema completo sem precisar de equipe.",
-    },
-    {
-        icon: "🏢",
-        title: "Imobiliária",
-        desc: "Gestão centralizada de todos os imóveis, leads e corretores em um único painel. Visão total do negócio.",
-    },
-    {
-        icon: "👥",
-        title: "Time Comercial",
-        desc: "Equipes que precisam de organização, metas claras e funil compartilhado para fechar mais em menos tempo.",
-    },
+const whatYouGet = [
+  {
+    icon: "🏗️",
+    title: "Estrutura do seu funil",
+    desc: "Quais das 6 ferramentas estão quebradas na sua operação imobiliária, e em que ordem consertar para sentir resultado rápido.",
+  },
+  {
+    icon: "⚖️",
+    title: "Quantos leads você precisa",
+    desc: "Quanto tráfego e quantos corretores você precisa para bater a meta — com base no seu ticket médio e taxa de conversão atual.",
+  },
+  {
+    icon: "📊",
+    title: "Indicadores que importam",
+    desc: "Os 6 números que um dono de imobiliária precisa olhar toda semana para parar de tomar decisão na base do feeling.",
+  },
+  {
+    icon: "💡",
+    title: "Onde você está perdendo comissão",
+    desc: "5 pontos do processo onde o corretor perde o cliente para o concorrente — e como fechar esse vazamento sem gastar mais em lead.",
+  },
+  {
+    icon: "👥",
+    title: "Como reter bons corretores",
+    desc: "Como estruturar plano de carreira e comissão para o corretor querer ficar, crescer e parar de levar sua carteira para outra imobiliária.",
+  },
+  {
+    icon: "⚙️",
+    title: "Ferramentas que valem o investimento",
+    desc: "Quais integrações geram resultado real para corretores brasileiros — e quais são só custo a mais sem retorno mensurável.",
+  },
 ];
 
 const ForWhoSection = () => (
-    <section className="py-16 sm:py-24 px-4">
-        <div className="max-w-5xl mx-auto">
+  <section style={{ background: "#0a0a0a", padding: "88px 24px" }}>
+    <style>{`
+      .forwho-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 48px;
+      }
+      .forwho-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        padding-bottom: 0;
+      }
+      @media (max-width: 900px) {
+        .forwho-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        .forwho-stats { grid-template-columns: repeat(2, 1fr) !important; }
+      }
+      @media (max-width: 560px) {
+        .forwho-grid { grid-template-columns: 1fr !important; }
+        .forwho-stats { grid-template-columns: repeat(2, 1fr) !important; }
+      }
+    `}</style>
 
-            <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-center mb-12 sm:mb-16">
+    <div style={{ maxWidth: 1100, margin: "0 auto" }}>
 
-                {/* Bloco verde */}
-                <div className="w-full md:w-2/5 rounded-2xl p-8 sm:p-10 bg-primary/10 border border-primary/25 text-left relative overflow-hidden">
-                    <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-primary/5 border border-primary/10" />
-                    <div className="absolute -bottom-8 -left-8 w-28 h-28 rounded-full bg-primary/5 border border-primary/10" />
-                    <span className="section-badge mb-5 inline-flex">PARA QUEM É</span>
-                    <h2 className="text-2xl sm:text-3xl font-black mb-4 leading-tight">
-                        Para quem é o{" "}
-                        <span className="text-primary">Kelmor?</span>
-                    </h2>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                        O Kelmor foi construído do zero para o mercado imobiliário brasileiro. Se você se identifica com um dos perfis abaixo, ele foi feito pra você.
-                    </p>
-                </div>
+      <div style={{ textAlign: "center", marginBottom: 56 }}>
+        <p style={{ fontSize: 12, fontWeight: 700, color: "#1452B0", letterSpacing: "0.12em", textTransform: "uppercase" as const, marginBottom: 16 }}>
+          O QUE VOCÊ RECEBE
+        </p>
+        <h2 style={{ fontSize: "clamp(1.7rem, 4vw, 2.8rem)", fontWeight: 900, color: "#fff", lineHeight: 1.15, marginBottom: 20 }}>
+          O que você sai sabendo da{" "}
+          <span style={{ color: "#1452B0" }}>reunião gratuita</span>
+        </h2>
+        <p style={{ fontSize: 16, color: "rgba(255,255,255,0.5)", maxWidth: 580, margin: "0 auto", lineHeight: 1.7 }}>
+          É uma análise real da sua operação imobiliária. Você sai com o mapa dos gargalos e o que precisa ser feito. Se houver fit, conversamos. Você decide depois, sem pressão.
+        </p>
+      </div>
 
-                {/* SVG — visível em TODOS os tamanhos, apenas muda o max-w */}
-                <div className="w-full md:w-3/5 flex items-center justify-center">
-                    <svg
-                        viewBox="0 0 360 220"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="w-full max-w-[280px] sm:max-w-sm md:max-w-md"
-                    >
-                        <rect x="60" y="20" width="240" height="160" rx="12" fill="#1a1a1a" stroke="#22c55e" strokeWidth="1.5" opacity="0.8" />
-                        <rect x="60" y="20" width="240" height="28" rx="12" fill="#111" />
-                        <circle cx="80" cy="34" r="4" fill="#ff5f57" />
-                        <circle cx="96" cy="34" r="4" fill="#febc2e" />
-                        <circle cx="112" cy="34" r="4" fill="#28c840" />
-                        <rect x="130" y="26" width="120" height="16" rx="4" fill="#222" />
-                        <text x="140" y="38" fontSize="7" fill="#555">app.kelmor.com.br</text>
-                        <rect x="76" y="58" width="60" height="8" rx="3" fill="#22c55e" opacity="0.7" />
-                        <rect x="76" y="72" width="100" height="6" rx="3" fill="#333" />
-                        <rect x="76" y="84" width="80" height="6" rx="3" fill="#333" />
-                        <path d="M200 60 L260 60 L240 100 L220 100 Z" fill="#166534" opacity="0.8" />
-                        <path d="M220 100 L240 100 L234 120 L226 120 Z" fill="#15803d" />
-                        <circle cx="230" cy="132" r="10" fill="#166534" stroke="#22c55e" strokeWidth="1" />
-                        <circle cx="227" cy="130" r="1.5" fill="#22c55e" />
-                        <circle cx="233" cy="130" r="1.5" fill="#22c55e" />
-                        <path d="M226 136 Q230 133 234 136" stroke="#22c55e" strokeWidth="1.2" strokeLinecap="round" fill="none" />
-                        <text x="207" y="54" fontSize="12" fill="#22c55e">$</text>
-                        <text x="224" y="50" fontSize="14" fill="#22c55e">$</text>
-                        <text x="241" y="54" fontSize="12" fill="#22c55e">$</text>
-                        <circle cx="310" cy="80" r="18" fill="#166534" stroke="#22c55e" strokeWidth="1.5" />
-                        <text x="302" y="85" fontSize="16">🧑‍💼</text>
-                        <rect x="298" y="100" width="24" height="36" rx="6" fill="#166534" stroke="#22c55e" strokeWidth="1" />
-                        <line x1="298" y1="110" x2="280" y2="126" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" />
-                        <line x1="322" y1="110" x2="310" y2="130" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" />
-                        <line x1="305" y1="136" x2="300" y2="160" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" />
-                        <line x1="315" y1="136" x2="320" y2="160" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" />
-                        <rect x="240" y="62" width="60" height="22" rx="6" fill="#22c55e" opacity="0.15" stroke="#22c55e" strokeWidth="0.8" />
-                        <text x="248" y="77" fontSize="7" fill="#22c55e">Fechei mais! 🎉</text>
-                    </svg>
-                </div>
+      <div className="forwho-grid">
+        {whatYouGet.map((item, i) => (
+          <div
+            key={i}
+            style={{ background: "#111", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 16, padding: "28px 24px", textAlign: "center", transition: "border-color 0.2s, transform 0.2s" }}
+            onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(20,82,176,0.4)"; (e.currentTarget as HTMLDivElement).style.transform = "translateY(-4px)"; }}
+            onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(255,255,255,0.07)"; (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)"; }}
+          >
+            <div style={{ width: 56, height: 56, borderRadius: 14, background: "rgba(20,82,176,0.12)", border: "1px solid rgba(20,82,176,0.25)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26, margin: "0 auto 16px" }}>
+              {item.icon}
             </div>
+            <h3 style={{ fontSize: 15, fontWeight: 700, color: "#fff", marginBottom: 10 }}>{item.title}</h3>
+            <p style={{ fontSize: 14, color: "rgba(255,255,255,0.45)", lineHeight: 1.65, margin: 0 }}>{item.desc}</p>
+          </div>
+        ))}
+      </div>
 
-            {/* Cards de perfil */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {profiles.map((p) => (
-                    <div
-                        key={p.title}
-                        className="rounded-2xl bg-card border border-border/50 hover:border-primary/40 hover:scale-[1.02] transition-all duration-200 overflow-hidden"
-                    >
-                        <div className="w-full flex items-center justify-center py-8 sm:py-6 bg-primary/8 border-b border-border/40">
-                            <div className="w-20 h-20 sm:w-16 sm:h-16 rounded-2xl bg-primary/15 border border-primary/25 flex items-center justify-center text-5xl sm:text-4xl">
-                                {p.icon}
-                            </div>
-                        </div>
-                        <div className="p-5 text-center sm:text-left">
-                            <h3 className="font-bold text-base text-primary mb-2">{p.title}</h3>
-                            <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
+      <div className="forwho-stats">
+        {[
+          { value: "450+", label: "corretores ativos" },
+          { value: "R$14k+", label: "comissão média/mês" },
+          { value: "4.9★", label: "avaliação média" },
+          { value: "3 anos", label: "no mercado imobiliário" },
+        ].map((s) => (
+          <div key={s.value} style={{ padding: "20px 16px", background: "rgba(20,82,176,0.08)", border: "1px solid rgba(20,82,176,0.2)", borderRadius: 12, textAlign: "center" }}>
+            <div style={{ fontSize: "1.7rem", fontWeight: 900, color: "#1452B0", lineHeight: 1 }}>{s.value}</div>
+            <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginTop: 6 }}>{s.label}</div>
+          </div>
+        ))}
+      </div>
 
-        </div>
-    </section>
+    </div>
+  </section>
 );
 
 export default ForWhoSection;
