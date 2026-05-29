@@ -1,47 +1,37 @@
-// Kelmor brand logo — "kelmor" wordmark + bolt icon
-// Use variant="light" on dark backgrounds, variant="dark" on light backgrounds
-
-type LogoVariant = "light" | "dark";
+import { Zap } from "lucide-react";
 
 interface KelmorLogoProps {
-  variant?: LogoVariant;
-  size?: number; // font size in px, icon scales proportionally
+  variant?: "light" | "dark";
+  size?: number;
 }
 
-const BoltIcon = ({ size, color }: { size: number; color: string }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    style={{ display: "inline-block", flexShrink: 0 }}
-  >
-    {/* square base */}
-    <rect x="1" y="6" width="13" height="13" rx="3" fill={color} />
-    {/* bolt arrow */}
-    <path d="M12 12 L23 7 L18 12 L23 17 Z" fill={color} />
-  </svg>
-);
-
-const KelmorLogo = ({ variant = "light", size = 22 }: KelmorLogoProps) => {
-  const textColor = variant === "light" ? "#f5f3ee" : "#1452B0";
-  const iconColor = "#2d3142";
+const KelmorLogo = ({ variant = "dark", size = 22 }: KelmorLogoProps) => {
+  const textColor = variant === "light" ? "#fff" : "#05091a";
+  const boxSize = Math.round(size * 1.27);
+  const iconSize = Math.round(size * 0.82);
 
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 5, lineHeight: 1 }}>
+    <a
+      href="/"
+      style={{ display: "inline-flex", alignItems: "center", gap: 8, textDecoration: "none" }}
+      aria-label="kelmor"
+    >
       <span
         style={{
-          fontSize: size,
-          fontWeight: 900,
-          color: textColor,
-          letterSpacing: "-0.025em",
-          fontFamily: "Inter, system-ui, sans-serif",
+          display: "grid", placeItems: "center",
+          width: boxSize, height: boxSize,
+          borderRadius: Math.round(boxSize * 0.28),
+          background: "linear-gradient(135deg, #1452B0, #3b82f6)",
+          boxShadow: "0 4px 14px rgba(20,82,176,0.45)",
+          flexShrink: 0,
         }}
       >
+        <Zap size={iconSize} color="#fff" strokeWidth={2.5} fill="#fff" />
+      </span>
+      <span style={{ fontWeight: 700, fontSize: size, color: textColor, letterSpacing: "-0.02em", lineHeight: 1 }}>
         kelmor
       </span>
-      <BoltIcon size={Math.round(size * 0.82)} color={iconColor} />
-    </div>
+    </a>
   );
 };
 

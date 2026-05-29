@@ -1,81 +1,78 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import StatBannerSection from "@/components/StatBannerSection";
 import ProductsSection from "@/components/ProductsSection";
 import ProblemSection from "@/components/ProblemSection";
-import ComparisonSection from "@/components/ComparisonSection";
+import PainPitchSection from "@/components/PainPitchSection";
+import CapabilitiesSection from "@/components/CapabilitiesSection";
 import FeaturesSection from "@/components/FeaturesSection";
+import ComparisonSection from "@/components/ComparisonSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
+import CtaSection from "@/components/CtaSection";
 import FaqSection from "@/components/FaqSection";
-import Forwhosection from "@/components/Forwhosection";
-import Featuresstrategicsection from "@/components/Featuresstrategicsection";
-import ShowcaseSection from "@/components/Showcasesection";
-import PhoneFeatureSection from "@/components/Phonefeaturesection";
 import KelmorLogo from "@/components/KelmorLogo";
 
+const footerLinks = {
+  Produtos: [
+    { label: "kelmor Gestão",      href: "/gestao" },
+    { label: "kelmor IA",          href: "/ia" },
+    { label: "kelmor Chat",        href: "/whatsapp" },
+    { label: "kelmor Sites",       href: "/sites" },
+    { label: "kelmor Atendimento", href: "/chat" },
+  ],
+  Empresa: [
+    { label: "FAQ",        href: "#faq" },
+    { label: "Contato",    href: "#cta" },
+    { label: "Privacidade",href: "#" },
+    { label: "Termos",     href: "#" },
+  ],
+};
+
 const Index = () => (
-  <div className="min-h-screen">
-    <style>{`
-      .ann-bar {
-        background: #1452B0;
-        padding: 9px 20px;
-        text-align: center;
-        position: fixed;
-        top: 0; left: 0; right: 0;
-        z-index: 51;
-        line-height: 1.3;
-      }
-      .ann-bar span {
-        font-size: 12px;
-        font-weight: 700;
-        color: rgba(255,255,255,0.85);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-      .ann-bar strong { color: #fff; }
-      @media (max-width: 500px) { .ann-bar { display: none; } }
-
-      .kelmor-footer-links a {
-        color: rgba(255,255,255,0.35);
-        text-decoration: none;
-        font-size: 13px;
-        transition: color 0.2s;
-      }
-      .kelmor-footer-links a:hover { color: rgba(255,255,255,0.7); }
-    `}</style>
-
-    <div className="ann-bar">
-      <span>Tecnologia feita para corretor brasileiro — <strong>Organize. Converta. Feche.</strong></span>
-    </div>
-
+  <div className="min-h-screen bg-white">
     <Navbar />
     <HeroSection />
+    <StatBannerSection />
+    <ComparisonSection />
+    <CapabilitiesSection />
     <ProductsSection />
     <ProblemSection />
-    <Featuresstrategicsection />
-    <ComparisonSection />
     <FeaturesSection />
-    <ShowcaseSection />
-    <PhoneFeatureSection />
-    <Forwhosection />
+    <PainPitchSection />
+    <TestimonialsSection />
     <FaqSection />
+    <CtaSection />
 
-    <footer style={{ background: "#0a0a0a", borderTop: "1px solid rgba(255,255,255,0.06)", padding: "48px 24px 32px" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, marginBottom: 36 }}>
-          <KelmorLogo variant="light" size={26} />
-          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.3)", margin: 0, textAlign: "center" }}>
-            O sistema feito do zero para corretores e imobiliárias brasileiras.
-          </p>
-        </div>
-        <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", marginBottom: 24 }} />
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
-          <p style={{ fontSize: 12, color: "rgba(255,255,255,0.2)", margin: 0 }}>
-            © 2026 Kelmor. Todos os direitos reservados.
-          </p>
-          <div className="kelmor-footer-links" style={{ display: "flex", gap: 24 }}>
-            <a href="#">Política de Privacidade</a>
-            <a href="#">Termos de Uso</a>
-            <a href="#">Contato</a>
+    <footer className="relative py-16" style={{ background: "#05091a" }}>
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid md:grid-cols-4 gap-10">
+          <div className="md:col-span-2">
+            <KelmorLogo variant="light" size={20} />
+            <p className="mt-4 text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.55)", maxWidth: 320 }}>
+              Tecnologia para empresas que querem crescer com método, no seu ritmo.
+            </p>
           </div>
+
+          {Object.entries(footerLinks).map(([title, links]) => (
+            <div key={title}>
+              <p className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: "rgba(255,255,255,0.4)" }}>{title}</p>
+              <ul className="space-y-2">
+                {links.map((l) => (
+                  <li key={l.label}>
+                    <a href={l.href} className="text-sm transition-colors" style={{ color: "rgba(255,255,255,0.7)", textDecoration: "none" }}
+                      onMouseEnter={e => (e.currentTarget.style.color = "#fff")}
+                      onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.7)")}
+                    >{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-3" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+          <p className="text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>© {new Date().getFullYear()} kelmor. Todos os direitos reservados.</p>
+          <p className="text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>Feito no Brasil 🇧🇷</p>
         </div>
       </div>
     </footer>

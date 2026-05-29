@@ -1,32 +1,43 @@
 import { useState } from "react";
+import { ChevronDown, ArrowRight, LayoutGrid, Bot, MessageCircle, Globe, Headphones } from "lucide-react";
 import { supabase } from "../lib/supabaseClient";
 import KelmorLogo from "./KelmorLogo";
-import { LayoutGrid, Bot, MessageCircle, Globe, Headphones } from "lucide-react";
 
-const produtos = {
-  imobiliario: [
-    { name: "kelmor Gestão", desc: "Pipeline, follow-up e comissões", href: "/gestao", icon: <LayoutGrid size={18} color="#1452B0" strokeWidth={1.8} />, iconBg: "#e8eeff" },
-    { name: "kelmor IA", desc: "SDR de IA atendendo 24h no WhatsApp", href: "/ia", icon: <Bot size={18} color="#7c3aed" strokeWidth={1.8} />, iconBg: "#f0ecff" },
-    { name: "kelmor Chat", desc: "Assistente virtual no seu número", href: "/whatsapp", icon: <MessageCircle size={18} color="#059669" strokeWidth={1.8} />, iconBg: "#e8fdf4" },
-    { name: "kelmor Sites", desc: "Site profissional gerado para você", href: "/sites", icon: <Globe size={18} color="#d97706" strokeWidth={1.8} />, iconBg: "#fff7e6" },
-  ],
-  atendimento: [
-    { name: "kelmor Atendimento", desc: "WhatsApp, e-mail e chat num só lugar", href: "/chat", icon: <Headphones size={18} color="#e11d48" strokeWidth={1.8} />, iconBg: "#fff0f3" },
-  ],
-};
+const products = [
+  {
+    group: "Para imobiliárias",
+    items: [
+      { icon: LayoutGrid, color: "#1452B0", bg: "#e8eeff", name: "kelmor Gestão",      desc: "Pipeline, follow-up e comissões",     href: "/gestao" },
+      { icon: Bot,         color: "#7c3aed", bg: "#f0ecff", name: "kelmor IA",          desc: "SDR de IA atendendo 24h no WhatsApp", href: "/ia" },
+      { icon: MessageCircle,color:"#059669", bg: "#e8fdf4", name: "kelmor Chat",        desc: "Assistente virtual no seu número",    href: "/whatsapp" },
+      { icon: Globe,       color: "#d97706", bg: "#fff7e6", name: "kelmor Sites",       desc: "Site profissional gerado para você",  href: "/sites" },
+    ],
+  },
+  {
+    group: "Para qualquer empresa",
+    items: [
+      { icon: Headphones,  color: "#e11d48", bg: "#fff0f3", name: "kelmor Atendimento", desc: "WhatsApp, e-mail e chat num só lugar", href: "/chat" },
+    ],
+  },
+];
 
 const cargos = [
-  { valor: "Corretor", emoji: "🏠", label: "Corretor" },
-  { valor: "Corretor Autônomo", emoji: "🧑‍💼", label: "Corretor Autônomo" },
-  { valor: "Gerente de Vendas", emoji: "📊", label: "Gerente de Vendas" },
+  { valor: "Corretor",            emoji: "🏠", label: "Corretor" },
+  { valor: "Corretor Autônomo",   emoji: "🧑‍💼", label: "Corretor Autônomo" },
+  { valor: "Gerente de Vendas",   emoji: "📊", label: "Gerente de Vendas" },
   { valor: "Dono de Imobiliária", emoji: "🏢", label: "Dono de Imobiliária" },
 ];
 
+const inputStyle: React.CSSProperties = { width: "100%", padding: "12px 16px", marginBottom: 16, border: "1.5px solid #e5e5e5", borderRadius: 10, fontSize: 15, boxSizing: "border-box", outline: "none", color: "#111" };
+const labelStyle: React.CSSProperties = { display: "block", fontSize: 13, fontWeight: 500, color: "#444", marginBottom: 6 };
+const btnStyle:   React.CSSProperties = { width: "100%", padding: "14px", background: "#1452B0", color: "#fff", border: "none", borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: "pointer", marginBottom: 8 };
+const backBtn:    React.CSSProperties = { width: "100%", padding: "10px", background: "transparent", color: "#888", border: "none", borderRadius: 10, fontSize: 14, cursor: "pointer" };
+
 const LeadFormModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
-  const [step, setStep] = useState(1);
+  const [step, setStep]     = useState(1);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [form, setForm] = useState({ nome: "", whatsapp: "", email: "", cargo: "" });
+  const [form, setForm]     = useState({ nome: "", whatsapp: "", email: "", cargo: "" });
 
   if (!isOpen) return null;
 
@@ -48,10 +59,10 @@ const LeadFormModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
 
   return (
     <div
-      style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, padding: "1rem" }}
+      style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, padding: "1rem" }}
       onClick={(e) => e.target === e.currentTarget && handleClose()}
     >
-      <div style={{ background: "#fff", borderRadius: 20, padding: "2rem", width: "100%", maxWidth: 420, position: "relative", boxShadow: "0 32px 80px rgba(0,0,0,0.3)" }}>
+      <div style={{ background: "#fff", borderRadius: 20, padding: "2rem", width: "100%", maxWidth: 420, position: "relative", boxShadow: "0 32px 80px rgba(0,0,0,0.25)" }}>
         <button onClick={handleClose} style={{ position: "absolute", top: 16, right: 16, background: "#f1f1f1", border: "none", borderRadius: "50%", width: 32, height: 32, fontSize: 18, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#666" }}>×</button>
 
         {success ? (
@@ -99,7 +110,7 @@ const LeadFormModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                   ))}
                 </div>
                 <button onClick={() => form.email && form.cargo && setStep(3)} style={{ ...btnStyle, opacity: form.email && form.cargo ? 1 : 0.5 }}>Continuar →</button>
-                <button onClick={() => setStep(1)} style={backBtnStyle}>← Voltar</button>
+                <button onClick={() => setStep(1)} style={backBtn}>← Voltar</button>
               </>
             )}
 
@@ -114,7 +125,7 @@ const LeadFormModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
                   ))}
                 </div>
                 <button onClick={handleSubmit} disabled={loading} style={btnStyle}>{loading ? "Enviando..." : "✓ Confirmar agendamento"}</button>
-                <button onClick={() => setStep(2)} style={backBtnStyle}>← Voltar</button>
+                <button onClick={() => setStep(2)} style={backBtn}>← Voltar</button>
               </>
             )}
           </>
@@ -124,166 +135,113 @@ const LeadFormModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
   );
 };
 
-const inputStyle: React.CSSProperties = { width: "100%", padding: "12px 16px", marginBottom: 16, border: "1.5px solid #e5e5e5", borderRadius: 10, fontSize: 15, boxSizing: "border-box", outline: "none", color: "#111" };
-const labelStyle: React.CSSProperties = { display: "block", fontSize: 13, fontWeight: 500, color: "#444", marginBottom: 6 };
-const btnStyle: React.CSSProperties = { width: "100%", padding: "14px", background: "#1452B0", color: "#fff", border: "none", borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: "pointer", marginBottom: 8 };
-const backBtnStyle: React.CSSProperties = { width: "100%", padding: "10px", background: "transparent", color: "#888", border: "none", borderRadius: 10, fontSize: 14, cursor: "pointer" };
-
 const Navbar = () => {
+  const [open, setOpen]         = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   return (
     <>
-      <style>{`
-        .kelmor-nav { position: fixed; top: 36px; left: 0; right: 0; z-index: 50; background: #000; border-bottom: 1px solid rgba(255,255,255,0.07); }
-        @media (max-width: 500px) { .kelmor-nav { top: 0 !important; } }
+      <header className="fixed top-0 inset-x-0 z-50">
+        <div className="mx-auto max-w-7xl px-6">
+          <div
+            className="mt-4 flex items-center justify-between rounded-full px-6 py-3"
+            style={{
+              background: "rgba(255,255,255,0.88)",
+              backdropFilter: "blur(20px)",
+              WebkitBackdropFilter: "blur(20px)",
+              border: "1px solid rgba(5,9,26,0.07)",
+              boxShadow: "0 4px 24px rgba(5,9,26,0.05)",
+            }}
+          >
+            <KelmorLogo variant="dark" size={20} />
 
-        .nav-produtos-btn {
-          display: flex; align-items: center; gap: 5px;
-          font-size: 14px; color: rgba(255,255,255,0.55); background: none; border: none;
-          cursor: pointer; font-weight: 500; padding: 0; transition: color 0.2s;
-        }
-        .nav-produtos-btn:hover { color: #fff; }
-        .nav-produtos-btn svg { transition: transform 0.2s; }
-        .nav-produtos-btn.open svg { transform: rotate(180deg); }
+            {/* Desktop nav */}
+            <nav className="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2">
 
-        .nav-dropdown {
-          position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
-          background: #fff; border: 1px solid rgba(0,0,0,0.09); border-radius: 18px;
-          width: 620px; overflow: hidden;
-          box-shadow: 0 4px 6px -2px rgba(0,0,0,0.06), 0 24px 56px -8px rgba(0,0,0,0.16);
-          display: none; z-index: 100;
-        }
-        .nav-dropdown.open { display: block; }
-        .nav-dropdown::before {
-          content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
-          width: 12px; height: 12px; background: #fff; border: 1px solid rgba(0,0,0,0.09);
-          border-right: none; border-bottom: none; rotate: 45deg;
-        }
-
-        .nav-dd-inner { display: flex; }
-
-        .nav-dd-col-left {
-          flex: 1.1; padding: 22px 20px; border-right: 1px solid #f0f0f0;
-        }
-        .nav-dd-col-right {
-          flex: 0.9; padding: 22px 20px;
-        }
-
-        .nav-dropdown-category {
-          font-size: 10px; font-weight: 700; color: #bbb;
-          letter-spacing: 0.11em; text-transform: uppercase; margin-bottom: 6px; padding: 0 2px;
-        }
-
-        .nav-dropdown-item {
-          display: flex; align-items: center; gap: 11px; padding: 9px 10px;
-          border-radius: 10px; text-decoration: none; transition: background 0.13s; cursor: pointer;
-        }
-        .nav-dropdown-item:hover { background: #f5f7ff; }
-        .nav-dropdown-item:hover .nav-item-name { color: #1452B0; }
-
-        .nav-item-icon {
-          width: 36px; height: 36px; border-radius: 9px;
-          display: flex; align-items: center; justify-content: center;
-          flex-shrink: 0; transition: filter 0.13s;
-        }
-        .nav-dropdown-item:hover .nav-item-icon { filter: brightness(0.95); }
-
-        .nav-item-name { font-size: 13px; font-weight: 600; color: #111; line-height: 1.2; transition: color 0.13s; }
-        .nav-item-desc { font-size: 11px; color: #aaa; margin-top: 1px; line-height: 1.3; }
-
-        .nav-dd-promo {
-          margin-top: 14px; background: #f0f5ff; border: 1px solid rgba(20,82,176,0.12);
-          border-radius: 12px; padding: 14px 16px; cursor: pointer; transition: background 0.15s;
-        }
-        .nav-dd-promo:hover { background: #e6eeff; }
-      `}</style>
-
-      <nav className="kelmor-nav">
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px", display: "flex", alignItems: "center", justifyContent: "space-between", height: 68, position: "relative" }}>
-
-          <a href="/" style={{ textDecoration: "none" }}>
-            <KelmorLogo variant="light" size={22} />
-          </a>
-
-          {/* Desktop links */}
-          <div className="hidden md:flex" style={{ alignItems: "center", gap: 32 }}>
-
-            {/* Dropdown Produtos */}
-            <div style={{ position: "relative" }}>
-              <button
-                className={`nav-produtos-btn${dropdownOpen ? " open" : ""}`}
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-                onBlur={() => setTimeout(() => setDropdownOpen(false), 150)}
+              {/* Dropdown */}
+              <div
+                className="relative"
+                onMouseEnter={() => setOpen(true)}
+                onMouseLeave={() => setOpen(false)}
               >
-                Produtos
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                  <path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
+                <button className="inline-flex items-center gap-1 px-4 py-2 text-sm font-medium text-[#2d3142] hover:text-[#05091a] transition-colors rounded-lg hover:bg-black/5">
+                  Produtos
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+                </button>
 
-              <div className={`nav-dropdown${dropdownOpen ? " open" : ""}`}>
-                <div className="nav-dd-inner">
+                {open && (
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3" style={{ width: 620 }}>
+                    <div
+                      className="rounded-2xl bg-white p-6 grid grid-cols-2 gap-6 border border-black/5"
+                      style={{ boxShadow: "0 20px 60px rgba(5,9,26,0.13)" }}
+                    >
+                      {products.map((group) => (
+                        <div key={group.group}>
+                          <p className="text-[10px] font-bold uppercase tracking-widest text-[#aaa] mb-3">
+                            {group.group}
+                          </p>
+                          <div className="space-y-0.5">
+                            {group.items.map((item) => {
+                              const Icon = item.icon;
+                              return (
+                                <a
+                                  key={item.name}
+                                  href={item.href}
+                                  className="flex items-center gap-3 p-2.5 -mx-2 rounded-xl hover:bg-[#f5f7ff] transition-colors group"
+                                  style={{ textDecoration: "none" }}
+                                >
+                                  <span
+                                    className="grid place-items-center w-9 h-9 rounded-lg shrink-0"
+                                    style={{ background: item.bg }}
+                                  >
+                                    <Icon className="w-4 h-4" style={{ color: item.color }} strokeWidth={1.9} />
+                                  </span>
+                                  <span>
+                                    <span className="block text-[13px] font-semibold text-[#111] group-hover:text-[#1452B0] transition-colors">{item.name}</span>
+                                    <span className="block text-[11px] text-[#aaa] mt-0.5">{item.desc}</span>
+                                  </span>
+                                </a>
+                              );
+                            })}
 
-                  {/* Coluna esquerda — IMOBILIÁRIAS */}
-                  <div className="nav-dd-col-left">
-                    <div className="nav-dropdown-category">PARA IMOBILIÁRIAS</div>
-                    {produtos.imobiliario.map((p) => (
-                      <a key={p.href} href={p.href} className="nav-dropdown-item">
-                        <span className="nav-item-icon" style={{ background: p.iconBg }}>{p.icon}</span>
-                        <div>
-                          <div className="nav-item-name">{p.name}</div>
-                          <div className="nav-item-desc">{p.desc}</div>
+                            {/* Promo card only in second column */}
+                            {group.group === "Para qualquer empresa" && (
+                              <div
+                                className="mt-3 rounded-xl p-4 cursor-pointer"
+                                style={{ background: "#f0f5ff", border: "1px solid rgba(20,82,176,0.12)" }}
+                                onClick={() => { setOpen(false); setModalOpen(true); }}
+                              >
+                                <div className="text-[13px] font-bold text-[#1452B0] mb-1">Novo na kelmor?</div>
+                                <p className="text-[11.5px] text-[#555] leading-snug">Veja em 15 minutos como tudo se encaixa no seu dia a dia.</p>
+                              </div>
+                            )}
+                          </div>
                         </div>
-                      </a>
-                    ))}
-                  </div>
-
-                  {/* Coluna direita — QUALQUER EMPRESA */}
-                  <div className="nav-dd-col-right">
-                    <div className="nav-dropdown-category">PARA QUALQUER EMPRESA</div>
-                    {produtos.atendimento.map((p) => (
-                      <a key={p.href} href={p.href} className="nav-dropdown-item">
-                        <span className="nav-item-icon" style={{ background: p.iconBg }}>{p.icon}</span>
-                        <div>
-                          <div className="nav-item-name">{p.name}</div>
-                          <div className="nav-item-desc">{p.desc}</div>
-                        </div>
-                      </a>
-                    ))}
-
-                    <div className="nav-dd-promo" onClick={() => setModalOpen(true)}>
-                      <div style={{ fontSize: 13, fontWeight: 700, color: "#1452B0", marginBottom: 5 }}>Novo na kelmor?</div>
-                      <p style={{ fontSize: 12, color: "#555", lineHeight: 1.55, margin: 0 }}>Veja em 15 minutos como tudo se encaixa no seu dia a dia.</p>
+                      ))}
                     </div>
                   </div>
-
-                </div>
+                )}
               </div>
-            </div>
 
-            {[
-              { label: "Funcionalidades", href: "#funcionalidades" },
-              { label: "FAQ", href: "#faq" },
-            ].map((l) => (
-              <a key={l.href} href={l.href} style={{ fontSize: 14, color: "rgba(255,255,255,0.55)", textDecoration: "none", fontWeight: 500, transition: "color 0.2s" }}
-                onMouseEnter={e => (e.currentTarget.style.color = "#fff")}
-                onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.55)")}
-              >
-                {l.label}
+              <a href="#faq" className="px-4 py-2 text-sm font-medium text-[#2d3142] hover:text-[#05091a] transition-colors rounded-lg hover:bg-black/5">
+                FAQ
               </a>
-            ))}
-          </div>
+            </nav>
 
-          <button
-            onClick={() => setModalOpen(true)}
-            style={{ padding: "11px 24px", background: "#1452B0", color: "#fff", border: "none", borderRadius: 8, fontSize: 14, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", letterSpacing: "0.01em" }}
-          >
-            Agendar demo →
-          </button>
+            <button
+              onClick={() => setModalOpen(true)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white rounded-full transition-all hover:brightness-110 active:scale-95"
+              style={{
+                background: "linear-gradient(135deg, #1452B0, #2563eb)",
+                boxShadow: "0 4px 14px rgba(20,82,176,0.35)",
+              }}
+            >
+              Agendar demo
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
-      </nav>
+      </header>
 
       <LeadFormModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </>

@@ -1,105 +1,45 @@
-const problems = [
-  {
-    icon: "⏱",
-    title: "Lead espera",
-    description: "O lead quente chega fora do expediente e fica sem resposta até o próximo dia útil.",
-  },
-  {
-    icon: "🔀",
-    title: "Corretor faz triagem",
-    description: "A negociação é interrompida para responder pergunta repetida de quem ainda nem decidiu.",
-  },
-  {
-    icon: "❄️",
-    title: "Contato frio toma tempo",
-    description: "Você gasta horas com leads que não estão prontos para avançar.",
-  },
-  {
-    icon: "🌡",
-    title: "Quente sem prioridade",
-    description: "Sem qualificação, todos os contatos parecem iguais e o realmente bom passa despercebido.",
-  },
-  {
-    icon: "📉",
-    title: "Gestão sem clareza",
-    description: "Volume de lead vira ruído. Falta visibilidade sobre o que merece foco.",
-  },
-  {
-    icon: "💬",
-    title: "Resposta inconsistente",
-    description: "Cada corretor responde de um jeito, com um ritmo diferente, em um canal diferente.",
-  },
+import { Clock, FileSpreadsheet, MessageCircleOff, UserX, TrendingDown, BarChart2 } from "lucide-react";
+
+const pains = [
+  { icon: Clock,           title: "Lead que esfria em minutos",   desc: "Você responde em 2 horas, o concorrente respondeu em 2 minutos." },
+  { icon: FileSpreadsheet, title: "Planilha que ninguém atualiza", desc: "Informação espalhada, follow-up esquecido, oportunidade perdida." },
+  { icon: MessageCircleOff,title: "WhatsApp virou caos",           desc: "Centenas de conversas misturadas, sem histórico organizado." },
+  { icon: UserX,           title: "Lead sumiu sem aviso",          desc: "Você esqueceu de retornar e ele já fechou com o concorrente." },
+  { icon: TrendingDown,    title: "Sem visão do funil",            desc: "Você não sabe quantos leads estão em cada etapa nem por que perdeu." },
+  { icon: BarChart2,       title: "Sem dados, sem decisão",        desc: "Sem métricas claras, você opera no escuro e repete os mesmos erros." },
 ];
 
 const ProblemSection = () => (
-  <section style={{ background: "#fff", padding: "88px 20px" }}>
-    <style>{`
-      .prob-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        margin-bottom: 32px;
-      }
-      @media (max-width: 768px) {
-        .prob-grid { grid-template-columns: repeat(2, 1fr) !important; }
-        .prob-header { flex-direction: column !important; gap: 24px !important; }
-        .prob-header-text { max-width: 100% !important; }
-      }
-      @media (max-width: 480px) {
-        .prob-grid { grid-template-columns: 1fr !important; }
-      }
-    `}</style>
-
-    <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-
-      {/* Header row */}
-      <div className="prob-header" style={{ display: "flex", alignItems: "flex-start", gap: 60, marginBottom: 52 }}>
-        <div style={{ flex: 1 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
-            <div style={{ width: 32, height: 2, background: "#1452B0" }} />
-            <span style={{ fontSize: 11, fontWeight: 700, color: "#1452B0", letterSpacing: "0.12em", textTransform: "uppercase" as const }}>
-              O PROBLEMA
-            </span>
-          </div>
-          <h2 style={{ fontSize: "clamp(2rem, 4.5vw, 3.2rem)", fontWeight: 900, color: "#111", lineHeight: 1.1, margin: 0 }}>
-            Enquanto você responde<br />um lead,{" "}
-            <em style={{ fontStyle: "italic", fontWeight: 900, color: "#555" }}>outro já esfriou.</em>
-          </h2>
-        </div>
-
-        <div className="prob-header-text" style={{ maxWidth: 380, paddingTop: 8 }}>
-          <p style={{ fontSize: 15, color: "#888", lineHeight: 1.75, margin: 0 }}>
-            Corretores recebem contatos por portais, site, campanhas, WhatsApp e redes sociais. Todos exigem resposta rápida. Quando o primeiro atendimento depende só de você, a operação perde velocidade — e comissão.
-          </p>
-        </div>
+  <section className="relative py-24 md:py-32" style={{ background: "#fafafa" }}>
+    <div className="mx-auto max-w-7xl px-6">
+      <div className="max-w-3xl mb-16">
+        <p className="text-sm font-semibold uppercase tracking-wider text-[#1452B0] mb-3">
+          O problema
+        </p>
+        <h2 className="font-display font-bold text-4xl md:text-5xl lg:text-6xl text-[#05091a] tracking-tight leading-[1.05]">
+          Enquanto você responde um lead,
+          <br />
+          <span className="text-[#2d3142]/60">outro já esfriou.</span>
+        </h2>
       </div>
 
-      {/* Cards */}
-      <div className="prob-grid">
-        {problems.map((p) => (
-          <div
-            key={p.title}
-            style={{ background: "#f8f9fb", border: "1px solid rgba(0,0,0,0.07)", borderRadius: 16, padding: "24px 22px" }}
-          >
-            <div style={{ fontSize: 22, marginBottom: 14, width: 40, height: 40, borderRadius: 10, background: "rgba(20,82,176,0.08)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              {p.icon}
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {pains.map((p) => {
+          const Icon = p.icon;
+          return (
+            <div
+              key={p.title}
+              className="p-7 rounded-2xl bg-white border border-[#05091a]/5 hover:border-[#05091a]/15 transition-colors"
+            >
+              <span className="grid place-items-center w-10 h-10 rounded-lg bg-[#05091a]/5 mb-5">
+                <Icon className="w-5 h-5 text-[#2d3142]" strokeWidth={2} />
+              </span>
+              <h3 className="font-semibold text-lg text-[#05091a] mb-2">{p.title}</h3>
+              <p className="text-sm text-[#2d3142]/70 leading-relaxed">{p.desc}</p>
             </div>
-            <h3 style={{ fontSize: 15, fontWeight: 700, color: "#111", marginBottom: 8 }}>{p.title}</h3>
-            <p style={{ fontSize: 13, color: "#777", lineHeight: 1.65, margin: 0 }}>{p.description}</p>
-          </div>
-        ))}
+          );
+        })}
       </div>
-
-      {/* Callout */}
-      <div style={{ background: "#111", borderRadius: 16, padding: "28px 36px" }}>
-        <p style={{ fontSize: 18, fontWeight: 700, color: "#fff", margin: "0 0 6px" }}>
-          O gargalo não está só em gerar leads.
-        </p>
-        <p style={{ fontSize: 18, fontStyle: "italic", color: "#1452B0", margin: 0, fontWeight: 600 }}>
-          Está em responder, entender e priorizar cada um deles.
-        </p>
-      </div>
-
     </div>
   </section>
 );

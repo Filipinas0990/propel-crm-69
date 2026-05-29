@@ -62,11 +62,7 @@ const IaPage = () => {
   return (
     <div className="min-h-screen" style={{ background: "#fff", fontFamily: "Inter, system-ui, sans-serif" }}>
       <style>{`
-        .ia-ann-bar { background: #1452B0; padding: 9px 20px; text-align: center; position: fixed; top: 0; left: 0; right: 0; z-index: 51; }
-        .ia-ann-bar span { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.85); letter-spacing: 0.08em; text-transform: uppercase; }
-        @media (max-width: 500px) { .ia-ann-bar { display: none; } }
-
-        .ia-cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.ia-cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .ia-status-row { display: grid; grid-template-columns: 160px 1fr 1fr; gap: 0; align-items: start; padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,0.07); }
         .ia-prob-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 
@@ -92,7 +88,6 @@ const IaPage = () => {
         .kelmor-footer-links a:hover { color: rgba(255,255,255,0.7); }
       `}</style>
 
-      <div className="ia-ann-bar"><span>Kelmor IA — Agente de atendimento para imobiliárias</span></div>
       <Navbar />
 
       {/* ── HERO ── */}

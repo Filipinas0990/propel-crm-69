@@ -1,129 +1,131 @@
+import { ArrowRight, LayoutGrid, Bot, MessageCircle, Globe, Headphones } from "lucide-react";
+
 const products = [
   {
-    tag: "IMOBILIÁRIO",
-    icon: "📊",
-    name: "Kelmor Gestão",
-    desc: "Pipeline de vendas, gestão de leads, follow-up automático, histórico de visitas e controle de comissões. Tudo em um só lugar, feito para o ritmo do corretor brasileiro.",
+    icon: LayoutGrid,
+    color: "#1452B0",
+    bg: "#e8eeff",
+    name: "kelmor Gestão",
     href: "/gestao",
-    features: ["Funil de leads visual", "Follow-up automático", "Controle de comissões", "Integração com WhatsApp"],
-    cta: "Conhecer o Kelmor Gestão",
-    badge: null,
+    desc: "Centralize leads, organize seu pipeline e acompanhe resultados em um só lugar.",
+    pills: ["Pipeline visual", "Follow-up", "Relatórios", "Métricas"],
   },
   {
-    tag: "IMOBILIÁRIO",
-    icon: "🤖",
-    name: "Kelmor IA",
-    desc: "Inteligência artificial que qualifica leads, responde perguntas e agenda visitas automaticamente pelo WhatsApp — sem o corretor precisar estar online.",
+    icon: Bot,
+    color: "#7c3aed",
+    bg: "#f0ecff",
+    name: "kelmor IA",
     href: "/ia",
-    features: ["Qualificação automática", "Atendimento 24h", "Agendamento por IA", "Integrado ao funil"],
-    cta: "Conhecer o Kelmor IA",
-    badge: "Em breve",
+    desc: "Um agente de IA que atende seus leads no WhatsApp 24 horas como um SDR humano.",
+    pills: ["WhatsApp 24h", "Qualifica leads", "Agenda automática", "Aprende com você"],
   },
   {
-    tag: "IMOBILIÁRIO",
-    icon: "💬",
-    name: "Kelmor Chat",
-    desc: "Assistente virtual que fica no WhatsApp do corretor. Responde leads, agenda visitas e mantém o contato aquecido — tudo dentro do número do próprio corretor.",
+    icon: MessageCircle,
+    color: "#059669",
+    bg: "#e8fdf4",
+    name: "kelmor Chat",
     href: "/whatsapp",
-    features: ["No WhatsApp do corretor", "Respostas automáticas", "Agendamento de visitas", "Histórico integrado"],
-    cta: "Conhecer o Kelmor Chat",
-    badge: "Em breve",
+    desc: "Assistente virtual que responde no seu próprio número, sem perder a personalização.",
+    pills: ["Seu número", "Respostas rápidas", "Histórico unificado"],
   },
   {
-    tag: "IMOBILIÁRIO",
-    icon: "🌐",
-    name: "Kelmor Sites",
-    desc: "Site profissional para corretor ou imobiliária gerado automaticamente, com catálogo de imóveis, formulário de contato e integração com o sistema de leads.",
+    icon: Globe,
+    color: "#d97706",
+    bg: "#fff7e6",
+    name: "kelmor Sites",
     href: "/sites",
-    features: ["Site em minutos", "Catálogo de imóveis", "Captação automática", "Domínio próprio"],
-    cta: "Conhecer o Kelmor Sites",
-    badge: "Em breve",
+    desc: "Um site profissional gerado automaticamente, com seu catálogo sempre atualizado.",
+    pills: ["Setup em minutos", "SEO pronto", "Catálogo automático"],
   },
   {
-    tag: "ATENDIMENTO",
-    icon: "🎧",
-    name: "Kelmor Atendimento",
-    desc: "Sistema multicanal de atendimento para qualquer empresa. Centralize WhatsApp, e-mail e chat em um único painel — com times, filas e automações.",
+    icon: Headphones,
+    color: "#e11d48",
+    bg: "#fff0f3",
+    name: "kelmor Atendimento",
     href: "/chat",
-    features: ["Multicanal unificado", "Times e filas", "Respostas rápidas", "Relatórios de atendimento"],
-    cta: "Conhecer o Kelmor Atendimento",
-    badge: "Em breve",
+    desc: "Sistema multicanal para qualquer empresa: WhatsApp, e-mail e chat unificados.",
+    pills: ["Multicanal", "Equipe", "Atribuição automática", "Métricas"],
   },
 ];
 
+
 const ProductsSection = () => (
-  <section id="produtos" style={{ background: "#fff", padding: "88px 20px" }}>
+  <section id="produtos" className="relative py-24 md:py-32 bg-white">
     <style>{`
-      .prod-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
-      }
-      @media (max-width: 768px) {
-        .prod-grid { grid-template-columns: 1fr !important; }
-      }
+      .prod-card { transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+      .prod-card:hover { border-color: rgba(20,82,176,0.22) !important; box-shadow: 0 12px 40px rgba(20,82,176,0.09); transform: translateY(-2px); }
+      .prod-card:hover .prod-cta { color: #1452B0 !important; }
+      .prod-card:hover .prod-cta svg { transform: translateX(3px); }
+      .prod-cta svg { transition: transform 0.2s; }
     `}</style>
 
-    <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+    <div className="mx-auto max-w-7xl px-6">
 
-      <div style={{ textAlign: "center", marginBottom: 56 }}>
-        <p style={{ fontSize: 12, fontWeight: 700, color: "#1452B0", letterSpacing: "0.12em", textTransform: "uppercase" as const, marginBottom: 16 }}>
-          PRODUTOS
-        </p>
-        <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, color: "#111", lineHeight: 1.1, marginBottom: 16 }}>
-          Uma plataforma completa<br />para o mercado imobiliário
+      {/* Header */}
+      <div className="max-w-2xl mb-14">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1452B0] mb-3">Produtos</p>
+        <h2 className="font-display font-bold text-4xl md:text-5xl text-[#05091a] tracking-tight leading-[1.08]">
+          Tudo que você precisa para<br />crescer mais.
         </h2>
-        <p style={{ fontSize: 16, color: "#888", maxWidth: 560, margin: "0 auto", lineHeight: 1.7 }}>
-          Cada produto resolve um problema específico. Use separado ou integrado — o Kelmor se adapta ao seu momento.
+        <p className="mt-4 text-lg text-[#2d3142]/70">
+          Cinco produtos que se conectam — você usa o que faz sentido pro seu ritmo.
         </p>
       </div>
 
-      <div className="prod-grid">
-        {products.map((p) => (
-          <a
-            key={p.name}
-            href={p.href}
-            style={{ textDecoration: "none", display: "flex", flexDirection: "column", background: "#f8f9fb", border: "1.5px solid rgba(0,0,0,0.07)", borderRadius: 20, padding: "28px 28px 24px", transition: "border-color 0.2s, box-shadow 0.2s", cursor: "pointer" }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(20,82,176,0.3)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 32px rgba(20,82,176,0.08)"; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,0,0,0.07)"; (e.currentTarget as HTMLElement).style.boxShadow = "none"; }}
-          >
-            {/* Tag + Badge */}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-              <span style={{ fontSize: 10, fontWeight: 700, color: "#1452B0", letterSpacing: "0.1em", textTransform: "uppercase" as const }}>{p.tag}</span>
-              {p.badge && (
-                <span style={{ fontSize: 10, fontWeight: 700, color: "#fff", background: "#2d3142", padding: "3px 10px", borderRadius: 999, letterSpacing: "0.05em" }}>{p.badge}</span>
-              )}
-            </div>
-
-            {/* Icon + Name */}
-            <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 14 }}>
-              <div style={{ width: 48, height: 48, borderRadius: 14, background: "rgba(20,82,176,0.1)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0 }}>
-                {p.icon}
+      {/* Grid */}
+      <div className="grid md:grid-cols-2 gap-5">
+        {products.map((p) => {
+          const Icon = p.icon;
+          return (
+            <a
+              key={p.name}
+              href={p.href}
+              className="prod-card relative flex flex-col rounded-2xl p-7 no-underline"
+              style={{
+                border: "1.5px solid rgba(5,9,26,0.07)",
+                background: "#fafaf9",
+                textDecoration: "none",
+                ...(p.name === "kelmor Atendimento"
+                  ? { gridColumn: "1 / -1", maxWidth: 620, marginLeft: "auto", marginRight: "auto", width: "100%" }
+                  : {}),
+              }}
+            >
+              {/* Icon */}
+              <div className="flex items-center gap-3 mb-5">
+                <span
+                  className="grid place-items-center w-11 h-11 rounded-xl"
+                  style={{ background: p.bg }}
+                >
+                  <Icon className="w-5 h-5" style={{ color: p.color }} strokeWidth={1.9} />
+                </span>
               </div>
-              <h3 style={{ fontSize: 20, fontWeight: 800, color: "#111", margin: 0 }}>{p.name}</h3>
-            </div>
 
-            {/* Description */}
-            <p style={{ fontSize: 14, color: "#666", lineHeight: 1.7, margin: "0 0 18px", flex: 1 }}>{p.desc}</p>
+              {/* Content */}
+              <h3 className="font-display font-bold text-xl mb-2" style={{ color: "#05091a" }}>{p.name}</h3>
+              <p className="text-sm leading-relaxed mb-5 flex-1" style={{ color: "rgba(45,49,66,0.7)" }}>{p.desc}</p>
 
-            {/* Features */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 20 }}>
-              {p.features.map((f) => (
-                <span key={f} style={{ fontSize: 12, color: "#1452B0", background: "rgba(20,82,176,0.08)", border: "1px solid rgba(20,82,176,0.15)", borderRadius: 6, padding: "4px 10px", fontWeight: 500 }}>{f}</span>
-              ))}
-            </div>
+              {/* Pills */}
+              <div className="flex flex-wrap gap-2 mb-6">
+                {p.pills.map((pill) => (
+                  <span
+                    key={pill}
+                    className="text-[11px] font-medium px-2.5 py-1 rounded-full"
+                    style={{ color: "#2d3142", border: "1px solid rgba(5,9,26,0.10)", background: "#fff" }}
+                  >
+                    {pill}
+                  </span>
+                ))}
+              </div>
 
-            {/* CTA */}
-            <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 700, color: "#1452B0" }}>
-              {p.cta}
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M3 8H13M9 4L13 8L9 12" stroke="#1452B0" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
-          </a>
-        ))}
+              {/* CTA link */}
+              <div className="prod-cta flex items-center gap-1.5 text-sm font-semibold" style={{ color: "rgba(5,9,26,0.4)" }}>
+                Conhecer o {p.name}
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </a>
+          );
+        })}
       </div>
-
     </div>
   </section>
 );

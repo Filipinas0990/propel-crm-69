@@ -11,18 +11,7 @@ import FaqSection from "@/components/FaqSection";
 import KelmorLogo from "@/components/KelmorLogo";
 
 const GestaoPage = () => (
-  <div className="min-h-screen">
-    <style>{`
-      .ann-bar { background: #1452B0; padding: 9px 20px; text-align: center; position: fixed; top: 0; left: 0; right: 0; z-index: 51; line-height: 1.3; }
-      .ann-bar span { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.85); letter-spacing: 0.08em; text-transform: uppercase; }
-      .ann-bar strong { color: #fff; }
-      @media (max-width: 500px) { .ann-bar { display: none; } }
-      .kelmor-footer-links a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 13px; transition: color 0.2s; }
-      .kelmor-footer-links a:hover { color: rgba(255,255,255,0.7); }
-    `}</style>
-    <div className="ann-bar">
-      <span>Tecnologia feita para corretor brasileiro — <strong>Organize. Converta. Feche.</strong></span>
-    </div>
+  <div className="min-h-screen bg-white">
     <Navbar />
     <HeroSection />
     <ProblemSection />
