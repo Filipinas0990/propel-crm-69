@@ -16,7 +16,7 @@ const products = [
   {
     group: "Para qualquer empresa",
     items: [
-      { icon: Headphones,  color: "#e11d48", bg: "#fff0f3", name: "kelmor Atendimento", desc: "WhatsApp, e-mail e chat num só lugar", href: "/chat" },
+      { icon: Headphones,  color: "#e11d48", bg: "#fff0f3", name: "Speedchat", desc: "WhatsApp, e-mail e chat num só lugar", href: "/speedchat" },
     ],
   },
 ];

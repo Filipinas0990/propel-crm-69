@@ -26,7 +26,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/gestao" element={<GestaoPage />} />
           <Route path="/ia" element={<IaPage />} />
-          <Route path="/chat" element={<ChatPage />} />
+          <Route path="/speedchat" element={<ChatPage />} />
           <Route path="/whatsapp" element={<WhatsappPage />} />
           <Route path="/sites" element={<SitesPage />} />
           <Route path="/admin" element={<Admin />} />
