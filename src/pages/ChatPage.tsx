@@ -211,7 +211,7 @@ function AgentMock() {
           ))}
         </div>
       </div>
-      <div className="absolute -right-2 top-2 space-y-2">
+      <div className="hidden sm:flex flex-col absolute -right-2 top-2 space-y-2">
         {[0, 1, 2].map((i) => (
           <div key={i} className="flex items-center gap-1.5 bg-white rounded-full px-2 py-1.5" style={{ boxShadow: "0 4px 12px rgba(0,0,0,0.1)" }}>
             <span className="w-5 h-5 rounded-full shrink-0" style={{ background: `${G.primary}30` }} />
@@ -394,43 +394,44 @@ const ChatPage = () => {
               <span style={{ color: G.primary }}>qualquer um</span>
             </h2>
 
-            {/* Table */}
-            <div className="rounded-2xl overflow-hidden border" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
-              {/* Header */}
-              <div className="grid grid-cols-2">
-                <div className="px-8 py-5 text-center border-b border-r" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
-                  <span className="text-xl font-bold" style={{ color: G.inkSoft }}>Outras soluções</span>
+            {/* Table — scrollable on mobile */}
+            <div className="overflow-x-auto rounded-2xl border" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
+              <div style={{ minWidth: 480 }}>
+                {/* Header */}
+                <div className="grid grid-cols-2">
+                  <div className="px-5 py-5 text-center border-b border-r" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
+                    <span className="text-xl font-bold" style={{ color: G.inkSoft }}>Outras soluções</span>
+                  </div>
+                  <div className="px-5 py-5 text-center border-b flex items-center justify-center gap-2.5" style={{ borderColor: "rgba(0,0,0,0.09)", background: `${G.primary}07` }}>
+                    <span className="text-xl font-bold" style={{ color: G.ink }}>Speedchat</span>
+                    <span className="text-[11px] font-bold px-3 py-1 rounded-full border" style={{ color: G.primary, borderColor: `${G.primary}35`, background: `${G.primary}0d` }}>
+                      by kelmor
+                    </span>
+                  </div>
                 </div>
-                <div className="px-8 py-5 text-center border-b flex items-center justify-center gap-2.5" style={{ borderColor: "rgba(0,0,0,0.09)", background: `${G.primary}07` }}>
-                  <span className="text-xl font-bold" style={{ color: G.ink }}>Speedchat</span>
-                  <span className="text-[11px] font-bold px-3 py-1 rounded-full border" style={{ color: G.primary, borderColor: `${G.primary}35`, background: `${G.primary}0d` }}>
-                    by kelmor
-                  </span>
-                </div>
+                {/* Rows */}
+                {[
+                  { bad: "Pagamento por disparos ou janelas de conversas", good: "Pacote fixo por volume de contatos" },
+                  { bad: "+R$2.000 por mês e mínimo de 5 atendentes", good: "Planos acessíveis a partir de 100 contatos por mês" },
+                  { bad: "Alto custo de implementação da plataforma", good: "Implementação com gerente de contas exclusivo" },
+                  { bad: "Plataforma criada para SAC e suporte", good: "Plataforma criada para times de marketing e vendas" },
+                ].map((row, i) => (
+                  <div key={i} className="grid grid-cols-2" style={{ borderBottom: i < 3 ? "1px solid rgba(0,0,0,0.06)" : "none" }}>
+                    <div className="px-5 py-5 flex items-start gap-3 border-r" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
+                      <span className="w-[22px] h-[22px] rounded-full border-2 border-red-400 grid place-items-center shrink-0 mt-0.5">
+                        <span className="text-red-400 font-bold leading-none" style={{ fontSize: 13 }}>×</span>
+                      </span>
+                      <span className="text-sm leading-relaxed" style={{ color: G.inkSoft }}>{row.bad}</span>
+                    </div>
+                    <div className="px-5 py-5 flex items-start gap-3" style={{ background: `${G.primary}06` }}>
+                      <span className="w-[22px] h-[22px] rounded-full border-2 grid place-items-center shrink-0 mt-0.5" style={{ borderColor: G.primary }}>
+                        <span className="font-bold leading-none" style={{ color: G.primary, fontSize: 11 }}>✓</span>
+                      </span>
+                      <span className="text-sm leading-relaxed" style={{ color: G.ink }}>{row.good}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
-
-              {/* Rows */}
-              {[
-                { bad: "Pagamento por disparos ou janelas de conversas", good: "Pacote fixo por volume de contatos" },
-                { bad: "+R$2.000 por mês e mínimo de 5 atendentes", good: "Planos acessíveis a partir de 100 contatos por mês" },
-                { bad: "Alto custo de implementação da plataforma", good: "Implementação com gerente de contas exclusivo" },
-                { bad: "Plataforma criada para SAC e suporte", good: "Plataforma criada para times de marketing e vendas" },
-              ].map((row, i) => (
-                <div key={i} className="grid grid-cols-2" style={{ borderBottom: i < 3 ? "1px solid rgba(0,0,0,0.06)" : "none" }}>
-                  <div className="px-8 py-5 flex items-start gap-3 border-r" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
-                    <span className="w-[22px] h-[22px] rounded-full border-2 border-red-400 grid place-items-center shrink-0 mt-0.5">
-                      <span className="text-red-400 font-bold leading-none" style={{ fontSize: 13 }}>×</span>
-                    </span>
-                    <span className="text-sm leading-relaxed" style={{ color: G.inkSoft }}>{row.bad}</span>
-                  </div>
-                  <div className="px-8 py-5 flex items-start gap-3" style={{ background: `${G.primary}06` }}>
-                    <span className="w-[22px] h-[22px] rounded-full border-2 grid place-items-center shrink-0 mt-0.5" style={{ borderColor: G.primary }}>
-                      <span className="font-bold leading-none" style={{ color: G.primary, fontSize: 11 }}>✓</span>
-                    </span>
-                    <span className="text-sm leading-relaxed" style={{ color: G.ink }}>{row.good}</span>
-                  </div>
-                </div>
-              ))}
             </div>
 
             {/* CTA strip */}
