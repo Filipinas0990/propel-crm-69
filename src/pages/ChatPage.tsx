@@ -394,45 +394,59 @@ const ChatPage = () => {
               <span style={{ color: G.primary }}>qualquer um</span>
             </h2>
 
-            {/* Table — scrollable on mobile */}
-            <div className="overflow-x-auto rounded-2xl border" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
-              <div style={{ minWidth: 480 }}>
-                {/* Header */}
-                <div className="grid grid-cols-2">
-                  <div className="px-5 py-5 text-center border-b border-r" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
-                    <span className="text-xl font-bold" style={{ color: G.inkSoft }}>Outras soluções</span>
-                  </div>
-                  <div className="px-5 py-5 text-center border-b flex items-center justify-center gap-2.5" style={{ borderColor: "rgba(0,0,0,0.09)", background: `${G.primary}07` }}>
-                    <span className="text-xl font-bold" style={{ color: G.ink }}>Speedchat</span>
-                    <span className="text-[11px] font-bold px-3 py-1 rounded-full border" style={{ color: G.primary, borderColor: `${G.primary}35`, background: `${G.primary}0d` }}>
-                      by kelmor
-                    </span>
-                  </div>
-                </div>
-                {/* Rows */}
-                {[
-                  { bad: "Pagamento por disparos ou janelas de conversas", good: "Pacote fixo por volume de contatos" },
-                  { bad: "+R$2.000 por mês e mínimo de 5 atendentes", good: "Planos acessíveis a partir de 100 contatos por mês" },
-                  { bad: "Alto custo de implementação da plataforma", good: "Implementação com gerente de contas exclusivo" },
-                  { bad: "Plataforma criada para SAC e suporte", good: "Plataforma criada para times de marketing e vendas" },
-                ].map((row, i) => (
-                  <div key={i} className="grid grid-cols-2" style={{ borderBottom: i < 3 ? "1px solid rgba(0,0,0,0.06)" : "none" }}>
-                    <div className="px-5 py-5 flex items-start gap-3 border-r" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
-                      <span className="w-[22px] h-[22px] rounded-full border-2 border-red-400 grid place-items-center shrink-0 mt-0.5">
-                        <span className="text-red-400 font-bold leading-none" style={{ fontSize: 13 }}>×</span>
-                      </span>
-                      <span className="text-sm leading-relaxed" style={{ color: G.inkSoft }}>{row.bad}</span>
+            {/* Table — desktop: 2 cols / mobile: stacked cards */}
+            {(() => {
+              const rows = [
+                { bad: "Pagamento por disparos ou janelas de conversas", good: "Pacote fixo por volume de contatos" },
+                { bad: "+R$2.000 por mês e mínimo de 5 atendentes", good: "Planos acessíveis a partir de 100 contatos por mês" },
+                { bad: "Alto custo de implementação da plataforma", good: "Implementação com gerente de contas exclusivo" },
+                { bad: "Plataforma criada para SAC e suporte", good: "Plataforma criada para times de marketing e vendas" },
+              ];
+              return (
+                <>
+                  {/* Desktop table */}
+                  <div className="hidden md:block rounded-2xl overflow-hidden border" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
+                    <div className="grid grid-cols-2">
+                      <div className="px-5 py-5 text-center border-b border-r" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
+                        <span className="text-xl font-bold" style={{ color: G.inkSoft }}>Outras soluções</span>
+                      </div>
+                      <div className="px-5 py-5 text-center border-b flex items-center justify-center gap-2.5" style={{ borderColor: "rgba(0,0,0,0.09)", background: `${G.primary}07` }}>
+                        <span className="text-xl font-bold" style={{ color: G.ink }}>Speedchat</span>
+                        <span className="text-[11px] font-bold px-3 py-1 rounded-full border" style={{ color: G.primary, borderColor: `${G.primary}35`, background: `${G.primary}0d` }}>by kelmor</span>
+                      </div>
                     </div>
-                    <div className="px-5 py-5 flex items-start gap-3" style={{ background: `${G.primary}06` }}>
-                      <span className="w-[22px] h-[22px] rounded-full border-2 grid place-items-center shrink-0 mt-0.5" style={{ borderColor: G.primary }}>
-                        <span className="font-bold leading-none" style={{ color: G.primary, fontSize: 11 }}>✓</span>
-                      </span>
-                      <span className="text-sm leading-relaxed" style={{ color: G.ink }}>{row.good}</span>
-                    </div>
+                    {rows.map((row, i) => (
+                      <div key={i} className="grid grid-cols-2" style={{ borderBottom: i < 3 ? "1px solid rgba(0,0,0,0.06)" : "none" }}>
+                        <div className="px-5 py-5 flex items-start gap-3 border-r" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
+                          <span className="w-[22px] h-[22px] rounded-full border-2 border-red-400 grid place-items-center shrink-0 mt-0.5"><span className="text-red-400 font-bold leading-none" style={{ fontSize: 13 }}>×</span></span>
+                          <span className="text-sm leading-relaxed" style={{ color: G.inkSoft }}>{row.bad}</span>
+                        </div>
+                        <div className="px-5 py-5 flex items-start gap-3" style={{ background: `${G.primary}06` }}>
+                          <span className="w-[22px] h-[22px] rounded-full border-2 grid place-items-center shrink-0 mt-0.5" style={{ borderColor: G.primary }}><span className="font-bold leading-none" style={{ color: G.primary, fontSize: 11 }}>✓</span></span>
+                          <span className="text-sm leading-relaxed" style={{ color: G.ink }}>{row.good}</span>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
+
+                  {/* Mobile cards */}
+                  <div className="md:hidden space-y-3">
+                    {rows.map((row, i) => (
+                      <div key={i} className="rounded-2xl overflow-hidden border" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
+                        <div className="px-4 py-4 flex items-start gap-3 border-b" style={{ borderColor: "rgba(0,0,0,0.06)" }}>
+                          <span className="w-[22px] h-[22px] rounded-full border-2 border-red-400 grid place-items-center shrink-0 mt-0.5"><span className="text-red-400 font-bold leading-none" style={{ fontSize: 13 }}>×</span></span>
+                          <span className="text-sm leading-relaxed" style={{ color: G.inkSoft }}>{row.bad}</span>
+                        </div>
+                        <div className="px-4 py-4 flex items-start gap-3" style={{ background: `${G.primary}06` }}>
+                          <span className="w-[22px] h-[22px] rounded-full border-2 grid place-items-center shrink-0 mt-0.5" style={{ borderColor: G.primary }}><span className="font-bold leading-none" style={{ color: G.primary, fontSize: 11 }}>✓</span></span>
+                          <span className="text-sm leading-relaxed font-medium" style={{ color: G.ink }}>{row.good}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              );
+            })()}
 
             {/* CTA strip */}
             <div
@@ -724,6 +738,27 @@ const ChatPage = () => {
       </main>
 
       <Modal isOpen={modal} onClose={() => setModal(false)} />
+
+      {/* ── Sticky CTA — mobile only ─────────────────────── */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-50 p-3" style={{ background: "linear-gradient(to top, rgba(255,255,255,0.98) 70%, transparent)" }}>
+        <div
+          className="flex items-center justify-between gap-3 rounded-2xl px-4 py-3"
+          style={{ background: G.primary, boxShadow: `0 -4px 30px ${G.primary}55` }}
+        >
+          <div>
+            <p className="text-[10px] font-bold tracking-widest uppercase text-white/70 mb-0.5">PARE DE PERDER VENDA</p>
+            <p className="text-sm font-semibold text-white leading-tight">Seu concorrente já está usando isso.</p>
+          </div>
+          <button
+            onClick={() => setModal(true)}
+            className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-xs font-bold transition-all active:scale-95"
+            style={{ color: G.primaryDark }}
+          >
+            Agendar
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
     </>
   );
 };
