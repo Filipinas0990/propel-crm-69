@@ -162,7 +162,7 @@ const HeroSection = () => {
             </div>
           </div>
 
-          <h1 className="font-display font-bold text-[#05091a] tracking-tight text-5xl md:text-7xl lg:text-[5.25rem] leading-[1.02]">
+          <h1 className="font-display font-bold text-[#05091a] tracking-tight text-[1.9rem] sm:text-5xl md:text-7xl lg:text-[5.25rem] leading-[1.1] md:leading-[1.02]">
             Feche mais negócios com
             <br />
             <span

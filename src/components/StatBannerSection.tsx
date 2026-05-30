@@ -3,7 +3,7 @@ import { Info } from "lucide-react";
 const StatBannerSection = () => (
   <section className="relative py-24 md:py-32 bg-white overflow-hidden">
     <div className="mx-auto max-w-6xl px-6 text-center">
-      <h2 className="font-display font-bold tracking-tight text-[#05091a] text-5xl md:text-7xl lg:text-[5rem] leading-[1.02]">
+      <h2 className="font-display font-bold tracking-tight text-[#05091a] text-[1.9rem] sm:text-5xl md:text-7xl lg:text-[5rem] leading-[1.1] md:leading-[1.02]">
         <span style={{ color: "#ef5a4c" }}>63%</span> dos leads não
         <br />
         são atendidos a tempo

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ChevronDown, ArrowRight, LayoutGrid, Bot, MessageCircle, Globe, Headphones } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ChevronDown, ArrowRight, LayoutGrid, Bot, MessageCircle, Globe, Headphones, Menu, X } from "lucide-react";
 import { supabase } from "../lib/supabaseClient";
 import KelmorLogo from "./KelmorLogo";
 
@@ -135,16 +135,31 @@ const LeadFormModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
   );
 };
 
+const allMobileProducts = [
+  { icon: LayoutGrid, color: "#1452B0", bg: "#e8eeff", name: "kelmor Gestão", href: "/gestao" },
+  { icon: Bot,        color: "#7c3aed", bg: "#f0ecff", name: "kelmor IA",     href: "/ia" },
+  { icon: MessageCircle, color: "#059669", bg: "#e8fdf4", name: "kelmor Chat", href: "/whatsapp" },
+  { icon: Globe,      color: "#d97706", bg: "#fff7e6", name: "kelmor Sites",  href: "/sites" },
+  { icon: Headphones, color: "#e11d48", bg: "#fff0f3", name: "Speedchat",     href: "/speedchat" },
+];
+
 const Navbar = () => {
-  const [open, setOpen]         = useState(false);
+  const [open, setOpen]           = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (mobileOpen) document.body.style.overflow = "hidden";
+    else document.body.style.overflow = "";
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileOpen]);
 
   return (
     <>
       <header className="fixed top-0 inset-x-0 z-50">
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-7xl px-4 md:px-6">
           <div
-            className="mt-4 flex items-center justify-between rounded-full px-6 py-3"
+            className="mt-4 flex items-center justify-between rounded-full px-4 md:px-6 py-3"
             style={{
               background: "rgba(255,255,255,0.88)",
               backdropFilter: "blur(20px)",
@@ -228,9 +243,10 @@ const Navbar = () => {
               </a>
             </nav>
 
+            {/* Desktop CTA */}
             <button
               onClick={() => setModalOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white rounded-full transition-all hover:brightness-110 active:scale-95"
+              className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white rounded-full transition-all hover:brightness-110 active:scale-95"
               style={{
                 background: "linear-gradient(135deg, #1452B0, #2563eb)",
                 boxShadow: "0 4px 14px rgba(20,82,176,0.35)",
@@ -239,9 +255,81 @@ const Navbar = () => {
               Agendar demo
               <ArrowRight className="w-4 h-4" />
             </button>
+
+            {/* Mobile right side */}
+            <div className="flex md:hidden items-center gap-2">
+              <button
+                onClick={() => setModalOpen(true)}
+                className="inline-flex items-center gap-1 px-4 py-2 text-xs font-semibold text-white rounded-full"
+                style={{ background: "linear-gradient(135deg, #1452B0, #2563eb)" }}
+              >
+                Demo
+              </button>
+              <button
+                onClick={() => setMobileOpen(!mobileOpen)}
+                className="grid place-items-center w-9 h-9 rounded-full"
+                style={{ background: "rgba(5,9,26,0.05)" }}
+              >
+                {mobileOpen ? <X className="w-5 h-5 text-[#05091a]" /> : <Menu className="w-5 h-5 text-[#05091a]" />}
+              </button>
+            </div>
           </div>
+
+          {/* Mobile menu */}
+          {mobileOpen && (
+            <div
+              className="md:hidden mt-2 rounded-2xl bg-white border border-black/5 overflow-hidden"
+              style={{ boxShadow: "0 20px 60px rgba(5,9,26,0.13)" }}
+            >
+              <div className="p-4">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[#aaa] px-2 mb-2">Produtos</p>
+                {allMobileProducts.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      className="flex items-center gap-3 px-2 py-2.5 rounded-xl hover:bg-[#f5f7ff] transition-colors"
+                      style={{ textDecoration: "none" }}
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      <span className="grid place-items-center w-8 h-8 rounded-lg shrink-0" style={{ background: item.bg }}>
+                        <Icon className="w-4 h-4" style={{ color: item.color }} strokeWidth={1.9} />
+                      </span>
+                      <span className="text-sm font-semibold text-[#111]">{item.name}</span>
+                    </a>
+                  );
+                })}
+                <div className="my-3 h-px bg-black/5" />
+                <a
+                  href="#faq"
+                  className="flex items-center px-2 py-2.5 rounded-xl hover:bg-[#f5f7ff] transition-colors text-sm font-medium text-[#2d3142]"
+                  style={{ textDecoration: "none" }}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  FAQ
+                </a>
+                <button
+                  onClick={() => { setMobileOpen(false); setModalOpen(true); }}
+                  className="mt-3 w-full py-3.5 text-sm font-semibold text-white rounded-xl flex items-center justify-center gap-2"
+                  style={{ background: "linear-gradient(135deg, #1452B0, #2563eb)", boxShadow: "0 4px 14px rgba(20,82,176,0.35)" }}
+                >
+                  Agendar demonstração
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </header>
+
+      {/* Mobile backdrop */}
+      {mobileOpen && (
+        <div
+          className="md:hidden fixed inset-0 z-40"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
 
       <LeadFormModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </>

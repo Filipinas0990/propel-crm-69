@@ -116,8 +116,8 @@ const PainPitchSection = () => {
         </div>
       </div>
 
-      {/* Animated illustration */}
-      <div className="relative h-[460px] md:h-[520px]">
+      {/* Animated illustration — only shown in the 2-col layout */}
+      <div className="hidden lg:block relative h-[460px] md:h-[520px]">
         <div className="absolute inset-0 rounded-[2rem] overflow-hidden">
           <div className="absolute inset-0" style={{ background: "radial-gradient(circle at 50% 50%, rgba(20,82,176,0.08), transparent 60%)" }} />
         </div>
