@@ -429,17 +429,32 @@ const ChatPage = () => {
                     ))}
                   </div>
 
-                  {/* Mobile cards */}
-                  <div className="md:hidden space-y-3">
+                  {/* Mobile 2-col table */}
+                  <div className="md:hidden rounded-2xl overflow-hidden border" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
+                    {/* Header */}
+                    <div className="grid grid-cols-2">
+                      <div className="px-3 py-4 text-center border-b border-r" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
+                        <span className="text-sm font-bold" style={{ color: G.inkSoft }}>Outras soluções</span>
+                      </div>
+                      <div className="px-3 py-4 text-center border-b flex flex-col items-center justify-center gap-1" style={{ borderColor: "rgba(0,0,0,0.09)", background: `${G.primary}07` }}>
+                        <span className="text-sm font-bold" style={{ color: G.ink }}>Speedchat</span>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border" style={{ color: G.primary, borderColor: `${G.primary}35`, background: `${G.primary}0d` }}>by kelmor</span>
+                      </div>
+                    </div>
+                    {/* Rows */}
                     {rows.map((row, i) => (
-                      <div key={i} className="rounded-2xl overflow-hidden border" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
-                        <div className="px-4 py-4 flex items-start gap-3 border-b" style={{ borderColor: "rgba(0,0,0,0.06)" }}>
-                          <span className="w-[22px] h-[22px] rounded-full border-2 border-red-400 grid place-items-center shrink-0 mt-0.5"><span className="text-red-400 font-bold leading-none" style={{ fontSize: 13 }}>×</span></span>
-                          <span className="text-sm leading-relaxed" style={{ color: G.inkSoft }}>{row.bad}</span>
+                      <div key={i} className="grid grid-cols-2" style={{ borderBottom: i < rows.length - 1 ? "1px solid rgba(0,0,0,0.06)" : "none" }}>
+                        <div className="px-3 py-4 flex flex-col items-center gap-2 border-r" style={{ borderColor: "rgba(0,0,0,0.09)" }}>
+                          <span className="w-6 h-6 rounded-full border-2 border-red-400 grid place-items-center shrink-0">
+                            <span className="text-red-400 font-bold leading-none" style={{ fontSize: 13 }}>×</span>
+                          </span>
+                          <span className="text-xs text-center leading-snug" style={{ color: G.inkSoft }}>{row.bad}</span>
                         </div>
-                        <div className="px-4 py-4 flex items-start gap-3" style={{ background: `${G.primary}06` }}>
-                          <span className="w-[22px] h-[22px] rounded-full border-2 grid place-items-center shrink-0 mt-0.5" style={{ borderColor: G.primary }}><span className="font-bold leading-none" style={{ color: G.primary, fontSize: 11 }}>✓</span></span>
-                          <span className="text-sm leading-relaxed font-medium" style={{ color: G.ink }}>{row.good}</span>
+                        <div className="px-3 py-4 flex flex-col items-center gap-2" style={{ background: `${G.primary}06` }}>
+                          <span className="w-6 h-6 rounded-full border-2 grid place-items-center shrink-0" style={{ borderColor: G.primary }}>
+                            <span className="font-bold leading-none" style={{ color: G.primary, fontSize: 11 }}>✓</span>
+                          </span>
+                          <span className="text-xs text-center leading-snug font-medium" style={{ color: G.ink }}>{row.good}</span>
                         </div>
                       </div>
                     ))}
