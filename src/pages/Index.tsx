@@ -23,7 +23,7 @@ const footerLinks = {
   Empresa: [
     { label: "FAQ",        href: "#faq" },
     { label: "Contato",    href: "#cta" },
-    { label: "Privacidade",href: "#" },
+    { label: "Privacidade",href: "/privacidade" },
     { label: "Termos",     href: "#" },
   ],
 };

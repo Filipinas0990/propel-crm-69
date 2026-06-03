@@ -151,16 +151,8 @@ const WhatsappPage = () => {
       <main className="min-h-screen" style={{ background: "#0a0a0a" }}>
         <Navbar />
 
-        {/* ── ANNOUNCEMENT BAR ─────────────────────────── */}
-        <div
-          className="fixed top-0 inset-x-0 z-[51] text-center py-2 px-4 text-xs font-bold tracking-wide text-white"
-          style={{ background: G.primary }}
-        >
-          IA treinada com o conhecimento da sua imobiliária — responde como você, 24h por dia
-        </div>
-
         {/* ── HERO ──────────────────────────────────────── */}
-        <section className="relative overflow-hidden pt-36 pb-28 md:pt-44 md:pb-36" style={{ background: "#0a0a0a" }}>
+        <section className="relative overflow-hidden pt-32 pb-28 md:pt-40 md:pb-36" style={{ background: "#0a0a0a" }}>
           <div
             className="absolute -top-32 -right-20 w-[520px] h-[520px] rounded-full opacity-40 blur-3xl pointer-events-none"
             style={{ background: `radial-gradient(circle, ${G.primary}40, transparent 70%)` }}

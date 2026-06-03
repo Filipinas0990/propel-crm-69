@@ -8,7 +8,11 @@
       "Bash(ls \"C:\\\\Users\\\\Filipe\\\\.claude\\\\projects\\\\c--Users-Filipe-OneDrive-Desktop-KELMOR-LANDIPAGE\\\\memory\" 2>&1)",
       "Read(//c/Users/Filipe/.claude/projects/c--Users-Filipe-OneDrive-Desktop-KELMOR-LANDIPAGE/memory/**)",
       "Bash(Copy-Item \"c:\\\\Users\\\\Filipe\\\\OneDrive\\\\Desktop\\\\KELMOR-LANDIPAGE\\\\src\\\\components\\\\Captura de tela 2026-05-25 224158.png\" \"c:\\\\Users\\\\Filipe\\\\OneDrive\\\\Desktop\\\\KELMOR-LANDIPAGE\\\\public\\\\dashboard.png\")",
-      "Bash(bash \"C:/Users/Filipe/.claude/plugins/cache/claude-plugins-official/superpowers/5.1.0/skills/brainstorming/scripts/start-server.sh\" --project-dir \"c:/Users/Filipe/OneDrive/Desktop/KELMOR-LANDIPAGE\")"
+      "Bash(bash \"C:/Users/Filipe/.claude/plugins/cache/claude-plugins-official/superpowers/5.1.0/skills/brainstorming/scripts/start-server.sh\" --project-dir \"c:/Users/Filipe/OneDrive/Desktop/KELMOR-LANDIPAGE\")",
+      "Read(//c/Users/Filipe/.claude/plugins/cache/claude-plugins-official/superpowers/5.1.0/skills/subagent-driven-development/**)",
+      "Bash(npm test *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
     ],
     "additionalDirectories": [
       "c:\\Users\\Filipe\\OneDrive\\Desktop\\KELMOR-LANDIPAGE\\src\\components"
