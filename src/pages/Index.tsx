@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import StatBannerSection from "@/components/StatBannerSection";
@@ -28,7 +29,12 @@ const footerLinks = {
   ],
 };
 
-const Index = () => (
+const Index = () => {
+  useEffect(() => {
+    document.title = "Kelmor para Imobiliárias — CRM com WhatsApp e IA";
+  }, []);
+
+  return (
   <div className="min-h-screen bg-white">
     <Navbar />
     <HeroSection />
@@ -77,6 +83,7 @@ const Index = () => (
       </div>
     </footer>
   </div>
-);
+  );
+};
 
 export default Index;

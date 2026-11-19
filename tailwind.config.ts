@@ -13,7 +13,30 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        // Home institucional (src/pages/HomePage.tsx)
+        editorial: ["Fraunces", "Georgia", "serif"],
+        term: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
       colors: {
+        // Paleta da home institucional — prefixo `h-` para não colidir com as landings de produto.
+        h: {
+          paper: "#f5f4ef",
+          paper2: "#ecebe4",
+          ink: "#0b1324",
+          soft: "#3b4354",
+          muted: "#6b7180",
+          line: "#0b132419",
+          deep: "#0b1a33",
+          deep2: "#132a52",
+          blue: "#1452b0",
+          bluehover: "#0f428f",
+          sky: "#9cbcf3",
+          ok: "#1f9d63",
+          okdark: "#63d69f",
+          warn: "#d9772b",
+          warnsoft: "#fcefe4",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

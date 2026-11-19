@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import HomePage from "./pages/HomePage.tsx";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Metrics from "@/pages/metrics.tsx";
@@ -24,7 +25,8 @@ const App = () => (
 
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/imobiliarias" element={<Index />} />
           <Route path="/gestao" element={<GestaoPage />} />
           <Route path="/ia" element={<IaPage />} />
           <Route path="/speedchat" element={<ChatPage />} />
