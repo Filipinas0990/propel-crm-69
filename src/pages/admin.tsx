@@ -39,6 +39,17 @@ const statusOpcoes = [
     { valor: "Arquivado", cor: "#6b7280", bg: "#1f1f1f" },
 ];
 
+// Mostra o motivo real da falha de login (antes tudo virava "Email ou senha incorretos").
+const loginErrorMessage = (error: { message?: string; code?: string }) => {
+    const code = error.code ?? "";
+    const msg = (error.message ?? "").toLowerCase();
+    if (code === "email_not_confirmed" || msg.includes("not confirmed")) return "E-mail ainda não confirmado no Supabase.";
+    if (code === "invalid_credentials" || msg.includes("invalid login")) return "Email ou senha incorretos.";
+    if (msg.includes("api key") || msg.includes("secret")) return "Chave do Supabase inválida no site (confira a VITE_SUPABASE_ANON_KEY).";
+    if (msg.includes("fetch") || msg.includes("network")) return "Sem conexão com o Supabase.";
+    return `Não foi possível entrar: ${error.message ?? "erro desconhecido"}`;
+};
+
 const getStatus = (valor: string) => statusOpcoes.find((s) => s.valor === valor) ?? statusOpcoes[0];
 
 const filterBtn = (ativo: boolean, cor: string, bg: string): React.CSSProperties => ({
@@ -293,7 +304,7 @@ const LoginFallback = () => {
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
-    const handleLogin = async () => { setLoading(true); setError(""); const { error } = await supabase.auth.signInWithPassword({ email, password }); if (error) setError("Email ou senha incorretos."); setLoading(false); };
+    const handleLogin = async () => { setLoading(true); setError(""); const { error } = await supabase.auth.signInWithPassword({ email, password }); if (error) setError(loginErrorMessage(error)); setLoading(false); };
     return (
         <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#0a0a0a", padding: "1rem" }}>
             <div style={{ background: "#111", border: "1px solid #222", borderRadius: 20, padding: "2.5rem 2rem", width: "100%", maxWidth: 380 }}>
