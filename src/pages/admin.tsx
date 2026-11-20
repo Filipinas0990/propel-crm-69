@@ -21,7 +21,7 @@ const formatDate = (iso: string) =>
 const cargoEmoji: Record<string, string> = {
     "Corretor": "🏠", "Corretor Autônomo": "🧑‍💼",
     "Gerente de Vendas": "📊", "Dono de Imobiliária": "🏢",
-    // Interesses do formulário da home institucional (gravados na coluna cargo)
+    // Interaesses do formulário da home institucional (gravados na coluna cargo)
     "Automação": "⚙️", "Agente de IA": "🤖", "Aplicação interna": "🗂️",
     "Software sob medida": "🧩", "Diagnóstico gratuito": "🔍", "Ainda não sei": "💬",
 };
