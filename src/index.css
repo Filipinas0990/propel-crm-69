@@ -360,6 +360,53 @@
 
 .term-caret { display: inline-block; width: 0.55em; height: 1.1em; vertical-align: -0.2em; background: currentColor; animation: caret-blink 1s step-start infinite; }
 
+/* ── Abertura da home (HomeIntro.tsx): o "k" da Kelmor se monta e a cortina azul sobe ── */
+.ki-curtain {
+  background: radial-gradient(ellipse 80% 70% at 50% 42%, #2a68cc 0%, #1452b0 55%, #0f428f 100%);
+  box-shadow: 0 40px 80px -20px rgba(11, 19, 36, 0.45);
+  transition:
+    transform 0.85s cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.ki-curtain.is-leaving {
+  transform: translateY(-100%);
+  border-bottom-left-radius: 56px;
+  border-bottom-right-radius: 56px;
+}
+.ki-stage { transition: transform 0.6s cubic-bezier(0.6, 0, 0.4, 1), opacity 0.45s ease; }
+.is-leaving .ki-stage { transform: translateY(-48px); opacity: 0; }
+
+@keyframes ki-stem { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.ki-stem { transform-box: fill-box; transform-origin: 50% 100%; animation: ki-stem 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
+
+@keyframes ki-arms { from { transform: translateX(-360px); } to { transform: none; } }
+.ki-arms { animation: ki-arms 0.55s cubic-bezier(0.2, 0.85, 0.25, 1) 0.35s both; }
+
+@keyframes ki-bubble {
+  0%   { opacity: 0; transform: scale(0.2) rotate(-24deg); }
+  60%  { opacity: 1; transform: scale(1.14) rotate(5deg); }
+  100% { opacity: 1; transform: none; }
+}
+.ki-bubble { transform-box: fill-box; transform-origin: 30% 70%; animation: ki-bubble 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.75s both; }
+
+@keyframes ki-ping {
+  0%   { opacity: 0; transform: scale(0.4); }
+  15%  { opacity: 0.8; }
+  100% { opacity: 0; transform: scale(2.3); }
+}
+.ki-ping { transform-box: fill-box; transform-origin: center; animation: ki-ping 0.9s ease-out 1.1s both; }
+
+@keyframes ki-rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.ki-letter { animation: ki-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(0.8s + var(--i, 0) * 40ms); }
+
+/* palavras da pergunta subindo de dentro de uma máscara */
+.ki-mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.08em 0 0.16em; margin: -0.08em 0 -0.16em; }
+@keyframes ki-word-up { from { transform: translateY(112%); } to { transform: none; } }
+.ki-word { display: inline-block; animation: ki-word-up 0.85s cubic-bezier(0.2, 0.75, 0.15, 1) both; animation-delay: calc(1.1s + var(--i, 0) * 70ms); }
+
+/* barra de carregamento: enche até a cortina subir (FINISH_AT em HomeIntro.tsx) */
+.ki-bar { transform-origin: left center; animation: h-progress 3.1s cubic-bezier(0.5, 0, 0.3, 1) 0.1s both; }
+
 @media (prefers-reduced-motion: reduce) {
   .home .h-rise, .home .h-pop, .home .h-float, .home .h-dash, .home .term-line,
   .home .h-in-l, .home .h-in-r, .home .h-drop, .home .h-drop-shadow, .home .h-quake, .home .h-spin, .home .h-flash, .home .h-marquee,

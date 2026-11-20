@@ -25,7 +25,7 @@ const footerLinks = {
     { label: "FAQ",        href: "#faq" },
     { label: "Contato",    href: "#cta" },
     { label: "Privacidade",href: "/privacidade" },
-    { label: "Termos",     href: "#" },
+    { label: "Termos",     href: "/termos" },
   ],
 };
 

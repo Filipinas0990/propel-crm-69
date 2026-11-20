@@ -5,8 +5,8 @@ import { prefersReducedMotion, useInView, wordCount } from "./hooks";
 
 type Mode = "sem" | "com";
 
-const TITLE_1 = "A mesma informação.";
-const TITLE_2 = "Digitada três vezes.";
+const TITLE_1 = "Será que a IA é mais eficiente";
+const TITLE_2 = "que o seu atendente?";
 
 const chips = ["Menos digitação", "Sistemas conversando", "Dados que batem"];
 

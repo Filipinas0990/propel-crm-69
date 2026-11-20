@@ -5,8 +5,8 @@ import { prefersReducedMotion, useCountUp, useMounted, wordCount } from "./hooks
 
 type Props = { onContact: () => void };
 
-const LINE_1 = "Software, automações e IA";
-const LINE_2 = "sob medida para a sua operação.";
+const LINE_1 = "Quantas horas o seu time perde";
+const LINE_2 = "no que a IA já faz sozinha?";
 const WORD_STEP = 70;
 
 // Painel ilustrativo: tarefas que a Kelmor tira da mão do time.
@@ -152,8 +152,8 @@ const HomeHero = ({ onContact }: Props) => {
             className="h-rise mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-h-soft md:text-[19px]"
             style={{ animationDelay: "650ms" }}
           >
-            Do processo que trava o dia a dia ao sistema rodando: a Kelmor desenha, constrói e mantém a tecnologia que
-            tira o trabalho repetitivo das mãos do seu time.
+            A Kelmor desenha, constrói e mantém software, automações e agentes de IA sob medida para tirar o trabalho
+            repetitivo das mãos do seu time.
           </p>
           <div
             className="h-rise mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6"

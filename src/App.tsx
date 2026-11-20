@@ -14,6 +14,7 @@ import ChatPage from "@/pages/ChatPage.tsx";
 import SitesPage from "@/pages/SitesPage.tsx";
 import WhatsappPage from "@/pages/WhatsappPage.tsx";
 import PrivacidadePage from "@/pages/PrivacidadePage.tsx";
+import TermosPage from "@/pages/TermosPage.tsx";
 
 const queryClient = new QueryClient();
 
@@ -35,6 +36,7 @@ const App = () => (
           <Route path="/admin" element={<Admin />} />
           <Route path="/metrics" element={<Metrics />} />
           <Route path="/privacidade" element={<PrivacidadePage />} />
+          <Route path="/termos" element={<TermosPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

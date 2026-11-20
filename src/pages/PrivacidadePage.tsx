@@ -332,7 +332,7 @@ const PrivacidadePage = () => (
                 { label: "FAQ", href: "/#faq" },
                 { label: "Contato", href: "/#cta" },
                 { label: "Privacidade", href: "/privacidade" },
-                { label: "Termos", href: "#" },
+                { label: "Termos", href: "/termos" },
               ].map((l) => (
                 <li key={l.label}>
                   <a
