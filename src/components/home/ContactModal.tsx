@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
-import { supabase } from "@/lib/supabaseClient";
 import { interesses, type Interesse } from "./content";
 
 type Props = { open: boolean; initialInteresse?: Interesse; onClose: () => void };
@@ -59,6 +58,8 @@ const ContactModal = ({ open, initialInteresse, onClose }: Props) => {
     if (!form.interesse) return;
     setStatus("sending");
     try {
+      // o cliente do Supabase é grande: só baixa quando alguém envia o formulário
+      const { supabase } = await import("@/lib/supabaseClient");
       const { error } = await supabase.from("leads").insert([
         { nome: form.nome.trim(), whatsapp: form.whatsapp.trim(), email: form.email.trim(), cargo: form.interesse },
       ]);

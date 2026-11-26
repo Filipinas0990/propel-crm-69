@@ -15,7 +15,7 @@ const CaseCard = ({ c }: { c: Case }) => {
       }`}
     >
       {dark && (
-        <div aria-hidden className="h-drift pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-h-blue/30 blur-3xl" />
+        <div aria-hidden className="h-drift h-glow pointer-events-none absolute -right-20 -top-24 h-72 w-72 text-h-blue/30" />
       )}
       <div className="relative flex items-center justify-between gap-3">
         <span className={`font-term text-[10.5px] tracking-wider ${dark ? "text-white/50" : "text-h-muted"}`}>{c.tag}</span>

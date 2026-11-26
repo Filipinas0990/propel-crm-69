@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, Check, Loader2, Zap } from "lucide-react";
 import { SplitText } from "./Reveal";
-import { prefersReducedMotion, useCountUp, useMounted, wordCount } from "./hooks";
+import { prefersReducedMotion, useCountUp, useIntroReleased, useMounted, wordCount } from "./hooks";
 
 type Props = { onContact: () => void };
 
@@ -39,7 +39,9 @@ const capabilities = [
 ];
 
 const HomeHero = ({ onContact }: Props) => {
-  const mounted = useMounted();
+  // com a abertura na tela, a sequência de entrada espera a cortina subir
+  const play = useIntroReleased();
+  const mounted = useMounted() && play;
   const [done, setDone] = useState(0);
   const [ask, setAsk] = useState(false);
   const [leads, setLeads] = useState(37);
@@ -47,6 +49,7 @@ const HomeHero = ({ onContact }: Props) => {
 
   // Sequência de entrada do painel.
   useEffect(() => {
+    if (!play) return;
     if (prefersReducedMotion()) {
       setDone(autoRows.length);
       setAsk(true);
@@ -55,7 +58,7 @@ const HomeHero = ({ onContact }: Props) => {
     const timers = DONE_AT.map((t, i) => setTimeout(() => setDone(i + 1), t));
     timers.push(setTimeout(() => setAsk(true), ASK_AT));
     return () => timers.forEach(clearTimeout);
-  }, []);
+  }, [play]);
 
   // Depois de pronto, continua chegando lead "ao vivo".
   useEffect(() => {
@@ -129,11 +132,16 @@ const HomeHero = ({ onContact }: Props) => {
   const complete = done >= autoRows.length;
 
   return (
-    <section id="inicio" className="relative overflow-hidden pt-32 md:pt-40" onMouseMove={onMove} onMouseLeave={onLeave}>
+    <section
+      id="inicio"
+      className={`relative overflow-hidden pt-32 md:pt-40 ${play ? "" : "ki-hold"}`}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+    >
       {/* fundo */}
       <div aria-hidden className="dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_35%,#000_30%,transparent_75%)]" />
-      <div aria-hidden className="h-drift pointer-events-none absolute -left-40 top-10 h-[420px] w-[520px] rounded-full bg-h-blue/[0.08] blur-3xl" />
-      <div aria-hidden className="h-drift-slow pointer-events-none absolute -right-40 top-40 h-[380px] w-[480px] rounded-full bg-h-sky/25 blur-3xl" />
+      <div aria-hidden className="h-drift h-glow pointer-events-none absolute -left-40 top-10 h-[420px] w-[520px] text-h-blue/[0.08]" />
+      <div aria-hidden className="h-drift-slow h-glow pointer-events-none absolute -right-40 top-40 h-[380px] w-[480px] text-h-sky/25" />
 
       <div className="relative mx-auto max-w-6xl px-4 md:px-6">
         {/* treme de leve quando o painel bate no chão */}
@@ -216,8 +224,8 @@ const HomeHero = ({ onContact }: Props) => {
           {/* sombra no chão: cresce enquanto o painel cai */}
           <span
             aria-hidden
-            className="h-drop-shadow pointer-events-none absolute inset-x-[6%] -bottom-1 h-10 rounded-[50%] bg-h-ink/30 opacity-[0.38] blur-2xl"
-            style={{ animationDelay: `${PANEL_DROP_AT}ms` }}
+            className="h-drop-shadow h-glow pointer-events-none absolute inset-x-[6%] -bottom-1 h-10 text-h-ink/[0.14] opacity-[0.38]"
+            style={{ animationDelay: `${PANEL_DROP_AT}ms`, "--glow-inset": "-100% -6%" } as React.CSSProperties}
           />
           <div
             className="relative z-10 transition-transform duration-500 ease-out"

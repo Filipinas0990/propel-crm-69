@@ -5,6 +5,27 @@ export const prefersReducedMotion = () =>
   typeof window.matchMedia === "function" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** Abertura animada que vive no index.html (aparece antes do JavaScript carregar). */
+type IntroControl = { leaving: boolean; released: boolean; appReady: () => void };
+export const getIntro = () =>
+  typeof window === "undefined" ? undefined : (window as Window & { __kelmorIntro?: IntroControl }).__kelmorIntro;
+
+/** false enquanto a abertura cobre a tela; vira true quando a cortina sobe (e na navegação dentro do site). */
+export function useIntroReleased() {
+  const [released, setReleased] = useState(() => {
+    const intro = getIntro();
+    return !intro || intro.released;
+  });
+  useEffect(() => {
+    if (released) return;
+    const go = () => setReleased(true);
+    document.addEventListener("kelmor:intro-leave", go);
+    if (getIntro()?.released !== false) go(); // liberou entre o render e este efeito
+    return () => document.removeEventListener("kelmor:intro-leave", go);
+  }, [released]);
+  return released;
+}
+
 /** `inView` vira true na primeira vez que o elemento aparece na tela. */
 export function useInView<T extends Element>(rootMargin = "0px 0px -12% 0px") {
   const ref = useRef<T | null>(null);

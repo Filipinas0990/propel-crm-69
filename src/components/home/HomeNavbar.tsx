@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import KelmorLogo from "@/components/KelmorLogo";
 import { navLinks, products } from "./content";
+import { useIntroReleased } from "./hooks";
 
 type Props = { onContact: () => void };
 
@@ -12,6 +13,8 @@ const HomeNavbar = ({ onContact }: Props) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
+  // com a abertura na tela, as animações de entrada esperam a cortina subir (classe ki-hold, src/index.css)
+  const released = useIntroReleased();
 
   useEffect(() => {
     let raf = 0;
@@ -73,7 +76,7 @@ const HomeNavbar = ({ onContact }: Props) => {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${released ? "" : "ki-hold"}`}
       style={{
         background: solid ? "rgba(245,244,239,0.9)" : "transparent",
         borderColor: scrolled ? "rgba(11,19,36,0.08)" : "transparent",

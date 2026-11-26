@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Google Tag Manager -->
   <script>(function (w, d, s, l, i) {
@@ -24,26 +26,118 @@
   </script>
   <!-- End Google tag -->
 
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <title>Kelmor — Software, automações e IA sob medida</title>
   <meta name="description" content="A Kelmor cria sistemas, automações e agentes de IA para empresas que querem sair do trabalho manual. Também oferece CRM com WhatsApp e IA para imobiliárias." />
   <meta name="author" content="Filipe" />
-
+  <meta name="theme-color" content="#1452b0" />
 
   <meta property="og:title" content="Kelmor — Software, automações e IA sob medida" />
   <meta property="og:description" content="Sistemas, automações e agentes de IA para empresas que querem sair do trabalho manual." />
 
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-  <link rel="icon" type="image/x-icon" href="/kelmor.png" />
+  <!--
+    Fontes hospedadas no próprio site (public/fonts): sem conexão extra com o Google e sem CSS bloqueando a tela.
+    São pré-carregadas para já estarem prontas quando a cortina subir (o hero usa as três).
+  -->
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/jetbrainsmono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 900; font-display: swap; src: url(/fonts/inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 900; font-display: swap; src: url(/fonts/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/fraunces-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/fonts/fraunces-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/fonts/jetbrainsmono-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/fonts/jetbrainsmono-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" />
+    /*
+      Fontes da abertura embutidas aqui: só as letras de "kelmor" (Inter 700) e da pergunta (Fraunces 600, eixo
+      opsz 32–58, igual ao font-optical-sizing do tamanho usado). Pesam ~7 KB e deixam a abertura completa já no
+      primeiro HTML, sem esperar nenhum download. Se mudar o texto da abertura, gere de novo (pyftsubset --text=...).
+    */
+    @font-face { font-family: "KI Inter"; font-weight: 700; font-display: block; src: url(data:font/woff2;base64,d09GMgABAAAAAAOwAA8AAAAABpwAAANVAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgUgcKgZgP1NUQVRaAEwRCAqECINFATYCJAMcCxAABCAFgTIHIBtCBVFUUG5R/CyM3RNbmtDE5erUq28f04crcqIsWbO2ioenubD3J5NuCkCwBWBjiYwEtIeK0Z7tDunZpS/JIz0G5fTwBKc//1f/A0hznrimfqT+A1a4V2/TSorEtU69zoejASXZtMEGYjNvWUZ94sg5GSuyTz9SoAUgCaGJEGhmhi3ygkUrNui2v+DscYMOZdaPGXQ84vxJg2RoKIQYJx2rnz2p1ZR2QACnhxqypBIqyRQZ86xTykA1rten8anWr4JaSamgInlrhzqFpCjDDDJEiloVwLt42EMum6UXSsrx+RPcJUn6xKv0qKYseDrXgv0L69avXO+NurO1Nx/bUX2fuhGQd5Vfoo8WQqgU6KDACOnU6XNXYwqXDh0+HyGOnN97POZImminl0CKqVohBDExvUAhSTEXBEicj4IOy6agmUqS1J1wytmGqDsmNps+vboL4LRCNNQaoQZaoSnu4D9ABoRCCEkMqeWckxXZ2blTGvFkqIJCYGrCsBNghzi8K/B4xkYUBcr1MZiaCIjYXhRF46iY4ljiGeOLWApYYv0SigqYi5gYWAIYCYSExIdGMJCZaSpSlubirQ0kcJuI+jYRCFA3vcbAAphymqcyaXZcVD7P0k9TNbSxUkX11jGVumvT1uyOtG9Y2uFv0vDTLo+3dXVJttMrdKuJMK/KtnDV8RG5+m+tKRhU03jhBNpsE1RSVoJu1BdTlJXwsq519fMF+rhH8BTWJwJuh/Ky8vAKxEZX1Jk4FXT1S45J8SemNw5a+sSNBwTPF74rb4bFBjnpe6or+xmtSx56hoe76HirqQdbTYMsnvmv9mrc8qrplJ1f+BTE6jLwufPVPclfZzAiSmcgyc/dPdHPMlER8qYT/UF5qOQxs2hce0Ion7U1s64TCl2/BSnTZsTbXgc3BbJ5y9ce/C22Gf9XRQV+uVjXDn+Oirt2Wp8Oi9VXKCQQ/HOm4/kIeetV8GW1ck4syR+szc/dTsPdrq10O/9lbTHPbYGabZrZphSQLprBE7mppBVdE6GFVtxElW7cFF3046aqTOPmaGHeNczVzCrr1B1ywXF7nbVZ3RGHHHbePKccd8Bqp513xH57HdfHekdcVTfWhD291HkzdmfrnHLCXicVwMddrwAAAAA=) format("woff2"); }
+    @font-face { font-family: "KI Fraunces"; font-weight: 600; font-display: block; src: url(data:font/woff2;base64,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) format("woff2"); }
 
+    /*
+      Abertura da home: o "k" da Kelmor se monta sobre o azul da marca, a pergunta aparece palavra por palavra
+      e a cortina azul sobe revelando o site. Fica aqui (e não no React) para aparecer junto com o HTML,
+      sem esperar o JavaScript baixar. Só anima transform/opacity, que o navegador roda na GPU: não trava
+      enquanto o site carrega por baixo. Cada peça do "k" é uma camada própria (o SVG original, em viewBox
+      -12 -12 644 646); as origens em % são as mesmas coordenadas do desenho convertidas para a caixa.
+    */
+    #ki-intro {
+      position: fixed; top: 0; left: 0; right: 0; bottom: -64px; z-index: 100;
+      display: grid; place-items: center; overflow: hidden; box-sizing: border-box; padding: 0 16px 64px;
+      /* o canto arredondado fica 64px abaixo da tela e só aparece quando a cortina sobe */
+      border-radius: 0 0 56px 56px;
+      background: radial-gradient(ellipse 80% 70% at 50% 42%, #2a68cc 0%, #1452b0 55%, #0f428f 100%);
+      box-shadow: 0 40px 80px -20px rgba(11, 19, 36, 0.45);
+      will-change: transform;
+      transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+      touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    #ki-intro.is-leaving { transform: translateY(-100%); pointer-events: none; }
+    #ki-intro * { box-sizing: border-box; }
+    .ki-dots {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px); background-size: 22px 22px;
+      -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, #000 20%, transparent 75%);
+      mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, #000 20%, transparent 75%);
+    }
+    .ki-stage {
+      position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+      transition: transform 0.6s cubic-bezier(0.6, 0, 0.4, 1), opacity 0.45s ease;
+    }
+    .is-leaving .ki-stage { transform: translateY(-48px); opacity: 0; }
 
+    .ki-logo { position: relative; width: 72px; height: 72.22px; }
+    .ki-logo .ki-l, .ki-logo svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; }
+    .ki-stem { transform-origin: 50% 98.14%; animation: ki-stem 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
+    /* braços saem de dentro da haste: a máscara corta tudo à esquerda de x=212 */
+    .ki-logo .ki-clip { position: absolute; top: 0; bottom: 0; left: 34.7826%; right: 0; overflow: hidden; }
+    .ki-logo .ki-arms { left: -53.3333%; width: 153.3333%; animation: ki-arms 0.55s cubic-bezier(0.2, 0.85, 0.25, 1) 0.35s both; }
+    .ki-ping { transform-origin: 72.05% 64.4%; animation: ki-ping 0.9s ease-out 1.1s both; }
+    .ki-bubble { transform-origin: 72.73% 65.01%; animation: ki-bubble 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.75s both; }
+    @keyframes ki-stem { from { transform: scaleY(0); } to { transform: none; } }
+    @keyframes ki-arms { from { transform: translateX(-55.9006%); } to { transform: none; } }
+    @keyframes ki-ping { 0% { opacity: 0; transform: scale(0.4); } 15% { opacity: 0.8; } 100% { opacity: 0; transform: scale(2.3); } }
+    @keyframes ki-bubble {
+      0% { opacity: 0; transform: scale(0.2) rotate(-24deg); }
+      60% { opacity: 1; transform: scale(1.14) rotate(5deg); }
+      100% { opacity: 1; transform: none; }
+    }
+
+    .ki-name { margin: 16px 0 0; font: 700 22px/1 "KI Inter", Inter, system-ui, sans-serif; letter-spacing: -0.03em; color: rgba(255, 255, 255, 0.9); }
+    .ki-letter { display: inline-block; animation: ki-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(0.8s + var(--i, 0) * 40ms); }
+    @keyframes ki-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    .ki-q {
+      margin: 40px 0 0; color: #fff;
+      font-family: "KI Fraunces", Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(2rem, 5.4vw, 3.6rem);
+      line-height: 1.06; letter-spacing: -0.018em; font-optical-sizing: auto;
+    }
+    .ki-q > span { display: block; text-wrap: balance; }
+    .ki-q > .ki-sky { color: #9cbcf3; }
+    /* cada palavra sobe de dentro de uma máscara */
+    .ki-mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.08em 0 0.16em; margin: -0.08em 0 -0.16em; }
+    .ki-word { display: inline-block; animation: ki-word-up 0.85s cubic-bezier(0.2, 0.75, 0.15, 1) both; animation-delay: calc(1.1s + var(--i, 0) * 70ms); }
+    @keyframes ki-word-up { from { transform: translateY(112%); } to { transform: none; } }
+
+    /* barra: enche até a cortina subir; se o site ainda estiver carregando (4G lento), pulsa enquanto espera */
+    .ki-track { margin-top: 40px; height: 2px; width: 160px; overflow: hidden; border-radius: 9999px; background: rgba(255, 255, 255, 0.15); }
+    .ki-bar { height: 100%; border-radius: 9999px; background: #fff; transform-origin: left center; animation: ki-progress 3.1s cubic-bezier(0.5, 0, 0.3, 1) 0.1s both; }
+    .ki-wait .ki-bar { animation: ki-pulse 0.9s ease-in-out infinite alternate; }
+    @keyframes ki-progress { from { transform: scaleX(0); } to { transform: none; } }
+    @keyframes ki-pulse { from { opacity: 1; } to { opacity: 0.3; } }
+
+    @media (min-width: 768px) {
+      .ki-logo { width: 88px; height: 88.27px; }
+      .ki-name { font-size: 24px; }
+      .ki-q, .ki-track { margin-top: 48px; }
+    }
+  </style>
 </head>
 
 <body>
@@ -52,8 +146,113 @@
       style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
+  <div id="ki-intro" role="status" aria-label="Kelmor. Quem responde o seu cliente às 3 da manhã?">
+    <div class="ki-dots" aria-hidden="true"></div>
+    <div class="ki-stage" aria-hidden="true">
+      <!-- o "k": haste sobe, braços saem de dentro dela, balão de conversa encaixa no recorte -->
+      <div class="ki-logo">
+        <div class="ki-l ki-stem">
+          <svg viewBox="-12 -12 644 646"><rect x="0" y="0" width="219" height="622" fill="#f5f4ef" /></svg>
+        </div>
+        <div class="ki-clip">
+          <div class="ki-l ki-arms">
+            <svg viewBox="-12 -12 644 646"><path fill="#f5f4ef" d="M217 316 L326 145 H573 L449 318 H398 Q367 318 367 349 V459 Q367 490 398 490 H479 L573 622 H326 L217 448 Z" /></svg>
+          </div>
+        </div>
+        <div class="ki-l ki-ping">
+          <svg viewBox="-12 -12 644 646"><circle cx="452" cy="404" r="80" fill="none" stroke="#f5f4ef" stroke-width="5" /></svg>
+        </div>
+        <div class="ki-l ki-bubble">
+          <svg viewBox="-12 -12 644 646"><path fill="#0b1324" d="M396 339 H505 L528 270 Q533 261 538 270 L563 339 L613 383 Q620 392 610 393 L516 390 V461 Q516 469 508 469 H396 Q388 469 388 461 V347 Q388 339 396 339 Z" /></svg>
+        </div>
+      </div>
+
+      <p class="ki-name"><span class="ki-letter" style="--i:0">k</span><span class="ki-letter" style="--i:1">e</span><span class="ki-letter" style="--i:2">l</span><span class="ki-letter" style="--i:3">m</span><span class="ki-letter" style="--i:4">o</span><span class="ki-letter" style="--i:5">r</span></p>
+
+      <h2 class="ki-q">
+        <span><span class="ki-mask"><span class="ki-word" style="--i:0">Quem</span></span> <span class="ki-mask"><span class="ki-word" style="--i:1">responde</span></span> <span class="ki-mask"><span class="ki-word" style="--i:2">o</span></span> <span class="ki-mask"><span class="ki-word" style="--i:3">seu</span></span> <span class="ki-mask"><span class="ki-word" style="--i:4">cliente</span></span></span>
+        <span class="ki-sky"><span class="ki-mask"><span class="ki-word" style="--i:5">às</span></span> <span class="ki-mask"><span class="ki-word" style="--i:6">3</span></span> <span class="ki-mask"><span class="ki-word" style="--i:7">da</span></span> <span class="ki-mask"><span class="ki-word" style="--i:8">manhã?</span></span></span>
+      </h2>
+
+      <div class="ki-track"><div class="ki-bar"></div></div>
+    </div>
+  </div>
+  <script>
+    // Controle da abertura (o HomePage.tsx conversa com ela por window.__kelmorIntro).
+    // A cortina sobe quando: o tempo de leitura acabou (ou a pessoa clicou/teclou) E o site já montou por baixo.
+    (function () {
+      var el = document.getElementById("ki-intro");
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Só na home, a cada carregamento (inclusive F5); nunca para quem pediu menos movimento ou chegou por #âncora.
+      if (location.pathname !== "/" || location.hash || reduce) {
+        el.parentNode.removeChild(el);
+        return;
+      }
+      // a abertura sempre revela o topo da página
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      var FINISH_AT = 3200; // ms: quando a cortina pode subir (dá tempo de ler a pergunta)
+      var EXIT_MS = 850;
+      var SAFETY_MS = 15000; // se o site nunca avisar que montou, sobe assim mesmo
+      var SCROLL_KEYS = [" ", "ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End"];
+      var s = { done: false, ready: false, leaving: false, released: false, gone: false };
+
+      function lift() {
+        if (s.leaving || !s.done || !s.ready) return;
+        s.leaving = true;
+        window.removeEventListener("keydown", onKey);
+        el.classList.remove("ki-wait");
+        el.classList.add("is-leaving");
+        // Primeiro a cortina começa a subir (na GPU); só dois frames depois o site é liberado
+        // (navbar e hero tiram a pausa das animações: useIntroReleased em src/components/home/hooks.ts).
+        // Assim o trabalho de soltar as animações do hero não atrasa a largada da cortina.
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            s.released = true;
+            document.dispatchEvent(new Event("kelmor:intro-leave"));
+          });
+        });
+        setTimeout(function () {
+          s.gone = true;
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, EXIT_MS);
+      }
+      function finish() {
+        if (s.done) return;
+        s.done = true;
+        if (!s.ready) el.classList.add("ki-wait");
+        lift();
+      }
+      function onKey(e) {
+        if (SCROLL_KEYS.indexOf(e.key) > -1) e.preventDefault();
+        finish();
+      }
+      function block(e) { e.preventDefault(); }
+
+      s.appReady = function () {
+        s.ready = true;
+        lift();
+      };
+      window.__kelmorIntro = s;
+
+      setTimeout(finish, FINISH_AT);
+      setTimeout(s.appReady, SAFETY_MS);
+      el.addEventListener("click", finish);
+      window.addEventListener("keydown", onKey);
+      el.addEventListener("wheel", block, { passive: false });
+      el.addEventListener("touchmove", block, { passive: false });
+    })();
+  </script>
+
+  <!--
+    O CSS do site entra aqui, DEPOIS da abertura (o build move a tag para cá: plugin cssAfterIntro no vite.config.ts).
+    Assim o navegador pinta a abertura assim que o HTML chega, sem esperar o CSS baixar; o site abaixo continua
+    esperando o CSS normalmente, então nunca aparece sem estilo.
+  -->
+  <!-- app-css -->
+
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
+
 </body>
 
 </html>

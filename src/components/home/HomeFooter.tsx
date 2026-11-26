@@ -10,8 +10,8 @@ export const FinalCta = ({ onContact }: Props) => (
     <div className="mx-auto max-w-6xl px-4 md:px-6">
       <Reveal className="relative overflow-hidden rounded-[28px] border border-h-line bg-white px-6 py-14 text-center md:px-12 md:py-20">
         <div aria-hidden className="dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_60%_70%_at_50%_50%,#000,transparent_80%)]" />
-        <div aria-hidden className="h-drift pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-h-blue/10 blur-3xl" />
-        <div aria-hidden className="h-drift-slow pointer-events-none absolute -bottom-28 -right-20 h-80 w-80 rounded-full bg-h-sky/30 blur-3xl" />
+        <div aria-hidden className="h-drift h-glow pointer-events-none absolute -left-24 -top-24 h-72 w-72 text-h-blue/10" />
+        <div aria-hidden className="h-drift-slow h-glow pointer-events-none absolute -bottom-28 -right-20 h-80 w-80 text-h-sky/30" />
         <div className="relative">
           <h2 className="mx-auto max-w-3xl font-editorial text-[clamp(2rem,4.4vw,3.3rem)] font-semibold leading-[1.06] text-h-ink">
             <SplitText text="Qual tarefa você quer tirar do caminho do seu time?" step={45} />

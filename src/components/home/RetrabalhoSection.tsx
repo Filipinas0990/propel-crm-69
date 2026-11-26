@@ -89,7 +89,7 @@ const RetrabalhoSection = () => {
   return (
     <section className="px-2 md:px-3">
       <div className="dots-light relative overflow-hidden rounded-[28px] bg-h-deep py-20 text-white md:py-28">
-        <div aria-hidden className="h-drift pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-h-blue/30 blur-3xl" />
+        <div aria-hidden className="h-drift h-glow pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] text-h-blue/30" />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 md:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <Reveal>

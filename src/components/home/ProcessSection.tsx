@@ -8,7 +8,7 @@ const ProcessSection = () => {
   return (
     <section id="processo" className="px-2 md:px-3">
       <div className="dots-light relative overflow-hidden rounded-[28px] bg-h-deep py-20 text-white md:py-28">
-        <div aria-hidden className="h-drift-slow pointer-events-none absolute -left-32 bottom-0 h-[360px] w-[420px] rounded-full bg-h-blue/25 blur-3xl" />
+        <div aria-hidden className="h-drift-slow h-glow pointer-events-none absolute -left-32 bottom-0 h-[360px] w-[420px] text-h-blue/25" />
         <div className="relative mx-auto max-w-6xl px-4 md:px-6">
           <Reveal>
             <h2 className="font-editorial text-[clamp(2.1rem,4.4vw,3.4rem)] font-semibold leading-[1.05]">

@@ -110,7 +110,7 @@ const BuildSection = ({ onContact }: Props) => {
             >
               <div
                 aria-hidden
-                className="pointer-events-none absolute left-1/2 top-1/2 -ml-36 -mt-36 h-72 w-72 rounded-full bg-h-blue/30 blur-3xl transition-transform duration-1000 ease-out"
+                className="pointer-events-none absolute left-1/2 top-1/2 -ml-36 -mt-36 h-72 w-72 h-glow text-h-blue/30 transition-transform duration-1000 ease-out"
                 style={{ transform: `translate(${glow[active][0]}px, ${glow[active][1]}px)` }}
               />
               <div key={active} className="relative">

@@ -10,10 +10,8 @@ import DiagnosticoSection from "@/components/home/DiagnosticoSection";
 import HomeFaq from "@/components/home/HomeFaq";
 import { FinalCta, HomeFooter } from "@/components/home/HomeFooter";
 import ContactModal from "@/components/home/ContactModal";
-import HomeIntro, { shouldPlayIntro } from "@/components/home/HomeIntro";
 import type { Interesse } from "@/components/home/content";
-
-type IntroPhase = "play" | "exit" | "off";
+import { getIntro } from "@/components/home/hooks";
 
 /**
  * Home institucional da Kelmor (software, automações e IA).
@@ -25,10 +23,20 @@ const HomePage = () => {
   const openGeneral = useCallback(() => openContact(), [openContact]);
   const closeContact = useCallback(() => setContact((c) => ({ ...c, open: false })), []);
 
-  // Abertura animada: o site só monta quando ela começa a sair, para as animações do hero tocarem à vista.
-  const [intro, setIntro] = useState<IntroPhase>(() => (shouldPlayIntro() ? "play" : "off"));
-  const finishIntro = useCallback(() => setIntro((p) => (p === "play" ? "exit" : p)), []);
-  const removeIntro = useCallback(() => setIntro("off"), []);
+  // A abertura (index.html) cobre a tela enquanto o site monta por baixo, já com navbar e hero pausados.
+  // Quando o site foi pintado, avisamos que a cortina pode subir assim que o tempo dela acabar.
+  useEffect(() => {
+    const intro = getIntro();
+    if (!intro || intro.leaving) return;
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => intro.appReady());
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, []);
 
   useEffect(() => {
     document.title = "Kelmor — Software, automações e IA sob medida";
@@ -36,26 +44,21 @@ const HomePage = () => {
 
   return (
     <div className="home min-h-screen">
-      {intro !== "off" && <HomeIntro leaving={intro === "exit"} onFinish={finishIntro} onGone={removeIntro} />}
-      {intro !== "play" && (
-        <>
-          <HomeNavbar onContact={openGeneral} />
-          <main>
-            <HomeHero onContact={openGeneral} />
-            <RetrabalhoSection />
-            <CasesSection onContact={openGeneral} />
-            <BuildSection onContact={openContact} />
-            <ProcessSection />
-            <WhySection />
-            <ForWhoSection />
-            <DiagnosticoSection onContact={() => openContact("Diagnóstico gratuito")} />
-            <HomeFaq />
-            <FinalCta onContact={openGeneral} />
-          </main>
-          <HomeFooter onContact={openGeneral} />
-          <ContactModal open={contact.open} initialInteresse={contact.interesse} onClose={closeContact} />
-        </>
-      )}
+      <HomeNavbar onContact={openGeneral} />
+      <main>
+        <HomeHero onContact={openGeneral} />
+        <RetrabalhoSection />
+        <CasesSection onContact={openGeneral} />
+        <BuildSection onContact={openContact} />
+        <ProcessSection />
+        <WhySection />
+        <ForWhoSection />
+        <DiagnosticoSection onContact={() => openContact("Diagnóstico gratuito")} />
+        <HomeFaq />
+        <FinalCta onContact={openGeneral} />
+      </main>
+      <HomeFooter onContact={openGeneral} />
+      <ContactModal open={contact.open} initialInteresse={contact.interesse} onClose={closeContact} />
     </div>
   );
 };
