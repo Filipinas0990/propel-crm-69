@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { supabase } from "../lib/supabaseClient";
 import { AdminLayout } from "./Adminlayout";
 import type { Session } from "@supabase/supabase-js";
-
+//
 interface Lead {
     id: string;
     nome: string;
