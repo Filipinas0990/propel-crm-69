@@ -14,7 +14,7 @@ import {
 // `id` precisa bater com o id da <section> correspondente na HomePage.
 export const navLinks = [
   { id: "inicio", label: "Início" },
-  { id: "cases", label: "Cases" },
+  { id: "cases", label: "Portfólio" },
   { id: "solucoes", label: "Soluções" },
   { id: "processo", label: "Como funciona" },
 ] as const;
@@ -23,7 +23,7 @@ export type Product = { name: string; desc: string; href: string; icon: LucideIc
 
 export const products: Product[] = [
   { name: "Kelmor para Imobiliárias", desc: "CRM, WhatsApp e IA para corretores e imobiliárias", href: "/imobiliarias", icon: Building2 },
-  { name: "Speedchat", desc: "WhatsApp, e-mail e chat num só lugar", href: "/speedchat", icon: Headphones },
+  { name: "Sistema de atendimento", desc: "WhatsApp, e-mail e chat num só lugar", href: "/speedchat", icon: Headphones },
   { name: "kelmor IA", desc: "Agente de IA que atende 24h no WhatsApp", href: "/ia", icon: Bot },
   { name: "kelmor Chat", desc: "Assistente virtual no seu próprio número", href: "/whatsapp", icon: MessageCircle },
 ];
@@ -42,90 +42,97 @@ export const interesses = [
 
 export type Interesse = (typeof interesses)[number]["valor"];
 
-// ── Cases ────────────────────────────────────────────────────
-export type Case = {
-  tag: string;
-  status?: string;
+// ── Portfólio ────────────────────────────────────────────────
+// Cada projeto: o problema que existia e o que a Kelmor entregou. Sem números inventados.
+export type ProjectKind = "Produto Kelmor" | "Projeto para cliente" | "Infraestrutura";
+
+export const projectKinds: { kind: ProjectKind; hint: string }[] = [
+  { kind: "Produto Kelmor", hint: "sistema nosso, pronto para usar" },
+  { kind: "Projeto para cliente", hint: "feito sob medida para uma empresa" },
+  { kind: "Infraestrutura", hint: "a base técnica dos nossos produtos" },
+];
+
+export type Project = {
+  /** Escolhe a ilustração em PortfolioVisuals.tsx */
+  id: "imob" | "speedchat" | "api" | "desktop" | "farmacias";
+  kind: ProjectKind;
+  live?: boolean;
   title: string;
-  desc: string;
-  stats: { k: string; v: string }[];
-  meta: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  tags: string[];
+  /** Cor do projeto (ilustração, número e destaques) */
+  accent: string;
+  /** Fundo claro da área da ilustração */
+  tint: string;
   link?: { label: string; href: string };
-  featured?: boolean;
-  chips?: string[];
+  /** Sem link: o botão abre o contato já com este interesse */
+  interesse?: Interesse;
 };
 
-export const caseGroups: { label: string; items: Case[] }[] = [
+export const projects: Project[] = [
   {
-    label: "// produtos kelmor",
-    items: [
-      {
-        tag: "CRM + WhatsApp + IA",
-        status: "Em produção",
-        title: "Kelmor para Imobiliárias",
-        desc: "Sistema completo para corretores e imobiliárias: pipeline de vendas, atendimento no WhatsApp, IA que qualifica leads e financeiro, tudo no mesmo lugar.",
-        stats: [
-          { k: "Pipeline", v: "cada lead na etapa certa" },
-          { k: "WhatsApp", v: "conversas dentro do CRM" },
-          { k: "IA 24h", v: "pré-atendimento automático" },
-        ],
-        chips: ["Gestão", "IA", "Chat", "Sites"],
-        meta: "Corretores e imobiliárias",
-        link: { label: "Conhecer a solução", href: "/imobiliarias" },
-        featured: true,
-      },
-      {
-        tag: "MULTICANAL",
-        title: "Speedchat",
-        desc: "WhatsApp, e-mail e chat do site numa caixa de entrada só, com o time inteiro atendendo e o histórico de cada cliente à mão.",
-        stats: [
-          { k: "WhatsApp", v: "no seu número" },
-          { k: "E-mail", v: "na mesma fila" },
-          { k: "Chat", v: "do seu site" },
-        ],
-        meta: "Para qualquer empresa",
-        link: { label: "Conhecer o Speedchat", href: "/speedchat" },
-      },
-    ],
+    id: "imob",
+    kind: "Produto Kelmor",
+    live: true,
+    title: "Kelmor para Imobiliárias",
+    summary: "CRM completo para corretores e imobiliárias.",
+    problem: "Leads chegando pelo WhatsApp e se perdendo entre conversas, planilhas e anotações.",
+    solution: "Pipeline de vendas, WhatsApp dentro do sistema, IA que qualifica os leads e financeiro, tudo em um lugar só.",
+    tags: ["Pipeline de vendas", "WhatsApp integrado", "IA 24h", "Financeiro"],
+    accent: "#1452b0",
+    tint: "#e8eefb",
+    link: { label: "Conhecer o produto", href: "/imobiliarias" },
   },
   {
-    label: "// bastidores e projetos",
-    items: [
-      {
-        tag: "INFRAESTRUTURA",
-        status: "Em produção",
-        title: "API de WhatsApp própria",
-        desc: "Conexão de WhatsApp desenvolvida e operada pela Kelmor, rodando em cluster Kubernetes. É a base dos nossos produtos e pode ser ligada aos seus sistemas.",
-        stats: [
-          { k: "Própria", v: "sem intermediário" },
-          { k: "Kubernetes", v: "cluster dedicado" },
-          { k: "Integrável", v: "com o seu sistema" },
-        ],
-        meta: "Base de todos os produtos Kelmor",
-      },
-      {
-        tag: "APLICAÇÃO",
-        title: "App desktop de atendimento",
-        desc: "Versão desktop do CRM para Windows e Linux, para o time atender o dia inteiro sem depender de uma aba do navegador.",
-        stats: [
-          { k: "Windows", v: "instalador" },
-          { k: "Linux", v: "instalador" },
-          { k: "Mesmo login", v: "do sistema web" },
-        ],
-        meta: "Aplicativo para o time de atendimento",
-      },
-      {
-        tag: "APLICAÇÃO INTERNA",
-        title: "Painel de performance para rede de farmácias",
-        desc: "Painel que reúne ofertas, campanhas, reuniões e ranking de gestores da rede em um só lugar, com banco de imagens para os anúncios.",
-        stats: [
-          { k: "Ranking", v: "de gestores" },
-          { k: "Campanhas", v: "e ofertas" },
-          { k: "Reuniões", v: "acompanhadas" },
-        ],
-        meta: "Projeto para cliente · painel interno",
-      },
-    ],
+    id: "speedchat",
+    kind: "Produto Kelmor",
+    title: "Sistema de atendimento",
+    summary: "Central de atendimento multicanal para qualquer empresa.",
+    problem: "Cliente falando no WhatsApp, no e-mail e no chat do site, e o time sem saber quem respondeu o quê.",
+    solution: "Uma caixa de entrada única, com o time inteiro atendendo e o histórico de cada cliente à mão.",
+    tags: ["WhatsApp", "E-mail", "Chat do site", "Time inteiro"],
+    accent: "#e11d48",
+    tint: "#fdecef",
+    link: { label: "Conhecer o sistema", href: "/speedchat" },
+  },
+  {
+    id: "farmacias",
+    kind: "Projeto para cliente",
+    title: "Painel de performance para rede de farmácias",
+    summary: "Painel interno sob medida para a gestão de uma rede.",
+    problem: "Ofertas, campanhas e reuniões espalhadas em grupos e planilhas, sem visão de quem estava performando.",
+    solution: "Um painel único com ranking de gestores, campanhas, ofertas, reuniões e banco de imagens para os anúncios.",
+    tags: ["Ranking de gestores", "Campanhas", "Reuniões", "Banco de imagens"],
+    accent: "#0f9d6b",
+    tint: "#e4f5ee",
+    interesse: "Aplicação interna",
+  },
+  {
+    id: "api",
+    kind: "Infraestrutura",
+    live: true,
+    title: "API de WhatsApp própria",
+    summary: "A conexão de WhatsApp que roda por baixo dos nossos produtos.",
+    problem: "Depender de intermediários para enviar e receber mensagens, sem controle sobre a conexão.",
+    solution: "Conexão própria, operada pela Kelmor em cluster Kubernetes, que pode ser ligada aos seus sistemas.",
+    tags: ["Infra própria", "Kubernetes", "Integrável"],
+    accent: "#6d4ee0",
+    tint: "#efebfd",
+    interesse: "Software sob medida",
+  },
+  {
+    id: "desktop",
+    kind: "Produto Kelmor",
+    title: "App desktop de atendimento",
+    summary: "O CRM como aplicativo para Windows e Linux.",
+    problem: "Atendimento aberto numa aba do navegador, que fecha, se perde e some no meio das outras.",
+    solution: "Versão desktop com o mesmo login do sistema web, para o time atender o dia inteiro.",
+    tags: ["Windows", "Linux", "Mesmo login"],
+    accent: "#c2700a",
+    tint: "#fbf1e1",
+    interesse: "Software sob medida",
   },
 ];
 

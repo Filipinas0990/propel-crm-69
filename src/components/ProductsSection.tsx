@@ -41,7 +41,7 @@ const products = [
     icon: Headphones,
     color: "#e11d48",
     bg: "#fff0f3",
-    name: "Speedchat",
+    name: "Sistema de atendimento",
     href: "/speedchat",
     desc: "Sistema multicanal para qualquer empresa: WhatsApp, e-mail e chat unificados.",
     pills: ["Multicanal", "Equipe", "Atribuição automática", "Métricas"],
@@ -85,7 +85,7 @@ const ProductsSection = () => (
                 border: "1.5px solid rgba(5,9,26,0.07)",
                 background: "#fafaf9",
                 textDecoration: "none",
-                ...(p.name === "Speedchat"
+                ...(p.name === "Sistema de atendimento"
                   ? { gridColumn: "1 / -1", maxWidth: 620, marginLeft: "auto", marginRight: "auto", width: "100%" }
                   : {}),
               }}

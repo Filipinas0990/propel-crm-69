@@ -411,7 +411,7 @@ const ChatPage = () => {
                         <span className="text-xl font-bold" style={{ color: G.inkSoft }}>Outras soluções</span>
                       </div>
                       <div className="px-5 py-5 text-center border-b flex items-center justify-center gap-2.5" style={{ borderColor: "rgba(0,0,0,0.09)", background: `${G.primary}07` }}>
-                        <span className="text-xl font-bold" style={{ color: G.ink }}>Speedchat</span>
+                        <span className="text-xl font-bold" style={{ color: G.ink }}>Sistema de atendimento</span>
                         <span className="text-[11px] font-bold px-3 py-1 rounded-full border" style={{ color: G.primary, borderColor: `${G.primary}35`, background: `${G.primary}0d` }}>by kelmor</span>
                       </div>
                     </div>
@@ -437,7 +437,7 @@ const ChatPage = () => {
                         <span className="text-sm font-bold" style={{ color: G.inkSoft }}>Outras soluções</span>
                       </div>
                       <div className="px-3 py-4 text-center border-b flex flex-col items-center justify-center gap-1" style={{ borderColor: "rgba(0,0,0,0.09)", background: `${G.primary}07` }}>
-                        <span className="text-sm font-bold" style={{ color: G.ink }}>Speedchat</span>
+                        <span className="text-sm font-bold" style={{ color: G.ink }}>Sistema de atendimento</span>
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border" style={{ color: G.primary, borderColor: `${G.primary}35`, background: `${G.primary}0d` }}>by kelmor</span>
                       </div>
                     </div>
@@ -562,7 +562,7 @@ const ChatPage = () => {
                   desc: <>Você define os critérios: orçamento, tipo de negócio, localização. <span style={{ color: G.primary, fontWeight: 600 }}>Tudo configurado em 4 minutos</span>.</>
                 },
                 {
-                  title: "O Speedchat faz as perguntas como se fosse você",
+                  title: "O sistema faz as perguntas como se fosse você",
                   desc: <>A IA conversa naturalmente, faz as perguntas certas e responde dúvidas <span style={{ color: G.primary, fontWeight: 600 }}>usando o conhecimento que você treina</span>.</>
                 },
                 {
@@ -637,7 +637,7 @@ const ChatPage = () => {
             </p>
 
             <p className="mt-5 text-base md:text-lg leading-relaxed" style={{ color: G.inkSoft }}>
-              Foi isso que o Speedchat resolve — atendimento automatizado que{" "}
+              É isso que o Sistema de atendimento resolve — atendimento automatizado que{" "}
               <span className="text-red-500 font-semibold">só passa pra você quem está pronto pra comprar.</span>{" "}
               Não é teoria. É processo.
             </p>
@@ -730,7 +730,7 @@ const ChatPage = () => {
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: "rgba(255,255,255,0.4)" }}>Produtos</p>
                 <ul className="space-y-2">
-                  {[["kelmor Gestão", "/gestao"], ["kelmor IA", "/ia"], ["kelmor Chat", "/whatsapp"], ["kelmor Sites", "/sites"], ["Speedchat", "/speedchat"]].map(([label, href]) => (
+                  {[["kelmor Gestão", "/gestao"], ["kelmor IA", "/ia"], ["kelmor Chat", "/whatsapp"], ["kelmor Sites", "/sites"], ["Sistema de atendimento", "/speedchat"]].map(([label, href]) => (
                     <li key={label}><a href={href} className="text-sm transition-colors" style={{ color: "rgba(255,255,255,0.7)", textDecoration: "none" }}>{label}</a></li>
                   ))}
                 </ul>

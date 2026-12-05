@@ -8,7 +8,7 @@ const sections = [
       <>
         <p>
           Ao acessar ou utilizar qualquer serviço da <strong>Kelmor Digital</strong> — incluindo a
-          plataforma Kelmor CRM, Kelmor IA, Kelmor Chat, Kelmor Sites e Speedchat — você concorda
+          plataforma Kelmor CRM, Kelmor IA, Kelmor Chat, Kelmor Sites e Sistema de atendimento — você concorda
           com os presentes Termos de Uso em sua totalidade.
         </p>
         <p>
@@ -350,7 +350,7 @@ const TermosPage = () => (
                 { label: "kelmor IA", href: "/ia" },
                 { label: "kelmor Chat", href: "/whatsapp" },
                 { label: "kelmor Sites", href: "/sites" },
-                { label: "Speedchat", href: "/speedchat" },
+                { label: "Sistema de atendimento", href: "/speedchat" },
               ].map((l) => (
                 <li key={l.label}>
                   <a

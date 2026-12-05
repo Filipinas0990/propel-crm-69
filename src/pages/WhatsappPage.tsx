@@ -651,7 +651,7 @@ const WhatsappPage = () => {
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: "rgba(255,255,255,0.4)" }}>Produtos</p>
               <ul className="space-y-2">
-                {[["kelmor Gestão", "/gestao"], ["kelmor IA", "/ia"], ["kelmor Chat", "/whatsapp"], ["kelmor Sites", "/sites"], ["Speedchat", "/speedchat"]].map(([label, href]) => (
+                {[["kelmor Gestão", "/gestao"], ["kelmor IA", "/ia"], ["kelmor Chat", "/whatsapp"], ["kelmor Sites", "/sites"], ["Sistema de atendimento", "/speedchat"]].map(([label, href]) => (
                   <li key={label}>
                     <a href={href} className="text-sm transition-colors" style={{ color: "rgba(255,255,255,0.7)", textDecoration: "none" }}>{label}</a>
                   </li>

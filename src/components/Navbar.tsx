@@ -16,7 +16,7 @@ const products = [
   {
     group: "Para qualquer empresa",
     items: [
-      { icon: Headphones,  color: "#e11d48", bg: "#fff0f3", name: "Speedchat", desc: "WhatsApp, e-mail e chat num só lugar", href: "/speedchat" },
+      { icon: Headphones,  color: "#e11d48", bg: "#fff0f3", name: "Sistema de atendimento", desc: "WhatsApp, e-mail e chat num só lugar", href: "/speedchat" },
     ],
   },
 ];
@@ -140,7 +140,7 @@ const allMobileProducts = [
   { icon: Bot,        color: "#7c3aed", bg: "#f0ecff", name: "kelmor IA",     href: "/ia" },
   { icon: MessageCircle, color: "#059669", bg: "#e8fdf4", name: "kelmor Chat", href: "/whatsapp" },
   { icon: Globe,      color: "#d97706", bg: "#fff7e6", name: "kelmor Sites",  href: "/sites" },
-  { icon: Headphones, color: "#e11d48", bg: "#fff0f3", name: "Speedchat",     href: "/speedchat" },
+  { icon: Headphones, color: "#e11d48", bg: "#fff0f3", name: "Sistema de atendimento",     href: "/speedchat" },
 ];
 
 const Navbar = () => {

@@ -48,7 +48,7 @@ const HomePage = () => {
       <main>
         <HomeHero onContact={openGeneral} />
         <RetrabalhoSection />
-        <CasesSection onContact={openGeneral} />
+        <CasesSection onContact={openContact} />
         <BuildSection onContact={openContact} />
         <ProcessSection />
         <WhySection />

@@ -19,7 +19,7 @@ const footerLinks = {
     { label: "kelmor IA",          href: "/ia" },
     { label: "kelmor Chat",        href: "/whatsapp" },
     { label: "kelmor Sites",       href: "/sites" },
-    { label: "Speedchat", href: "/speedchat" },
+    { label: "Sistema de atendimento", href: "/speedchat" },
   ],
   Empresa: [
     { label: "FAQ",        href: "#faq" },
