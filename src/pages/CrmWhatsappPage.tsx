@@ -5,7 +5,6 @@ import CrmWhatsAppFab from "@/components/product/CrmWhatsAppFab";
 import { HomeFooter } from "@/components/home/HomeFooter";
 import HomeNavbar from "@/components/home/HomeNavbar";
 import SectionHeading from "@/components/home/SectionHeading";
-import CrmDemo from "@/components/product/CrmDemo";
 import CrmScene, { CrmHero } from "@/components/product/CrmScene";
 import TiltCard from "@/components/product/TiltCard";
 import { useOnScrollFrame, useReducedMotion } from "@/components/product/useScrollScene";
@@ -51,7 +50,7 @@ const Symptoms = () => (
 );
 
 const Features = () => (
-  <section id="funcoes" className="bg-white pt-10 md:pt-14">
+  <section id="funcoes" className="bg-white pt-16 md:pt-20">
     <div className={wrap}>
       <SectionHeading label="O QUE TEM DENTRO" title="Tudo que o atendimento precisa, num lugar só." />
       <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
@@ -328,7 +327,6 @@ const CrmWhatsappPage = () => {
         <CrmHero />
         <Symptoms />
         <CrmScene />
-        <CrmDemo />
         <Features />
         <Pricing />
         <Comparison />

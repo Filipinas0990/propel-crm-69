@@ -262,7 +262,7 @@ const MovingScene = () => {
   }, []);
 
   return (
-    <section ref={section} className="relative h-[340svh] bg-white">
+    <section ref={section} className="relative h-[340svh]">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div className="mx-auto grid h-full max-w-6xl grid-rows-[auto_1fr] gap-4 px-4 pb-6 pt-[88px] md:grid-cols-[1fr_1.05fr] md:grid-rows-1 md:items-center md:gap-10 md:px-6 md:pb-8 lg:gap-16">
           <div>

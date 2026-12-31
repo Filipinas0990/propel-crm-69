@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import CrmWhatsappPage from "@/pages/CrmWhatsappPage";
 import { crmContacts, meta, seals, steps, symptoms } from "@/components/product/crmWhatsapp";
@@ -32,15 +32,5 @@ describe("copy da página", () => {
     const { container } = render(<CrmWhatsappPage />);
     [...symptoms, ...steps].forEach((x) => expect(container.textContent).toContain(x.desc));
     seals.forEach((x) => expect(container.textContent).toContain(x));
-  });
-});
-
-describe("demonstração do CRM", () => {
-  it("mostra a conversa do momento escolhido", () => {
-    render(<CrmWhatsappPage />);
-    expect(screen.queryByText(/Segue a proposta/)).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: /08:12/ }));
-    expect(screen.getAllByText(/Segue a proposta/).length).toBeGreaterThan(0);
-    expect(screen.getByRole("button", { name: /08:12/ })).toHaveAttribute("aria-pressed", "true");
   });
 });
