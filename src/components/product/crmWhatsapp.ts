@@ -1,4 +1,3 @@
-import { CalendarClock, ChartColumn, Clock, FileClock, History, Inbox, Kanban, MessagesSquare, MonitorSmartphone, Smartphone, UsersRound, Workflow, type LucideIcon } from "lucide-react";
 import type { Contact } from "@/components/home/contact";
 
 /**
@@ -23,21 +22,21 @@ export const crmContacts = {
 export const meta = {
   title: "CRM de WhatsApp para PMEs — time atendendo junto, pipeline e triagem automática | Kelmor",
   description:
-    "O WhatsApp da empresa fora do celular de uma pessoa só: time inteiro no mesmo número, histórico do cliente, pipeline de vendas e robô que tria. Implantação feita por quem constrói, preço fechado e sem fidelidade forçada.",
+    "O WhatsApp da empresa fora do celular de uma pessoa só: time inteiro no mesmo número, histórico do cliente, pipeline de vendas e robô que tria. Implantação feita por quem constrói, preço por escrito antes de começar e sem fidelidade forçada.",
 };
 
 export const seals = [
   "Produto próprio, em produção todos os dias",
   "Implantação feita por quem constrói",
-  "Preço fechado antes de começar",
+  "Preço por escrito antes de começar",
   "Dados e contas no nome da sua empresa",
 ];
 
-export const symptoms: { icon: LucideIcon; title: string; desc: string }[] = [
-  { icon: Clock, title: "Lead fora do horário", desc: "A mensagem chega às 21h. Quando alguém vê, o cliente já comprou de quem respondeu primeiro." },
-  { icon: Smartphone, title: "O número refém de um celular", desc: "Se a pessoa falta, adoece ou sai, o histórico dos clientes vai junto." },
-  { icon: MessagesSquare, title: "Ninguém sabe quem respondeu", desc: "Dois atendentes respondem a mesma pessoa, ou nenhum responde. Cada um começa do zero." },
-  { icon: FileClock, title: "Orçamento sem follow-up", desc: "Você manda o preço, o cliente some e ninguém lembra de chamar de volta." },
+export const symptoms: { title: string; desc: string }[] = [
+  { title: "Lead fora do horário", desc: "A mensagem chega às 21h. Quando alguém vê, o cliente já comprou de quem respondeu primeiro." },
+  { title: "O número refém de um celular", desc: "Se a pessoa falta, adoece ou sai, o histórico dos clientes vai junto." },
+  { title: "Ninguém sabe quem respondeu", desc: "Dois atendentes respondem a mesma pessoa, ou nenhum responde. Cada um começa do zero." },
+  { title: "Orçamento sem follow-up", desc: "Você manda o preço, o cliente some e ninguém lembra de chamar de volta." },
 ];
 
 export const steps = [
@@ -53,8 +52,8 @@ export const steps = [
   },
   {
     title: "O robô recebe e tria",
-    desc: "Fora do horário ou na correria, ele responde na hora, faz as perguntas que você definir e passa a conversa para a fila certa.",
-    get: "nenhum lead no vácuo, e gente cuidando do que é sensível.",
+    desc: "Fora do horário ou na correria, ele faz o primeiro contato, usa as perguntas que você definir e passa a conversa para a fila certa.",
+    get: "menos lead esfriando, e gente cuidando do que é sensível.",
   },
   {
     title: "Cada conversa anda no pipeline",
@@ -63,19 +62,34 @@ export const steps = [
   },
 ];
 
-export const features: { icon: LucideIcon; title: string; desc: string }[] = [
-  { icon: Inbox, title: "Caixa de entrada única", desc: "Todas as conversas de WhatsApp da empresa na mesma tela." },
-  { icon: UsersRound, title: "Time no mesmo número", desc: "Todo mundo atende junto, com filas por setor e cada conversa com dono." },
-  { icon: History, title: "Histórico do cliente", desc: "Conversas, atendimentos, etiquetas e anotações, de qualquer atendente." },
-  { icon: Kanban, title: "Pipeline de vendas", desc: "Cada cliente numa etapa clara, com as etapas do seu processo." },
-  { icon: Workflow, title: "Robô de triagem", desc: "Primeiro contato na hora, com as suas perguntas, e entrega para a fila certa." },
-  { icon: CalendarClock, title: "Retomada programada", desc: "Mensagens agendadas e campanhas para quem já é seu contato." },
-  { icon: ChartColumn, title: "Relatórios", desc: "Vendas, motivos de não venda e tempo até o primeiro atendimento." },
-  { icon: MonitorSmartphone, title: "App Windows e Linux", desc: "O CRM no computador do time, com o mesmo login do sistema web." },
+export const featureGroups: { title: string; items: { title: string; desc: string }[] }[] = [
+  {
+    title: "Atender",
+    items: [
+      { title: "Caixa de entrada única", desc: "Todas as conversas de WhatsApp da empresa na mesma tela." },
+      { title: "Time no mesmo número", desc: "Todo mundo atende junto, com filas por setor e cada conversa com dono." },
+      { title: "Histórico do cliente", desc: "Conversas, atendimentos, etiquetas e anotações, de qualquer atendente." },
+    ],
+  },
+  {
+    title: "Vender",
+    items: [
+      { title: "Pipeline de vendas", desc: "Cada cliente numa etapa clara, com as etapas do seu processo." },
+      { title: "Retomada programada", desc: "Mensagens agendadas e campanhas para quem já é seu contato." },
+      { title: "Relatórios", desc: "Vendas, motivos de não venda e tempo até o primeiro atendimento." },
+    ],
+  },
+  {
+    title: "Ganhar tempo",
+    items: [
+      { title: "Robô de triagem", desc: "Primeiro contato automático, com as suas perguntas, e entrega para a fila certa." },
+      { title: "App Windows e Linux", desc: "O CRM no computador do time, com o mesmo login do sistema web." },
+    ],
+  },
 ];
 
 export const robotDoes = [
-  "Responde na hora, em qualquer horário",
+  "Faz o primeiro contato, inclusive fora do horário",
   "Faz as perguntas que você definiu",
   "Marca o contato com etiqueta",
   "Entrega a conversa para a fila certa",
@@ -84,8 +98,8 @@ export const robotDoes = [
 export const peopleDo = ["Desconto fora da tabela", "Reclamação e exceção", "Negociação e fechamento", "Qualquer assunto que você marcar como sensível"];
 
 // Valores do piloto e da mensalidade: mudar aqui muda os cards e as perguntas frequentes.
-const PILOT = "R$ 997";
-const MONTHLY = "R$ 390/mês";
+const PILOT = "R$\u00a0997";
+const MONTHLY = "R$\u00a0390/mês";
 
 export type Plan = { title: string; price: string; term: string; bullets: string[]; cta: string; contact: Contact; featured?: boolean };
 
@@ -106,7 +120,7 @@ export const plans: Plan[] = [
   {
     title: "Piloto de 30 dias",
     price: `a partir de ${PILOT}`,
-    term: "implantação paga uma vez · mensalidade só a partir do 2º mês",
+    term: "implantação paga uma vez; a mensalidade começa no 2º mês",
     bullets: [
       "Seu número conectado e o time atendendo junto",
       "Pipeline com as etapas do seu processo",
@@ -120,10 +134,10 @@ export const plans: Plan[] = [
   },
   {
     title: "CRM + Kelmor Acompanha",
-    price: "preço no diagnóstico",
+    price: "sob consulta",
     term: "a Kelmor olhando o número todo mês",
     bullets: ["Monitoramento e ajustes", "Relatório mensal de resultado", "Reunião curta para decidir o próximo passo"],
-    cta: "Quero acompanhamento mensal",
+    cta: "Quero o Acompanha",
     contact: crmContacts.acompanha,
   },
 ];
@@ -134,7 +148,7 @@ export const comparison: { topic: string; phone: string; tool: string; kelmor: s
   { topic: "Fora do horário", phone: "Ninguém responde", tool: "Automação, se você montar", kelmor: "Robô montado com as suas perguntas" },
   { topic: "Follow-up", phone: "Memória de alguém", tool: "Lembrete, se montar o fluxo", kelmor: "Pipeline e mensagem agendada" },
   { topic: "Quem configura", phone: "—", tool: "Você, com tutorial", kelmor: "A Kelmor, junto com você" },
-  { topic: "Preço", phone: "—", tool: "Costuma ser por atendente ou conversa", kelmor: "Fechado antes de começar" },
+  { topic: "Preço", phone: "—", tool: "Costuma ser por atendente ou conversa", kelmor: "Por escrito, antes de começar" },
 ];
 
 export const fits = [
@@ -162,7 +176,7 @@ export const faqs = [
   },
   {
     q: "Quanto custa, no fim das contas?",
-    a: `Piloto com implantação a partir de ${PILOT} e, continuando, mensalidade a partir de ${MONTHLY}. O preço do seu caso sai fechado no diagnóstico gratuito. Na API oficial, a Meta cobra à parte uma tarifa por mensagem.`,
+    a: `Piloto com implantação a partir de ${PILOT} e, continuando, mensalidade a partir de ${MONTHLY}. O preço do seu caso depende do tamanho da operação e sai por escrito depois do diagnóstico gratuito. Na API oficial, a Meta cobra à parte uma tarifa por mensagem.`,
   },
   {
     q: "Preciso configurar sozinho?",
@@ -170,7 +184,7 @@ export const faqs = [
   },
   {
     q: "O histórico antigo vem junto? E se eu sair?",
-    a: "O histórico garantido é o que passa pelo CRM a partir da implantação. Se você sair, não há fidelidade forçada, e os dados e contas são da sua empresa.",
+    a: "O histórico que fica guardado é o que passa pelo CRM a partir da implantação. Se você sair, não há fidelidade forçada, e os dados e contas são da sua empresa.",
   },
   {
     q: "E a LGPD?",

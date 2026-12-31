@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import CrmWhatsappPage from "@/pages/CrmWhatsappPage";
 import { crmContacts, meta } from "@/components/product/crmWhatsapp";
@@ -24,5 +24,15 @@ describe("CrmWhatsappPage", () => {
     container.querySelectorAll('a[href^="#"]').forEach((a) => expect(container.querySelector(a.getAttribute("href")!)).not.toBeNull());
     expect(container.querySelector('nav a[href="/#inicio"]')).not.toBeNull();
     expect(products.map((p) => p.href)).toContain("/crm-whatsapp");
+  });
+});
+
+describe("demonstração do CRM", () => {
+  it("mostra a conversa do momento escolhido", () => {
+    render(<CrmWhatsappPage />);
+    expect(screen.queryByText(/Segue a proposta/)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /08:12/ }));
+    expect(screen.getAllByText(/Segue a proposta/).length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: /08:12/ })).toHaveAttribute("aria-pressed", "true");
   });
 });

@@ -1,16 +1,16 @@
 import { useEffect } from "react";
-import { ArrowDown, ArrowRight, Check, ChevronDown, X } from "lucide-react";
-import ContactLink, { MainCta, WhatsAppFab } from "@/components/home/ContactLink";
+import { Check, ChevronDown, X } from "lucide-react";
+import ContactLink, { MainCta } from "@/components/home/ContactLink";
+import CrmWhatsAppFab from "@/components/product/CrmWhatsAppFab";
 import { HomeFooter } from "@/components/home/HomeFooter";
 import HomeNavbar from "@/components/home/HomeNavbar";
-import Reveal from "@/components/home/Reveal";
 import SectionHeading from "@/components/home/SectionHeading";
-import CrmMock from "@/components/product/CrmMock";
+import CrmDemo from "@/components/product/CrmDemo";
 import {
   comparison,
   crmContacts,
   faqs,
-  features,
+  featureGroups,
   fits,
   meta,
   notFits,
@@ -26,37 +26,33 @@ import {
 const wrap = "mx-auto max-w-6xl px-4 md:px-6";
 
 const Hero = () => (
-  <section className="relative overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36">
-    <div aria-hidden className="dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_35%,#000_30%,transparent_75%)]" />
-    <div className={`relative ${wrap}`}>
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.08fr]">
-        <div className="h-rise">
-          <p className="text-[14px] font-semibold text-h-blue">Para PMEs que vendem e atendem pelo WhatsApp</p>
-          <h1 className="mt-4 font-editorial text-[clamp(2.3rem,4.3vw,3.4rem)] font-semibold leading-[1.05] text-h-ink">
-            O WhatsApp da empresa não pode morar no celular de <span className="text-h-blue">uma pessoa só.</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-h-soft">
-            Seu time inteiro atende no mesmo número, com o histórico de cada cliente à mão e cada conversa no pipeline. Fora
-            do horário, o robô recebe e tria. Quem fecha é gente.
+  <section className="pb-16 pt-28 md:pb-20 md:pt-32">
+    <div className={wrap}>
+      <div className="grid gap-6 md:grid-cols-[1.35fr_1fr] md:items-end md:gap-10 lg:gap-16">
+        <h1 className="font-editorial text-[clamp(2.4rem,4.9vw,4rem)] font-semibold leading-[1.02] text-h-ink">
+          O WhatsApp da empresa não pode morar no celular de uma pessoa só.
+        </h1>
+        <div>
+          <p className="text-[17px] leading-relaxed text-h-soft">
+            Seu time inteiro atende no mesmo número, com o histórico de cada cliente à mão. Fora do horário, o robô recebe e
+            tria. Quem fecha é gente.
           </p>
-          <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
             <MainCta contact={crmContacts.hero} label="Quero ver o CRM funcionando" />
-            <a href="#preco" className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-medium text-h-ink underline decoration-h-ink/25 underline-offset-[6px] hover:decoration-h-ink">
+            <a href="#preco" className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-h-ink underline decoration-h-ink/30 underline-offset-[6px] hover:decoration-h-ink">
               Ver preço e piloto
-              <ArrowDown aria-hidden className="h-4 w-4" />
             </a>
           </div>
-          <p className="mt-4 text-[13.5px] text-h-soft">Conversa de 30–45 min, sem custo, com o sistema rodando no seu processo.</p>
-        </div>
-        <div className="h-rise" style={{ animationDelay: "150ms" }}>
-          <CrmMock />
         </div>
       </div>
-      <ul className="mt-12 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
-        {seals.map((s) => (
-          <li key={s} className="flex gap-2.5 text-[14px] leading-snug text-h-ink">
+      <div className="mt-10 md:mt-12">
+        <CrmDemo />
+      </div>
+      <ul className="mt-8 grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        {seals.map((x) => (
+          <li key={x} className="flex gap-2.5 text-[14px] leading-snug text-h-ink">
             <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-h-ok" strokeWidth={2.6} />
-            {s}
+            {x}
           </li>
         ))}
       </ul>
@@ -65,8 +61,8 @@ const Hero = () => (
 );
 
 const Symptoms = () => (
-  <section className="bg-white py-16 md:py-24">
-    <div className={`${wrap} grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16`}>
+  <section className="bg-white py-16 md:py-20">
+    <div className={`${wrap} grid gap-12 md:grid-cols-[0.85fr_1.15fr] md:gap-8 lg:gap-16`}>
       <div>
         <SectionHeading title="O problema não é falta de cliente. É conversa perdida no caminho.">
           <p>Não é falta de esforço do time. Conversa sem dono, sem histórico e sem próximo passo vira venda perdida.</p>
@@ -75,23 +71,20 @@ const Symptoms = () => (
           <MainCta contact={crmContacts.dor} label="Quero organizar meu WhatsApp" />
         </div>
       </div>
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {symptoms.map(({ icon: Icon, title, desc }, i) => (
-          <Reveal as="li" key={title} delay={(i % 2) * 80}>
-            <div className="h-full rounded-[22px] bg-h-paper p-6">
-              <Icon aria-hidden className="h-6 w-6 text-h-blue" strokeWidth={1.8} />
-              <h3 className="mt-4 font-editorial text-[20px] font-semibold leading-tight text-h-ink">{title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-h-soft">{desc}</p>
-            </div>
-          </Reveal>
+      <dl className="divide-y divide-h-line">
+        {symptoms.map(({ title, desc }) => (
+          <div key={title} className="grid gap-1.5 py-5 first:pt-0 last:pb-0 lg:grid-cols-[0.8fr_1.2fr] lg:gap-6">
+            <dt className="font-editorial text-[21px] font-semibold leading-tight text-h-ink">{title}</dt>
+            <dd className="text-[15.5px] leading-relaxed text-h-soft">{desc}</dd>
+          </div>
         ))}
-      </ul>
+      </dl>
     </div>
   </section>
 );
 
 const HowItWorks = () => (
-  <section id="como-funciona" className="py-16 md:py-24">
+  <section id="como-funciona" className="py-16 md:py-20">
     <div className={wrap}>
       <SectionHeading title="Do número bagunçado ao atendimento organizado, em quatro passos." />
       <ol className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-7">
@@ -100,7 +93,7 @@ const HowItWorks = () => (
             <span className="grid h-9 w-9 place-items-center rounded-full bg-h-blue text-[15px] font-semibold text-white">{i + 1}</span>
             <h3 className="mt-4 text-[17.5px] font-semibold leading-snug text-h-ink">{s.title}</h3>
             <p className="mb-5 mt-2 text-[15px] leading-relaxed text-h-soft">{s.desc}</p>
-            <p className="mt-auto rounded-xl bg-white px-4 py-3 text-[14px] leading-snug text-h-soft ring-1 ring-h-line">
+            <p className="mt-auto border-t border-h-ink/15 pt-3 text-[14px] leading-snug text-h-soft">
               <strong className="font-semibold text-h-ok">Você recebe:</strong> {s.get}
             </p>
           </li>
@@ -111,38 +104,44 @@ const HowItWorks = () => (
 );
 
 const Features = () => (
-  <section id="funcoes" className="bg-white pt-16 md:pt-24">
+  <section id="funcoes" className="bg-white pt-16 md:pt-20">
     <div className={wrap}>
       <SectionHeading title="Tudo que o atendimento precisa, num lugar só." />
-      <ul className="mt-12 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
-        {features.map(({ icon: Icon, title, desc }) => (
-          <li key={title}>
-            <Icon aria-hidden className="h-6 w-6 text-h-blue" strokeWidth={1.8} />
-            <h3 className="mt-3 text-[16.5px] font-semibold text-h-ink">{title}</h3>
-            <p className="mt-1.5 text-[14.5px] leading-relaxed text-h-soft">{desc}</p>
-          </li>
+      <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
+        {featureGroups.map((g) => (
+          <div key={g.title}>
+            <h3 className="border-b-2 border-h-ink pb-3 font-editorial text-[24px] font-semibold text-h-ink">{g.title}</h3>
+            <dl className="mt-5 space-y-5">
+              {g.items.map((f) => (
+                <div key={f.title}>
+                  <dt className="text-[16px] font-semibold text-h-ink">{f.title}</dt>
+                  <dd className="mt-1 text-[15px] leading-relaxed text-h-soft">{f.desc}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
 
     <div className="px-2 pb-2 pt-16 md:px-3 md:pb-3 md:pt-20">
       <div className="dots-light rounded-[28px] bg-h-deep py-16 text-white md:py-20">
-        <div className={`${wrap} grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center`}>
+        <div className={`${wrap} grid gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-8 lg:gap-12`}>
           <div>
             <h2 className="font-editorial text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold leading-[1.05]">O robô tria. Quem fecha é gente.</h2>
             <p className="mt-5 max-w-md text-[16px] leading-relaxed text-white/75">
-              Ele segue o roteiro que você aprovou e não inventa resposta. Decisão sensível sempre passa por uma pessoa.
+              Ele segue o roteiro que você aprovou. Fora do roteiro, a conversa vai para o seu time.
             </p>
             <div className="mt-8">
-              <MainCta light contact={crmContacts.robo} label="Quero o robô triando meus leads" />
+              <MainCta light contact={crmContacts.robo} label="Quero o robô de triagem" />
             </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-8 sm:grid-cols-2">
             {[
               { t: "O robô faz sozinho", items: robotDoes, dot: "bg-h-okdark" },
               { t: "Fica com o seu time", items: peopleDo, dot: "bg-[#f3a868]" },
             ].map((c) => (
-              <div key={c.t} className="rounded-[20px] bg-white/[0.07] p-6">
+              <div key={c.t} className="border-t-2 border-white/25 pt-5">
                 <h3 className="text-[16px] font-semibold">{c.t}</h3>
                 <ul className="mt-4 space-y-3">
                   {c.items.map((t) => (
@@ -163,8 +162,8 @@ const Features = () => (
 
 const PlanCard = ({ p }: { p: Plan }) => (
   <article
-    className={`relative flex h-full flex-col rounded-[24px] bg-white p-6 md:p-7 ${
-      p.featured ? "border-2 border-h-blue shadow-[0_30px_60px_-32px_rgba(20,82,176,0.55)] lg:py-10" : "border border-h-line"
+    className={`relative flex h-full flex-col rounded-[24px] bg-white p-6 md:p-5 lg:p-7 ${
+      p.featured ? "border-2 border-h-blue shadow-[0_30px_60px_-32px_rgba(20,82,176,0.55)] md:py-8 lg:py-10" : "border border-h-line"
     }`}
   >
     {p.featured && <span className="absolute -top-3.5 left-6 rounded-full bg-h-blue px-3 py-1 text-[12.5px] font-semibold text-white">comece por aqui</span>}
@@ -181,32 +180,31 @@ const PlanCard = ({ p }: { p: Plan }) => (
     </ul>
     <ContactLink
       contact={p.contact}
-      className={`group/cta mt-auto inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 py-3 text-[14.5px] font-semibold text-white transition-colors ${
+      className={`mt-auto inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 py-3 text-[14.5px] font-semibold text-white transition-colors ${
         p.featured ? "bg-h-blue hover:bg-h-bluehover" : "bg-h-ink hover:bg-h-deep2"
       }`}
     >
       {p.cta}
-      <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover/cta:translate-x-1" />
     </ContactLink>
   </article>
 );
 
 const Pricing = () => (
-  <section id="preco" className="py-16 md:py-24">
+  <section id="preco" className="py-16 md:py-20">
     <div className={wrap}>
       <SectionHeading title="Comece pelo piloto. A mensalidade só faz sentido com resultado.">
-        <p>O sistema roda no seu número, com meta combinada antes. Você só continua se o atendimento melhorar de verdade.</p>
+        <p>O sistema roda no seu número, com meta combinada antes. No fim, você decide se continua com o relatório na mão.</p>
       </SectionHeading>
-      <ul className="mt-12 grid items-center gap-6 lg:grid-cols-[1fr_1.12fr_1fr]">
+      <ul className="mt-12 grid gap-4 md:grid-cols-[1fr_1.12fr_1fr] lg:gap-6">
         {plans.map((p) => (
           // no celular o piloto vem primeiro
-          <li key={p.title} className={p.featured ? "order-first lg:order-none" : ""}>
+          <li key={p.title} className={p.featured ? "order-first md:order-none" : "md:py-5"}>
             <PlanCard p={p} />
           </li>
         ))}
       </ul>
       <p className="mx-auto mt-10 max-w-2xl text-center text-[15px] leading-relaxed text-h-soft">
-        Preço fechado antes de começar, sem hora trabalhada e sem surpresa. Implantação e treinamento estão inclusos no piloto.
+        Estes são os valores de partida. O preço do seu caso depende do tamanho da operação e vai por escrito na proposta, antes de começar.
       </p>
     </div>
   </section>
@@ -219,7 +217,7 @@ const cols = [
 ] as const;
 
 const Comparison = () => (
-  <section className="bg-white py-16 md:py-24">
+  <section className="bg-white py-16 md:py-20">
     <div className={wrap}>
       <SectionHeading title="Celular e planilha, ferramenta pronta ou Kelmor?" />
 
@@ -281,7 +279,7 @@ const Comparison = () => (
 );
 
 const Fit = () => (
-  <section className="py-16 md:py-24">
+  <section className="py-16 md:py-20">
     <div className={wrap}>
       <SectionHeading title="Produto rodando, não slide bonito.">
         <p>
@@ -315,8 +313,8 @@ const Fit = () => (
 );
 
 const Faq = () => (
-  <section id="perguntas" className="bg-white py-16 md:py-24">
-    <div className={`${wrap} grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16`}>
+  <section id="perguntas" className="bg-white py-16 md:py-20">
+    <div className={`${wrap} grid gap-10 md:grid-cols-[0.6fr_1.4fr] lg:grid-cols-[0.7fr_1.3fr] lg:gap-16`}>
       <SectionHeading title="Perguntas frequentes" />
       <div className="border-t border-h-line">
         {faqs.map((f, i) => (
@@ -377,7 +375,7 @@ const CrmWhatsappPage = () => {
         <Closing />
       </main>
       <HomeFooter />
-      <WhatsAppFab contact={crmContacts.final} />
+      <CrmWhatsAppFab contact={crmContacts.final} />
     </div>
   );
 };
