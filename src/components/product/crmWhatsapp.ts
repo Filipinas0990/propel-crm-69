@@ -32,36 +32,6 @@ export const seals = [
   "Dados e contas no nome da sua empresa",
 ];
 
-export const symptoms: { title: string; desc: string }[] = [
-  { title: "Lead fora do horário", desc: "A mensagem chega às 21h. Quando alguém vê, o cliente já comprou de quem respondeu primeiro." },
-  { title: "O número refém de um celular", desc: "Se a pessoa falta, adoece ou sai, o histórico dos clientes vai junto." },
-  { title: "Ninguém sabe quem respondeu", desc: "Dois atendentes respondem a mesma pessoa, ou nenhum responde. Cada um começa do zero." },
-  { title: "Orçamento sem follow-up", desc: "Você manda o preço, o cliente some e ninguém lembra de chamar de volta." },
-];
-
-export const steps = [
-  {
-    title: "A gente conecta o seu número",
-    desc: "Seu número atual entra no CRM por QR code, como no WhatsApp Web, e o aplicativo continua no celular. Se preferir a API oficial da Meta, também conectamos.",
-    get: "o time inteiro enxergando as mesmas conversas.",
-  },
-  {
-    title: "Seu time atende junto, com histórico",
-    desc: "Cada conversa tem dono, fila e o histórico do cliente à mão. Dá para transferir sem o cliente repetir tudo.",
-    get: "atendimento que não depende de um celular nem de uma pessoa.",
-  },
-  {
-    title: "O robô recebe e tria",
-    desc: "Fora do horário ou na correria, ele faz o primeiro contato, usa as perguntas que você definir e passa a conversa para a fila certa.",
-    get: "menos lead esfriando, e gente cuidando do que é sensível.",
-  },
-  {
-    title: "Cada conversa anda no pipeline",
-    desc: "O cliente passa pelas etapas da venda e o próximo contato fica agendado. Você vê onde cada venda travou.",
-    get: "follow-up programado, sem depender de memória.",
-  },
-];
-
 export const featureGroups: { title: string; items: { title: string; desc: string }[] }[] = [
   {
     title: "Atender",

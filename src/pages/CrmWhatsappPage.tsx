@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { Check, ChevronDown, X } from "lucide-react";
 import ContactLink, { MainCta } from "@/components/home/ContactLink";
 import CrmWhatsAppFab from "@/components/product/CrmWhatsAppFab";
@@ -6,6 +6,9 @@ import { HomeFooter } from "@/components/home/HomeFooter";
 import HomeNavbar from "@/components/home/HomeNavbar";
 import SectionHeading from "@/components/home/SectionHeading";
 import CrmDemo from "@/components/product/CrmDemo";
+import CrmScene from "@/components/product/CrmScene";
+import TiltCard from "@/components/product/TiltCard";
+import { useOnScrollFrame, useReducedMotion } from "@/components/product/useScrollScene";
 import {
   comparison,
   crmContacts,
@@ -18,93 +21,13 @@ import {
   plans,
   robotDoes,
   seals,
-  steps,
-  symptoms,
   type Plan,
 } from "@/components/product/crmWhatsapp";
 
 const wrap = "mx-auto max-w-6xl px-4 md:px-6";
 
-const Hero = () => (
-  <section className="pb-16 pt-28 md:pb-20 md:pt-32">
-    <div className={wrap}>
-      <div className="grid gap-6 md:grid-cols-[1.35fr_1fr] md:items-end md:gap-10 lg:gap-16">
-        <h1 className="font-editorial text-[clamp(2.4rem,4.9vw,4rem)] font-semibold leading-[1.02] text-h-ink">
-          O WhatsApp da empresa não pode morar no celular de uma pessoa só.
-        </h1>
-        <div>
-          <p className="text-[17px] leading-relaxed text-h-soft">
-            Seu time inteiro atende no mesmo número, com o histórico de cada cliente à mão. Fora do horário, o robô recebe e
-            tria. Quem fecha é gente.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <MainCta contact={crmContacts.hero} label="Quero ver o CRM funcionando" />
-            <a href="#preco" className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-h-ink underline decoration-h-ink/30 underline-offset-[6px] hover:decoration-h-ink">
-              Ver preço e piloto
-            </a>
-          </div>
-        </div>
-      </div>
-      <div className="mt-10 md:mt-12">
-        <CrmDemo />
-      </div>
-      <ul className="mt-8 grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-4">
-        {seals.map((x) => (
-          <li key={x} className="flex gap-2.5 text-[14px] leading-snug text-h-ink">
-            <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-h-ok" strokeWidth={2.6} />
-            {x}
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-);
-
-const Symptoms = () => (
-  <section className="bg-white py-16 md:py-20">
-    <div className={`${wrap} grid gap-12 md:grid-cols-[0.85fr_1.15fr] md:gap-8 lg:gap-16`}>
-      <div>
-        <SectionHeading title="O problema não é falta de cliente. É conversa perdida no caminho.">
-          <p>Não é falta de esforço do time. Conversa sem dono, sem histórico e sem próximo passo vira venda perdida.</p>
-        </SectionHeading>
-        <div className="mt-8">
-          <MainCta contact={crmContacts.dor} label="Quero organizar meu WhatsApp" />
-        </div>
-      </div>
-      <dl className="divide-y divide-h-line">
-        {symptoms.map(({ title, desc }) => (
-          <div key={title} className="grid gap-1.5 py-5 first:pt-0 last:pb-0 lg:grid-cols-[0.8fr_1.2fr] lg:gap-6">
-            <dt className="font-editorial text-[21px] font-semibold leading-tight text-h-ink">{title}</dt>
-            <dd className="text-[15.5px] leading-relaxed text-h-soft">{desc}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </section>
-);
-
-const HowItWorks = () => (
-  <section id="como-funciona" className="py-16 md:py-20">
-    <div className={wrap}>
-      <SectionHeading title="Do número bagunçado ao atendimento organizado, em quatro passos." />
-      <ol className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-7">
-        {steps.map((s, i) => (
-          <li key={s.title} className="flex flex-col">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-h-blue text-[15px] font-semibold text-white">{i + 1}</span>
-            <h3 className="mt-4 text-[17.5px] font-semibold leading-snug text-h-ink">{s.title}</h3>
-            <p className="mb-5 mt-2 text-[15px] leading-relaxed text-h-soft">{s.desc}</p>
-            <p className="mt-auto border-t border-h-ink/15 pt-3 text-[14px] leading-snug text-h-soft">
-              <strong className="font-semibold text-h-ok">Você recebe:</strong> {s.get}
-            </p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-);
-
 const Features = () => (
-  <section id="funcoes" className="bg-white pt-16 md:pt-20">
+  <section id="funcoes" className="bg-white pt-10 md:pt-14">
     <div className={wrap}>
       <SectionHeading title="Tudo que o atendimento precisa, num lugar só." />
       <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
@@ -189,26 +112,47 @@ const PlanCard = ({ p }: { p: Plan }) => (
   </article>
 );
 
-const Pricing = () => (
+const Pricing = () => {
+  const list = useRef<HTMLUListElement>(null);
+  const still = useReducedMotion();
+  // Os planos laterais saem de trás do piloto conforme a seção sobe na tela.
+  const spread = useCallback((el: HTMLElement) => {
+    const y = el.getBoundingClientRect().top / window.innerHeight;
+    el.style.setProperty("--tuck", String(Math.min(1, Math.max(0, (y - 0.35) / 0.5))));
+  }, []);
+  useOnScrollFrame(list, spread, !still);
+
+  return (
   <section id="preco" className="py-16 md:py-20">
     <div className={wrap}>
       <SectionHeading title="Comece pelo piloto. A mensalidade só faz sentido com resultado.">
         <p>O sistema roda no seu número, com meta combinada antes. No fim, você decide se continua com o relatório na mão.</p>
       </SectionHeading>
-      <ul className="mt-12 grid gap-4 md:grid-cols-[1fr_1.12fr_1fr] lg:gap-6">
-        {plans.map((p) => (
+      <ul ref={list} className="mt-12 grid gap-4 md:grid-cols-[1fr_1.12fr_1fr] lg:gap-6">
+        {plans.map((p, i) => (
           // no celular o piloto vem primeiro
-          <li key={p.title} className={p.featured ? "order-first md:order-none" : "md:py-5"}>
-            <PlanCard p={p} />
+          <li key={p.title} className={p.featured ? "relative z-10 order-first md:order-none" : `md:py-5 ${i === 0 ? "md:[transform:translateX(calc(var(--tuck,0)*85%))_rotate(calc(var(--tuck,0)*-5deg))]" : "md:[transform:translateX(calc(var(--tuck,0)*-85%))_rotate(calc(var(--tuck,0)*5deg))]"}`}>
+            <TiltCard>
+              <PlanCard p={p} />
+            </TiltCard>
           </li>
         ))}
       </ul>
       <p className="mx-auto mt-10 max-w-2xl text-center text-[15px] leading-relaxed text-h-soft">
         Estes são os valores de partida. O preço do seu caso depende do tamanho da operação e vai por escrito na proposta, antes de começar.
       </p>
+      <ul className="mt-10 grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        {seals.map((x) => (
+          <li key={x} className="flex gap-2.5 text-[14.5px] leading-snug text-h-ink">
+            <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-h-ok" strokeWidth={2.6} />
+            {x}
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
-);
+  );
+};
 
 const cols = [
   { key: "phone", label: "Celular e planilha" },
@@ -364,9 +308,8 @@ const CrmWhatsappPage = () => {
     <div className="home min-h-screen">
       <HomeNavbar page="Produtos" />
       <main>
-        <Hero />
-        <Symptoms />
-        <HowItWorks />
+        <CrmScene />
+        <CrmDemo />
         <Features />
         <Pricing />
         <Comparison />
