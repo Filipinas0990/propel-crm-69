@@ -1,15 +1,15 @@
 import { siteMessages } from "@/components/home/contact";
-import type { Project } from "@/components/home/content";
+import type { ProductVisualId } from "@/components/home/PortfolioVisuals";
 
 /**
  * Páginas de produto (kelmor.online/<slug>), uma por anúncio.
- * Para criar outra: adicione o item aqui, a tela em PortfolioVisuals.tsx e o card em `projects` (home/content.ts).
+ * Para criar outra: adicione o item aqui, a tela em PortfolioVisuals.tsx e a linha em `products` (home/content.ts), que alimenta o menu.
  * Só entra função que o sistema já tem.
  */
 export type ProductPageData = {
   slug: string;
   name: string;
-  visual: Project["id"];
+  visual: ProductVisualId;
   live?: boolean;
   /** <title> e description da página */
   title: string;

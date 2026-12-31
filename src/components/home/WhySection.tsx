@@ -5,7 +5,7 @@ import { arrivalMoments, fitChecks, notForYou, reasons } from "./content";
 import { trackSpotlight } from "./hooks";
 
 export const WhySection = () => (
-  <section className="py-20 md:py-28">
+  <section id="empresa" className="py-20 md:py-28">
     <div className="mx-auto max-w-6xl px-4 md:px-6">
       <SectionHeading label="POR QUE A KELMOR" title="Três motivos para confiar o seu processo a quem opera tecnologia todos os dias." />
 
@@ -40,7 +40,7 @@ export const WhySection = () => (
           </p>
           <p>
             Eu construo software e automação para empresas pararem de perder tempo — e cliente — com trabalho repetitivo. Os
-            produtos que você viu nesta página são meus: eu criei, eu opero e eu mantenho. Quando a sua empresa contrata a
+            produtos da Kelmor são meus: eu criei, eu opero e eu mantenho. Quando a sua empresa contrata a
             Kelmor, é comigo que você fala do diagnóstico à entrega — sem telefone sem fio e sem ser jogado de setor em
             setor.
           </p>

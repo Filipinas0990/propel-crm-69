@@ -3,8 +3,9 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import KelmorLogo from "@/components/KelmorLogo";
 import ContactLink from "./ContactLink";
 import { contacts } from "./contact";
-import { navLinks } from "./content";
+import { navItems } from "./content";
 import { useIntroReleased } from "./hooks";
+import NavMenu from "./NavMenu";
 
 const HomeNavbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -83,28 +84,9 @@ const HomeNavbar = () => {
           className="h-rise relative hidden items-center rounded-full border border-h-line bg-white/70 p-1 shadow-[0_1px_2px_rgba(11,19,36,0.04)] lg:flex"
           style={{ animationDelay: "120ms" }}
         >
-          {navLinks.map((l) => {
-            const isActive = active === l.id;
-            return (
-              <a
-                key={l.id}
-                href={`#${l.id}`}
-                aria-current={isActive ? "true" : undefined}
-                className={`relative rounded-full px-4 py-2 text-[14px] font-medium transition-colors duration-300 ${
-                  isActive ? "text-white" : "text-h-soft hover:bg-black/[0.04] hover:text-h-ink"
-                }`}
-              >
-                {/* pílula escura que "pula" para o item ativo */}
-                <span
-                  aria-hidden
-                  className={`absolute inset-0 -z-0 rounded-full bg-h-deep transition-[opacity,transform] duration-300 ${
-                    isActive ? "scale-100 opacity-100" : "scale-90 opacity-0"
-                  }`}
-                />
-                <span className="relative">{l.label}</span>
-              </a>
-            );
-          })}
+          {navItems.map((item) => (
+            <NavMenu key={item.label} item={item} active={item.sections.includes(active)} />
+          ))}
         </nav>
 
         <div className="h-rise flex items-center gap-2" style={{ animationDelay: "200ms" }}>
@@ -132,16 +114,28 @@ const HomeNavbar = () => {
       {mobileOpen && (
         <div className="h-[calc(100dvh-72px)] overflow-y-auto border-t border-h-line px-4 pb-8 pt-2 lg:hidden">
           <nav aria-label="Principal (mobile)" className="flex flex-col">
-            {navLinks.map((l, i) => (
-              <a
-                key={l.id}
-                href={`#${l.id}`}
-                onClick={closeMenu}
-                className="h-rise border-b border-h-line py-4 font-editorial text-[22px] font-medium text-h-ink"
-                style={{ animationDelay: `${i * 60}ms` }}
-              >
-                {l.label}
-              </a>
+            {navItems.map((item, i) => (
+              <div key={item.label} className="h-rise border-b border-h-line py-4" style={{ animationDelay: `${i * 60}ms` }}>
+                {item.links ? (
+                  <>
+                    <p className="font-editorial text-[22px] font-medium text-h-ink">{item.label}</p>
+                    <ul className="mt-2">
+                      {item.links.map((l) => (
+                        <li key={l.href}>
+                          <a href={l.href} onClick={closeMenu} className="block py-2.5 text-[16px] text-h-ink">
+                            {l.label}
+                            {l.hint && <span className="block text-[13.5px] text-h-muted">{l.hint}</span>}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <a href={item.href} onClick={closeMenu} className="block font-editorial text-[22px] font-medium text-h-ink">
+                    {item.label}
+                  </a>
+                )}
+              </div>
             ))}
           </nav>
         </div>

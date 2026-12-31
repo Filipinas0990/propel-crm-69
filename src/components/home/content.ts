@@ -9,137 +9,37 @@ import {
 } from "lucide-react";
 
 // ── Navegação ────────────────────────────────────────────────
-// `id` precisa bater com o id da <section> correspondente na HomePage.
-export const navLinks = [
-  { id: "ofertas", label: "Ofertas" },
-  { id: "agentes", label: "Agentes" },
-  { id: "produtos", label: "Produtos" },
-  { id: "como-funciona", label: "Como funciona" },
-] as const;
-
+// Todos os produtos, cada um com a sua página. Alimenta o menu "Produtos" e o rodapé.
 export const products = [
-  { name: "Kelmor CRM", href: "/crm" },
-  { name: "Kelmor Finanças", href: "/financas" },
-  { name: "Kelmor Finanças para Empresas", href: "/financas-empresas" },
-  { name: "Kelmor Conciliador", href: "/conciliador" },
-  { name: "CRM para Imobiliárias", href: "/imobiliarias" },
+  { name: "Kelmor CRM", href: "/crm", summary: "Para quem vende pelo WhatsApp" },
+  { name: "Kelmor Finanças", href: "/financas", summary: "Organização pessoal e profissional" },
+  { name: "Kelmor Finanças para Empresas", href: "/financas-empresas", summary: "Vendas, clientes e lucro por loja" },
+  { name: "Kelmor Conciliador", href: "/conciliador", summary: "Confere o sistema com o banco" },
+  { name: "CRM para Imobiliárias", href: "/imobiliarias", summary: "Para corretores e imobiliárias" },
 ];
 
-// ── Portfólio ────────────────────────────────────────────────
-// Cada projeto: o problema que existia e o que a Kelmor entregou. Sem números inventados.
-export type ProjectKind = "Produto Kelmor" | "Projeto para cliente" | "Infraestrutura";
-
-export const projectKinds: { kind: ProjectKind; hint: string }[] = [
-  { kind: "Produto Kelmor", hint: "sistema nosso, pronto para usar" },
-  { kind: "Projeto para cliente", hint: "feito sob medida para uma empresa" },
-  { kind: "Infraestrutura", hint: "a base técnica dos nossos produtos" },
-];
-
-export type Project = {
-  /** Escolhe a ilustração em PortfolioVisuals.tsx */
-  id: "crm" | "financas" | "empresas" | "conciliador" | "imob" | "api" | "farmacias";
-  kind: ProjectKind;
-  live?: boolean;
-  title: string;
-  summary: string;
-  problem: string;
-  solution: string;
-  tags: string[];
-  /** Cor do projeto (ilustração, número e destaques) */
-  accent: string;
-  /** Fundo claro da área da ilustração */
-  tint: string;
-  link?: { label: string; href: string };
+export type NavItem = {
+  label: string;
+  /** Destino direto. Sem `links`, o item é um link simples. */
+  href?: string;
+  links?: { label: string; href: string; hint?: string }[];
+  /** ids das <section> da HomePage que acendem este item no menu. */
+  sections: string[];
 };
 
-export const projects: Project[] = [
+export const navItems: NavItem[] = [
+  { label: "Início", href: "#inicio", sections: ["inicio"] },
   {
-    id: "crm",
-    kind: "Produto Kelmor",
-    live: true,
-    title: "Kelmor CRM",
-    summary: "CRM para quem vende pelo WhatsApp.",
-    problem: "Cliente pede preço, ninguém volta a falar e o dono não sabe o que virou venda.",
-    solution: "Conversas do time num lugar só, funil de vendas, follow-up e relatório do que fechou.",
-    tags: ["WhatsApp do time", "Funil de vendas", "Campanhas", "App Windows e Linux"],
-    accent: "#1f9d63",
-    tint: "#e4f5ee",
-    link: { label: "Conhecer o CRM", href: "/crm" },
+    label: "Empresa",
+    links: [
+      { label: "Sobre a Kelmor", href: "#empresa" },
+      { label: "Ofertas e preços", href: "#ofertas" },
+      { label: "Agentes de IA", href: "#agentes" },
+      { label: "Como funciona", href: "#como-funciona" },
+    ],
+    sections: ["ofertas", "agentes", "controle", "como-funciona", "empresa"],
   },
-  {
-    id: "financas",
-    kind: "Produto Kelmor",
-    live: true,
-    title: "Kelmor Finanças",
-    summary: "Organização pessoal e profissional num app só.",
-    problem: "Tarefas num lugar, agenda em outro, hábitos e finanças em mais dois.",
-    solution: "Finanças, tarefas, agenda e metas juntas, com assistente de IA para lançar em segundos.",
-    tags: ["Finanças", "Tarefas", "Agenda", "Assistente de IA"],
-    accent: "#1452b0",
-    tint: "#e8eefb",
-    link: { label: "Conhecer o Finanças", href: "/financas" },
-  },
-  {
-    id: "empresas",
-    kind: "Produto Kelmor",
-    live: true,
-    title: "Kelmor Finanças para Empresas",
-    summary: "Para o financeiro da empresa parar de sangrar.",
-    problem: "A empresa vende bem, mas ninguém sabe quanto sobrou nem qual loja dá prejuízo.",
-    solution: "Lucro por loja, DRE, fluxo de caixa, vendas, clientes e comissões no mesmo sistema.",
-    tags: ["Lucro por loja", "DRE", "Fluxo de caixa", "Vendas"],
-    accent: "#e11d48",
-    tint: "#fdecef",
-    link: { label: "Conhecer para empresas", href: "/financas-empresas" },
-  },
-  {
-    id: "conciliador",
-    kind: "Produto Kelmor",
-    title: "Kelmor Conciliador",
-    summary: "Confere se o dinheiro do sistema caiu no banco.",
-    problem: "Horas comparando extrato com sistema, linha por linha, para achar o que não bate.",
-    solution: "A conferência é automática e você vê só as diferenças para resolver.",
-    tags: ["Sistema × banco", "Conferência automática", "Só as diferenças"],
-    accent: "#c2700a",
-    tint: "#fbf1e1",
-    link: { label: "Conhecer o Conciliador", href: "/conciliador" },
-  },
-  {
-    id: "imob",
-    kind: "Produto Kelmor",
-    live: true,
-    title: "CRM para Imobiliárias",
-    summary: "CRM completo para corretores e imobiliárias.",
-    problem: "Leads chegando pelo WhatsApp e se perdendo entre conversas, planilhas e anotações.",
-    solution: "Pipeline de vendas, WhatsApp dentro do sistema, IA que qualifica os leads e financeiro, tudo em um lugar só.",
-    tags: ["Pipeline de vendas", "WhatsApp integrado", "IA 24h", "Financeiro"],
-    accent: "#1452b0",
-    tint: "#e8eefb",
-    link: { label: "Conhecer o produto", href: "/imobiliarias" },
-  },
-  {
-    id: "farmacias",
-    kind: "Projeto para cliente",
-    title: "Painel de performance para rede de farmácias",
-    summary: "Painel interno sob medida para a gestão de uma rede.",
-    problem: "Ofertas, campanhas e reuniões espalhadas em grupos e planilhas, sem visão de quem estava performando.",
-    solution: "Um painel único com ranking de gestores, campanhas, ofertas, reuniões e banco de imagens para os anúncios.",
-    tags: ["Ranking de gestores", "Campanhas", "Reuniões", "Banco de imagens"],
-    accent: "#0f9d6b",
-    tint: "#e4f5ee",
-  },
-  {
-    id: "api",
-    kind: "Infraestrutura",
-    live: true,
-    title: "API de WhatsApp própria",
-    summary: "A conexão de WhatsApp que roda por baixo dos nossos produtos.",
-    problem: "Depender de intermediários para enviar e receber mensagens, sem controle sobre a conexão.",
-    solution: "Conexão de WhatsApp nossa, operada por nós e ligada ao seu sistema — sem intermediário no meio.",
-    tags: ["Conexão própria", "Operada pela Kelmor", "Ligável ao seu sistema"],
-    accent: "#6d4ee0",
-    tint: "#efebfd",
-  },
+  { label: "Produtos", links: products.map((p) => ({ label: p.name, href: p.href, hint: p.summary })), sections: [] },
 ];
 
 // ── Ofertas ("Por onde começar") ─────────────────────────────

@@ -5,7 +5,6 @@ import RetrabalhoSection from "@/components/home/RetrabalhoSection";
 import OffersSection from "@/components/home/OffersSection";
 import AgentsSection from "@/components/home/AgentsSection";
 import GovernanceSection from "@/components/home/GovernanceSection";
-import CasesSection from "@/components/home/CasesSection";
 import ProcessSection from "@/components/home/ProcessSection";
 import { ForWhoSection, WhySection } from "@/components/home/WhySection";
 import { ProofStrip } from "@/components/home/ProofSection";
@@ -53,9 +52,8 @@ const HomePage = () => {
         <OffersSection />
         <AgentsSection />
         <GovernanceSection />
-        <CasesSection />
-        <ProcessSection />
         <WhySection />
+        <ProcessSection />
         <ForWhoSection />
         <DiagnosticoSection />
         <FinalCta />
