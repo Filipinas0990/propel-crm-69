@@ -8,7 +8,7 @@ const ProcessSection = () => {
   const { ref, inView } = useInView<HTMLDivElement>();
 
   return (
-    <section id="como-funciona" className="bg-white px-2 md:px-3">
+    <section id="como-funciona" className="px-2 md:px-3">
       <div className="dots-light relative overflow-hidden rounded-[28px] bg-h-deep py-20 text-white md:py-28">
         <div aria-hidden className="h-drift-slow h-glow pointer-events-none absolute -left-32 bottom-0 h-[360px] w-[420px] text-h-blue/25" />
         <div className="relative mx-auto max-w-6xl px-4 md:px-6">

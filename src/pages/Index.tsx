@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import StatBannerSection from "@/components/StatBannerSection";
 import ProductsSection from "@/components/ProductsSection";
 import ProblemSection from "@/components/ProblemSection";
 import PainPitchSection from "@/components/PainPitchSection";
@@ -9,7 +8,6 @@ import CapabilitiesSection from "@/components/CapabilitiesSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import ComparisonSection from "@/components/ComparisonSection";
 import CtaSection from "@/components/CtaSection";
-import FaqSection from "@/components/FaqSection";
 import KelmorLogo from "@/components/KelmorLogo";
 
 const footerLinks = {
@@ -21,7 +19,6 @@ const footerLinks = {
     { label: "Kelmor CRM",         href: "/crm" },
   ],
   Empresa: [
-    { label: "FAQ",        href: "#faq" },
     { label: "Contato",    href: "#cta" },
     { label: "Privacidade",href: "/privacidade" },
     { label: "Termos",     href: "/termos" },
@@ -37,14 +34,12 @@ const Index = () => {
   <div className="min-h-screen bg-white">
     <Navbar />
     <HeroSection />
-    <StatBannerSection />
     <ComparisonSection />
     <CapabilitiesSection />
     <ProductsSection />
     <ProblemSection />
     <FeaturesSection />
     <PainPitchSection />
-    <FaqSection />
     <CtaSection />
 
     <footer className="relative py-16" style={{ background: "#05091a" }}>

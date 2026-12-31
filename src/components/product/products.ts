@@ -23,7 +23,6 @@ export type ProductPageData = {
   features: { title: string; desc: string }[];
   stepsTitle: string;
   steps: { title: string; desc: string }[];
-  faqs: { q: string; a: string }[];
   closing: string;
 };
 
@@ -62,12 +61,6 @@ export const productPages = {
       { title: "A gente mostra funcionando", desc: "Você vê o sistema com um exemplo do seu negócio." },
       { title: "Seu número entra no sistema", desc: "Conectamos o WhatsApp, montamos o funil e treinamos o time." },
     ],
-    faqs: [
-      { q: "Preciso trocar de número?", a: "Não. Você conecta o número que já usa." },
-      { q: "Funciona com mais de um vendedor?", a: "Sim. O time atende no mesmo sistema, cada um com seu acesso." },
-      { q: "Preciso instalar alguma coisa?", a: "Não. Ele abre no navegador. Se preferir, tem aplicativo para Windows e Linux." },
-      { q: "Quanto custa?", a: "Depende do tamanho do time e do que você vai usar. Chame no WhatsApp e você recebe o valor antes de decidir." },
-    ],
     closing: "Pare de perder venda dentro do WhatsApp.",
   },
   financas: {
@@ -103,12 +96,6 @@ export const productPages = {
       { title: "Você chama no WhatsApp", desc: "A gente libera o seu acesso." },
       { title: "Escolhe o que quer ver", desc: "Ligue só as áreas que vai usar. O resto sai do menu." },
       { title: "Lança o primeiro gasto", desc: "Digitando, por foto ou pelo Telegram." },
-    ],
-    faqs: [
-      { q: "Serve para o pessoal e para a empresa?", a: "Sim, com uma conta para cada. Assim o dinheiro da casa não se mistura com o do negócio. Para empresas, veja o Kelmor Finanças para Empresas." },
-      { q: "A IA lança coisas sozinha?", a: "Não. Ela prepara o lançamento e nada é gravado antes de você confirmar." },
-      { q: "Preciso usar tudo?", a: "Não. Você escolhe as áreas que aparecem no menu e muda quando quiser." },
-      { q: "Quanto custa?", a: "Chame no WhatsApp e a gente te passa o valor antes de você começar." },
     ],
     closing: "Feche os cinco apps. Abra um.",
   },
@@ -146,12 +133,6 @@ export const productPages = {
       { title: "A gente monta sua empresa", desc: "Lojas, categorias, equipe e entrada das vendas." },
       { title: "Você vê o primeiro mês", desc: "Com lucro, despesas e o que precisa de ajuste." },
     ],
-    faqs: [
-      { q: "Tenho só uma loja. Serve?", a: "Sim. DRE, fluxo de caixa, vendas, clientes e equipe funcionam com uma ou várias." },
-      { q: "Conecta com o meu PDV?", a: "Conecta com PDV que consiga enviar dados por API. Se o seu só exporta relatório, você importa a planilha." },
-      { q: "Substitui meu contador?", a: "Não. Ele mostra o resultado para você decidir. Impostos e obrigações continuam com o contador." },
-      { q: "Quanto custa?", a: "Depende do tamanho da operação. Chame no WhatsApp e você recebe o valor antes de decidir." },
-    ],
     closing: "Descubra para onde está indo o seu lucro.",
   },
   conciliador: {
@@ -183,11 +164,6 @@ export const productPages = {
       { title: "Você chama no WhatsApp", desc: "Conta qual sistema e qual banco você usa." },
       { title: "A gente confere o seu caso", desc: "Vemos como os seus dados saem do sistema e do banco." },
       { title: "Você recebe as diferenças", desc: "Uma lista curta, no lugar do extrato inteiro." },
-    ],
-    faqs: [
-      { q: "Funciona com o meu sistema e o meu banco?", a: "Depende de como cada um fornece os dados. Diga quais você usa e a gente confirma antes de você contratar." },
-      { q: "Ele mexe no meu dinheiro?", a: "Não. Ele só compara os registros e mostra o que não bate." },
-      { q: "Quanto custa?", a: "Depende do seu sistema e do volume. Chame no WhatsApp e você recebe o valor antes de decidir." },
     ],
     closing: "Pare de caçar diferença no extrato.",
   },

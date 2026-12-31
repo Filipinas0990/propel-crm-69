@@ -58,7 +58,7 @@ const ShowcaseSection = () => (
           <span style={{ color: "#1452B0" }}>processo funcionando</span>
         </h2>
         <p style={{ fontSize: 16, color: "#666", maxWidth: 580, margin: "0 auto", lineHeight: 1.7 }}>
-          Não é teoria. É o cotidiano dos 450+ corretores e imobiliárias que já implementaram. Veja se você quer isso:
+          Veja se é isso que você quer para o seu dia:
         </p>
       </div>
 

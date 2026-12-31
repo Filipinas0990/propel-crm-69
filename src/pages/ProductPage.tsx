@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { ArrowDown, Check, X } from "lucide-react";
 import KelmorLogo from "@/components/KelmorLogo";
 import ContactLink, { MainCta, WhatsAppFab } from "@/components/home/ContactLink";
-import HomeFaq from "@/components/home/HomeFaq";
 import { HomeFooter } from "@/components/home/HomeFooter";
 import { ProductVisual } from "@/components/home/PortfolioVisuals";
 import Reveal from "@/components/home/Reveal";
@@ -12,7 +11,6 @@ import { productPages, type ProductPageData, type ProductSlug } from "@/componen
 const nav = [
   { href: "#funcoes", label: "O que faz" },
   { href: "#como-comeca", label: "Como começa" },
-  { href: "#faq", label: "Dúvidas" },
 ];
 
 /** Página de um produto. Todo botão leva ao WhatsApp com a mensagem desse produto. */
@@ -129,9 +127,7 @@ const ProductPage = ({ slug }: { slug: ProductSlug }) => {
           </div>
         </section>
 
-        <HomeFaq items={p.faqs} intro="O que costumam perguntar antes de começar." />
-
-        <section className="px-4 pb-20 md:px-6 md:pb-28">
+        <section className="px-4 py-20 md:px-6 md:py-28">
           <div className="mx-auto max-w-6xl rounded-[28px] bg-h-deep px-6 py-14 text-center text-white md:py-20">
             <h2 className="mx-auto max-w-2xl font-editorial text-[clamp(2rem,4.4vw,3.2rem)] font-semibold leading-[1.08]">{p.closing}</h2>
             <div className="mt-9">

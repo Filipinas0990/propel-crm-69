@@ -61,12 +61,7 @@ const WhatsappPage = () => {
                 Assistente de IA no seu próprio WhatsApp. Responde na hora, qualifica o lead e agenda a visita — enquanto você faz o que importa.
               </p>
 
-              <div className="flex items-center gap-3 mt-5 mb-7">
-                <span className="text-yellow-400 text-sm tracking-tight">★★★★★</span>
-                <span className="text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>+800 corretores já usam · média 4.9</span>
-              </div>
-
-              <div className="inline-flex flex-col gap-3 p-3 rounded-2xl" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
+              <div className="mt-8 inline-flex flex-col gap-3 p-3 rounded-2xl" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}>
                 <button
                   onClick={() => openWhatsApp(siteMessages.chat)}
                   className="group inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold text-white rounded-full transition-all hover:scale-[1.02]"
@@ -88,14 +83,6 @@ const WhatsappPage = () => {
             </div>
 
             <div className="relative hidden lg:flex justify-center">
-              <div className="absolute inset-0 grid grid-cols-3 gap-4 opacity-10 select-none pointer-events-none">
-                {["3×", "97%", "24h", "+800", "<2min", "4.9"].map((v, i) => (
-                  <div key={i} className="rounded-2xl border flex items-center justify-center font-display text-2xl font-black text-white" style={{ borderColor: "rgba(255,255,255,0.1)" }}>
-                    {v}
-                  </div>
-                ))}
-              </div>
-
               <div className="relative rounded-3xl p-5 max-w-[280px] ml-auto" style={{ background: "#111", border: "1px solid rgba(255,255,255,0.08)", boxShadow: "0 30px 80px rgba(0,0,0,0.6)" }}>
                 <div className="flex items-center gap-3 pb-4 mb-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
                   <span className="grid place-items-center w-9 h-9 rounded-full shrink-0" style={{ background: G.primary }}>
@@ -131,16 +118,6 @@ const WhatsappPage = () => {
             </div>
           </div>
 
-          <div className="relative mt-20 mx-auto max-w-6xl px-6">
-            <p className="text-center text-xs font-semibold tracking-wider mb-6" style={{ color: "rgba(255,255,255,0.25)" }}>
-              CORRETORES QUE JÁ USAM RECEBEM LEADS DE
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-              {["Zap Imóveis", "OLX", "VivaReal", "ImóvelWeb", "Loft"].map((l) => (
-                <span key={l} className="text-sm font-semibold" style={{ color: "rgba(255,255,255,0.3)" }}>{l}</span>
-              ))}
-            </div>
-          </div>
         </section>
 
         {/* ── S2: 3 MOMENTOS ────────────────────────────── */}
@@ -162,19 +139,19 @@ const WhatsappPage = () => {
                   num: "01",
                   title: "Fora do horário",
                   desc: "Lead chega às 23h, você responde amanhã de manhã. Concorrente respondeu às 23h05 e já marcou a visita.",
-                  stat: "78% dos leads convertem com quem responde primeiro",
+                  stat: "Quem responde primeiro sai na frente",
                 },
                 {
                   num: "02",
                   title: "Sem tempo para qualificar",
                   desc: "Você atende 10 leads por dia mas só 2 têm perfil real. Os outros 8 tomam seu tempo e não compram.",
-                  stat: "Corretor gasta 3h/dia com leads não qualificados",
+                  stat: "Seu tempo vai para quem não ia comprar",
                 },
                 {
                   num: "03",
                   title: "Lead que esfria",
                   desc: "Cliente pediu informações, você prometeu enviar depois. Depois virou silêncio e a venda foi para outro.",
-                  stat: "Lead perde 80% do interesse em 1h sem resposta",
+                  stat: "Quanto mais demora, mais o lead esfria",
                 },
               ].map((card) => (
                 <article
@@ -330,20 +307,6 @@ const WhatsappPage = () => {
               ))}
             </div>
 
-            <div className="mt-14 grid grid-cols-3 gap-0 text-center">
-              {[
-                { value: "+800", label: "Corretores ativos" },
-                { value: "500k+", label: "Conversas por mês" },
-                { value: "97%", label: "Satisfação dos clientes" },
-              ].map((s, i) => (
-                <div key={s.label} className="px-4" style={{ borderRight: i < 2 ? "1px solid rgba(0,0,0,0.08)" : "none" }}>
-                  <div className="font-display font-black leading-none mb-2" style={{ fontSize: "clamp(2.2rem,6vw,3rem)", color: G.primary }}>
-                    {s.value}
-                  </div>
-                  <div className="text-xs leading-snug" style={{ color: G.inkSoft }}>{s.label}</div>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -470,10 +433,9 @@ const WhatsappPage = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                { value: "<2min", label: "Tempo médio de resposta" },
-                { value: "3×", label: "Mais visitas agendadas" },
+                { value: "24h", label: "Atendimento todos os dias" },
                 { value: "0", label: "Setup técnico necessário" },
                 { value: "seu nº", label: "Sem trocar de número" },
               ].map((s) => (
@@ -540,7 +502,7 @@ const WhatsappPage = () => {
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: "rgba(255,255,255,0.4)" }}>Empresa</p>
               <ul className="space-y-2">
-                {[["FAQ", "#"], ["Contato", "#cta"], ["Privacidade", "#"], ["Termos", "#"]].map(([label, href]) => (
+                {[["Contato", "#cta"], ["Privacidade", "#"], ["Termos", "#"]].map(([label, href]) => (
                   <li key={label}>
                     <a href={href} className="text-sm transition-colors" style={{ color: "rgba(255,255,255,0.7)", textDecoration: "none" }}>{label}</a>
                   </li>

@@ -267,27 +267,11 @@ const ChatPage = () => {
                   Ver demonstração
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </button>
-                <div className="flex items-center gap-3 px-3 py-1">
-                  <span className="grid place-items-center w-8 h-8 rounded-full bg-[#1877F2]/10 shrink-0">
-                    <ShieldCheck className="w-4 h-4 text-[#1877F2]" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold" style={{ color: G.ink }}>Certificado Meta Business</p>
-                    <p className="text-xs" style={{ color: G.inkSoft }}>De acordo com novas regras do WhatsApp</p>
-                  </div>
-                </div>
               </div>
             </div>
 
             {/* Right — chat visual */}
             <div className="relative hidden lg:block">
-              <div className="absolute inset-0 grid grid-cols-3 gap-4 opacity-25 select-none pointer-events-none">
-                {["0,28%", "0,01%", "2,4×", "+184", "98%", "42s"].map((v, i) => (
-                  <div key={i} className="rounded-2xl bg-white border border-black/5 p-6 flex items-center justify-center font-display text-3xl font-bold" style={{ color: G.ink }}>
-                    {v}
-                  </div>
-                ))}
-              </div>
               <div className="relative rounded-3xl bg-white border border-black/5 p-6 ml-auto max-w-sm" style={{ boxShadow: "0 30px 80px rgba(10,31,23,0.12)" }}>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="grid place-items-center w-9 h-9 rounded-full shrink-0" style={{ background: G.primary }}>
@@ -501,7 +485,7 @@ const ChatPage = () => {
                 },
                 {
                   title: "Continue usando seu número atual",
-                  desc: <>Solução 100% de acordo com as novas regras do Meta. <span style={{ color: G.primary, fontWeight: 600 }}>Sem riscos de perder seu número</span>.</>
+                  desc: <>Você conecta o número que já usa e <span style={{ color: G.primary, fontWeight: 600 }}>mantém seus contatos</span>.</>
                 },
               ].map((step, i, arr) => (
                 <div key={i} className="flex gap-5" style={{ paddingBottom: i < arr.length - 1 ? 0 : 0 }}>
@@ -652,7 +636,7 @@ const ChatPage = () => {
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: "rgba(255,255,255,0.4)" }}>Empresa</p>
                 <ul className="space-y-2">
-                  {[["FAQ", "#faq"], ["Contato", "#cta"], ["Privacidade", "#"], ["Termos", "#"]].map(([label, href]) => (
+                  {[["Contato", "#cta"], ["Privacidade", "#"], ["Termos", "#"]].map(([label, href]) => (
                     <li key={label}><a href={href} className="text-sm transition-colors" style={{ color: "rgba(255,255,255,0.7)", textDecoration: "none" }}>{label}</a></li>
                   ))}
                 </ul>

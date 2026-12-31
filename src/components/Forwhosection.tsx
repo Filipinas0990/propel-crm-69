@@ -88,20 +88,6 @@ const ForWhoSection = () => (
         ))}
       </div>
 
-      <div className="forwho-stats">
-        {[
-          { value: "450+", label: "corretores ativos" },
-          { value: "R$14k+", label: "comissão média/mês" },
-          { value: "4.9★", label: "avaliação média" },
-          { value: "3 anos", label: "no mercado imobiliário" },
-        ].map((s) => (
-          <div key={s.value} style={{ padding: "20px 16px", background: "rgba(20,82,176,0.08)", border: "1px solid rgba(20,82,176,0.2)", borderRadius: 12, textAlign: "center" }}>
-            <div style={{ fontSize: "1.7rem", fontWeight: 900, color: "#1452B0", lineHeight: 1 }}>{s.value}</div>
-            <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginTop: 6 }}>{s.label}</div>
-          </div>
-        ))}
-      </div>
-
     </div>
   </section>
 );

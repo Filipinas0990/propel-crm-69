@@ -15,7 +15,6 @@ export const navLinks = [
   { id: "agentes", label: "Agentes" },
   { id: "produtos", label: "Produtos" },
   { id: "como-funciona", label: "Como funciona" },
-  { id: "faq", label: "FAQ" },
 ] as const;
 
 export const products = [
@@ -145,7 +144,6 @@ export const projects: Project[] = [
 
 // ── Ofertas ("Por onde começar") ─────────────────────────────
 // Preços e prazos confirmados em 31/12/2026.
-// Os mesmos valores aparecem na resposta "Quanto custa?" do FAQ, no fim deste arquivo.
 export type Offer = {
   /** id do card na página: #oferta-<id> */
   id: "diagnostico" | "presenca" | "reativacao" | "volta" | "piloto" | "projeto" | "acompanha";
@@ -317,50 +315,6 @@ export const guarantees = [
   { title: "Dados e contas no seu nome", desc: "você não fica refém — a mensalidade é sem fidelidade forçada e o histórico continua seu." },
 ];
 
-// ── Frentes ("O que podemos construir") ──────────────────────
-export const fronts = [
-  {
-    title: "Automação de Processos",
-    desc: "Tiramos do time as tarefas que se repetem todo dia e fazemos seus sistemas conversarem entre si: pedido do WhatsApp lançado direto no sistema, follow-up automático, leitura de NF-e, boletos e contratos, relatórios e alertas na hora certa.",
-    ideal: "quem perde horas copiando dados de uma tela para outra.",
-  },
-  {
-    title: "Agentes de IA por Função",
-    desc: "Agentes sob medida de Vendas, Atendimento, Agendamento, Cobrança, Operações e Gestão, treinados no seu negócio e com aprovação humana no que é sensível.",
-    ideal: "quem recebe mais mensagem do que consegue responder a tempo.",
-  },
-  {
-    title: "Software Sob Medida",
-    desc: "Sistema, CRM, painel ou produto digital construído para o seu jeito de trabalhar — escopo, prazo e investimento definidos antes de qualquer linha de código.",
-    ideal: "quem tem uma ideia de produto/sistema para tirar do papel ou usa ferramenta que não se adapta.",
-  },
-  {
-    title: "Integrações e APIs",
-    desc: "Conectamos o que você já tem: WhatsApp, ERP, planilhas, e-mail e sistemas sem conector pronto. Antes de propor sistema novo, fazemos os atuais conversarem.",
-    ideal: "quem tem sistema bom, mas isolado — e o time fazendo a ponte na mão.",
-  },
-  {
-    title: "Dados, Painéis e Relatórios",
-    desc: "O número da operação pronto, na tela certa e na hora certa: painel de indicadores, ranking de gestores e lojas, relatório no WhatsApp do gestor e alerta quando algo sai do normal.",
-    ideal: "dono de rede, franquia ou operação com mais de uma unidade, que hoje depende de planilha e grupo de WhatsApp.",
-  },
-  {
-    title: "Atendimento e CRM (produtos Kelmor)",
-    desc: "Produtos próprios em produção, prontos para usar e adaptáveis: CRM para imobiliárias, atendimento multicanal numa caixa só e app desktop para o time atender o dia inteiro.",
-    ideal: "imobiliárias e qualquer empresa que atende em vários canais e perde o histórico no caminho.",
-  },
-  {
-    title: "Sustentação e Evolução (Kelmor Acompanha)",
-    desc: "Manter rodando, ajustar e melhorar todo mês, com relatório de resultado e reunião curta — sem fidelidade forçada.",
-    ideal: "todo cliente com agente, automação ou sistema em produção que não quer ser abandonado depois da entrega.",
-  },
-  {
-    title: "Treinamento e Autonomia",
-    desc: "Entregamos com o seu time sabendo usar: treinamento na entrega, manual simples, 30 dias de ajustes inclusos e contas/dados no nome da sua empresa.",
-    ideal: "toda entrega Kelmor — faz parte do pacote, não é extra escondido.",
-  },
-];
-
 // ── Como funciona ────────────────────────────────────────────
 export const steps = [
   {
@@ -408,49 +362,4 @@ export const notForYou = [
   "Você quer uma ferramenta pronta para configurar sozinho, sem ninguém construindo junto. A Kelmor é serviço sob medida, não assinatura de plataforma.",
   "Você espera garantia de venda. A gente entrega campanha, agente e relatório — e mede o resultado com você. Fechar a venda continua sendo da sua empresa.",
   "Sua empresa não tem processo repetitivo nem atendimento pelo WhatsApp. Nesse caso, o diagnóstico vai te dizer isso com todas as letras — e tudo bem.",
-];
-
-// ── FAQ ──────────────────────────────────────────────────────
-export const faqs = [
-  {
-    q: "Quanto custa?",
-    // mesmos preços e prazos de `offers`
-    a: "Depende do degrau — e você vê a ordem de grandeza antes de falar com a gente: Volta pra Casa R$ 697 em 7 dias; Piloto a partir de R$ 1.500 (fluxo simples) ou R$ 4.000 (agente de WhatsApp completo); sistema sob medida a partir de R$ 7.900; acompanhamento mensal a partir de R$ 390/mês. O número final vai escrito na proposta, com escopo e prazo, antes de começar.",
-  },
-  {
-    q: "Vou ter que configurar alguma coisa?",
-    a: "Não. A Kelmor monta, liga nos seus sistemas e treina seu time. Você aprova as regras e o que o agente pode fazer sozinho.",
-  },
-  {
-    q: "E se a IA errar ou falar besteira com meu cliente?",
-    a: "Todo agente tem regra, limite e uma pessoa de referência na sua empresa: desconto, negociação, reclamação e exceção passam por gente, e tudo fica registrado no histórico para conferir depois.",
-  },
-  {
-    q: "Minha equipe não é boa com tecnologia. É problema?",
-    a: "É o critério do projeto: a solução segue o jeito que seu time já trabalha, com treinamento na entrega, manual simples e 30 dias de ajustes inclusos.",
-  },
-  {
-    q: "Preciso trocar de sistema?",
-    a: "Na maioria dos casos, não. Começamos conectando o que você já tem — WhatsApp, planilhas, ERP e e-mail. Só propomos sistema novo quando ele resolve melhor.",
-  },
-  {
-    q: "O sistema e os dados ficam com quem?",
-    a: "Com você: contas e dados no nome da sua empresa, histórico acessível e mensalidade sem fidelidade forçada. Você continua no Acompanha porque quer, não porque ficou refém.",
-  },
-  {
-    q: "Vocês atendem só imobiliárias?",
-    a: "Não. Imobiliária é um dos nossos produtos em produção. Construímos automações, agentes e sistemas para qualquer PME que vende e atende pelo WhatsApp.",
-  },
-  {
-    q: "Quanto tempo leva para ver resultado?",
-    a: "Volta pra Casa: 7 dias, com relatório. Piloto: até 30 dias, com meta combinada antes. Sistema sob medida: primeira versão típica em 4–8 semanas, com entregas curtas no caminho.",
-  },
-  {
-    q: "E a LGPD?",
-    a: "Acesso só ao necessário, por perfil, histórico do que o agente fez e tratamento conforme a LGPD. Campanha de reativação só para quem já foi seu cliente ou pediu orçamento, com saída fácil (“responda SAIR”).",
-  },
-  {
-    q: "Depois da entrega, vocês somem?",
-    a: "Não. Toda entrega inclui treinamento, manual e 30 dias de ajustes. Depois, o Kelmor Acompanha mantém tudo rodando com monitoramento, suporte no WhatsApp e relatório mensal de resultado — sem fidelidade forçada.",
-  },
 ];

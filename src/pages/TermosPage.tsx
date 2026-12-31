@@ -373,7 +373,6 @@ const TermosPage = () => (
             </p>
             <ul className="space-y-2">
               {[
-                { label: "FAQ", href: "/#faq" },
                 { label: "Contato", href: "/#cta" },
                 { label: "Privacidade", href: "/privacidade" },
                 { label: "Termos", href: "/termos" },

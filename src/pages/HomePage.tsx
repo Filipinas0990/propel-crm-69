@@ -6,12 +6,10 @@ import OffersSection from "@/components/home/OffersSection";
 import AgentsSection from "@/components/home/AgentsSection";
 import GovernanceSection from "@/components/home/GovernanceSection";
 import CasesSection from "@/components/home/CasesSection";
-import BuildSection from "@/components/home/BuildSection";
 import ProcessSection from "@/components/home/ProcessSection";
 import { ForWhoSection, WhySection } from "@/components/home/WhySection";
 import { ProofStrip, SocialProofSection } from "@/components/home/ProofSection";
 import DiagnosticoSection from "@/components/home/DiagnosticoSection";
-import HomeFaq from "@/components/home/HomeFaq";
 import { FinalCta, HomeFooter } from "@/components/home/HomeFooter";
 import { WhatsAppFab } from "@/components/home/ContactLink";
 import { getIntro } from "@/components/home/hooks";
@@ -56,13 +54,11 @@ const HomePage = () => {
         <AgentsSection />
         <GovernanceSection />
         <CasesSection />
-        <BuildSection />
         <ProcessSection />
         <WhySection />
         <SocialProofSection />
         <ForWhoSection />
         <DiagnosticoSection />
-        <HomeFaq />
         <FinalCta />
       </main>
       <HomeFooter />

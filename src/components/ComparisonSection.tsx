@@ -10,7 +10,7 @@ const oldWay = [
 ];
 
 const newWay = [
-  { strong: "2x mais leads", rest: "qualificados automaticamente" },
+  { strong: "Leads", rest: "qualificados automaticamente" },
   { strong: "Leads no WhatsApp", rest: "com intenção real de compra" },
   { strong: "Pré-atendimento instantâneo", rest: "com IA 24h" },
   { strong: "Análise rápida", rest: "das melhores origens" },

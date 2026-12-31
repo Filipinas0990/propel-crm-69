@@ -5,7 +5,7 @@ import { contacts } from "./contact";
 import { offers, products } from "./content";
 
 export const FinalCta = () => (
-  <section className="pb-20 md:pb-28">
+  <section className="py-20 md:py-28">
     <div className="mx-auto max-w-6xl px-4 md:px-6">
       <Reveal className="relative overflow-hidden rounded-[28px] border border-h-line bg-white px-6 py-14 text-center md:px-12 md:py-20">
         <div aria-hidden className="dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_60%_70%_at_50%_50%,#000,transparent_80%)]" />
@@ -87,9 +87,6 @@ export const HomeFooter = () => (
             </li>
             <li>
               <a href="/#como-funciona" className={linkCls}>Como funciona</a>
-            </li>
-            <li>
-              <a href="/#faq" className={linkCls}>Perguntas frequentes</a>
             </li>
             <li>
               <a href="/privacidade" className={linkCls}>Privacidade</a>

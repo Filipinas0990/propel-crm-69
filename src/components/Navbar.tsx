@@ -129,9 +129,6 @@ const Navbar = () => {
                 )}
               </div>
 
-              <a href="#faq" className="px-4 py-2 text-sm font-medium text-[#2d3142] hover:text-[#05091a] transition-colors rounded-lg hover:bg-black/5">
-                FAQ
-              </a>
             </nav>
 
             {/* Desktop CTA */}
@@ -192,14 +189,6 @@ const Navbar = () => {
                   );
                 })}
                 <div className="my-3 h-px bg-black/5" />
-                <a
-                  href="#faq"
-                  className="flex items-center px-2 py-2.5 rounded-xl hover:bg-[#f5f7ff] transition-colors text-sm font-medium text-[#2d3142]"
-                  style={{ textDecoration: "none" }}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  FAQ
-                </a>
                 <button
                   onClick={() => { setMobileOpen(false); openWhatsApp(pageMessage()); }}
                   className="mt-3 w-full py-3.5 text-sm font-semibold text-white rounded-xl flex items-center justify-center gap-2"

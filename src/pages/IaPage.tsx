@@ -129,7 +129,7 @@ const IaPage = () => {
               { icon: "🌙", title: "Lead fora do horário", desc: "Contato chega à noite ou no fim de semana e fica sem resposta até segunda-feira." },
               { icon: "📞", title: "Corretor em visita", desc: "Está atendendo um cliente presencialmente e não consegue responder o WhatsApp ao mesmo tempo." },
               { icon: "⏱", title: "Resposta lenta demais", desc: "Mais de 5 minutos sem retorno já reduz drasticamente a chance de conversão." },
-              { icon: "🔁", title: "Pergunta repetitiva", desc: "80% dos leads fazem as mesmas perguntas. O corretor responde manualmente uma por uma." },
+              { icon: "🔁", title: "Pergunta repetitiva", desc: "Muitos leads fazem as mesmas perguntas. O corretor responde manualmente uma por uma." },
               { icon: "🌡", title: "Sem qualificação", desc: "Não dá para saber se o lead é sério antes de investir tempo. Todos parecem iguais." },
               { icon: "💸", title: "Lead caro desperdiçado", desc: "Você pagou pelo contato no portal ou anúncio. Deixar ele esfriar é jogar dinheiro fora." },
             ].map((p) => (

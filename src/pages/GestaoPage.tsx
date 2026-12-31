@@ -7,7 +7,6 @@ import FeaturesSection from "@/components/FeaturesSection";
 import ShowcaseSection from "@/components/Showcasesection";
 import PhoneFeatureSection from "@/components/Phonefeaturesection";
 import Forwhosection from "@/components/Forwhosection";
-import FaqSection from "@/components/FaqSection";
 import KelmorLogo from "@/components/KelmorLogo";
 
 const GestaoPage = () => (
@@ -21,7 +20,6 @@ const GestaoPage = () => (
     <ShowcaseSection />
     <PhoneFeatureSection />
     <Forwhosection />
-    <FaqSection />
     <footer style={{ background: "#0a0a0a", borderTop: "1px solid rgba(255,255,255,0.06)", padding: "48px 24px 32px" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, marginBottom: 36 }}>
