@@ -19,6 +19,18 @@
             ]
         }
     ],
+    "redirects": [
+        {
+            "source": "/crm",
+            "destination": "/crm-whatsapp",
+            "permanent": true
+        },
+        {
+            "source": "/chat",
+            "destination": "/crm-whatsapp",
+            "permanent": true
+        }
+    ],
     "rewrites": [
         {
             "source": "/(.*)",

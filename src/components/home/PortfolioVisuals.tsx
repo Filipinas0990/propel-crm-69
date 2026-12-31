@@ -1,4 +1,4 @@
-import { Check, MessageCircle, TriangleAlert } from "lucide-react";
+import { Check, TriangleAlert } from "lucide-react";
 
 /*
  * Ilustrações das páginas de produto: mini-telas desenhadas em HTML/CSS (sem prints), uma por produto.
@@ -6,50 +6,6 @@ import { Check, MessageCircle, TriangleAlert } from "lucide-react";
  */
 
 const shadow = "shadow-[0_22px_48px_-22px_rgba(11,19,36,0.45)] ring-1 ring-black/[0.06]";
-
-// ── Kelmor CRM: funil de vendas do WhatsApp ──
-const CrmVisual = () => {
-  const cols = [
-    { t: "Conversa", cards: [{ n: "Patrícia", s: "Pediu preço" }, { n: "Loja Aurora", s: "3 unidades" }] },
-    { t: "Proposta", cards: [{ n: "João Lima", s: "R$ 1.250" }] },
-    { t: "Vendido", won: true, cards: [{ n: "Carla M.", s: "R$ 890" }, { n: "Diego R.", s: "R$ 2.400" }] },
-  ];
-  return (
-    <div className="relative w-full max-w-[470px] pb-[72px]">
-      <div className={`rounded-2xl bg-white p-3 ${shadow}`}>
-        <div className="mb-3 flex items-center justify-between px-1 text-[12px]">
-          <span className="font-semibold text-h-ink">Vendas no WhatsApp</span>
-          <span className="text-h-muted">hoje</span>
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          {cols.map((col) => (
-            <div key={col.t} className={`min-w-0 rounded-xl p-1.5 sm:p-2 ${col.won ? "bg-h-ok/10" : "bg-h-paper"}`}>
-              <p className={`mb-2 truncate px-0.5 text-[11px] font-medium ${col.won ? "text-h-ok" : "text-h-muted"}`}>{col.t}</p>
-              <div className="space-y-1.5">
-                {col.cards.map((c) => (
-                  <div key={c.n} className="rounded-lg bg-white p-2 shadow-sm ring-1 ring-black/[0.04]">
-                    <p className="truncate text-[11.5px] font-semibold text-h-ink">{c.n}</p>
-                    <p className="truncate text-[11px] text-h-muted">{c.s}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className={`absolute bottom-0 right-2 w-[220px] rounded-xl bg-white p-3 ${shadow}`}>
-        <p className="flex items-center gap-2 text-[11.5px] font-semibold text-h-ink">
-          <span className="grid h-5 w-5 place-items-center rounded-full bg-[#25d366] text-white">
-            <MessageCircle className="h-3 w-3" />
-          </span>
-          Carla M.
-        </p>
-        <p className="mt-1.5 text-[12px] text-h-soft">“Fechado! Pode mandar o Pix.”</p>
-        <p className="mt-1.5 text-[11px] font-medium text-h-ok">✓ Venda registrada</p>
-      </div>
-    </div>
-  );
-};
 
 // ── Kelmor Finanças: dinheiro, tarefas e agenda na mesma tela ──
 const FinancasVisual = () => (
@@ -155,7 +111,6 @@ const ConciliadorVisual = () => (
 );
 
 const visuals = {
-  crm: CrmVisual,
   financas: FinancasVisual,
   empresas: EmpresasVisual,
   conciliador: ConciliadorVisual,

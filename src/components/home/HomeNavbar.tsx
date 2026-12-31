@@ -7,7 +7,10 @@ import { navItems } from "./content";
 import { useIntroReleased } from "./hooks";
 import NavMenu from "./NavMenu";
 
-const HomeNavbar = () => {
+const toHome = (href: string) => (href.startsWith("#") ? `/${href}` : href);
+
+/** Barra do site. Fora da home, `page` é o item do menu que fica aceso, e os links #secao voltam para a home. */
+const HomeNavbar = ({ page }: { page?: string }) => {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("inicio");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -51,6 +54,9 @@ const HomeNavbar = () => {
     };
   }, [mobileOpen]);
 
+  const items = page
+    ? navItems.map((n) => ({ ...n, href: n.href && toHome(n.href), links: n.links?.map((l) => ({ ...l, href: toHome(l.href) })) }))
+    : navItems;
   const closeMenu = () => setMobileOpen(false);
   const solid = scrolled || mobileOpen;
 
@@ -84,8 +90,8 @@ const HomeNavbar = () => {
           className="h-rise relative hidden items-center rounded-full border border-h-line bg-white/70 p-1 shadow-[0_1px_2px_rgba(11,19,36,0.04)] lg:flex"
           style={{ animationDelay: "120ms" }}
         >
-          {navItems.map((item) => (
-            <NavMenu key={item.label} item={item} active={item.sections.includes(active)} />
+          {items.map((item) => (
+            <NavMenu key={item.label} item={item} active={page ? page === item.label : item.sections.includes(active)} />
           ))}
         </nav>
 
@@ -114,7 +120,7 @@ const HomeNavbar = () => {
       {mobileOpen && (
         <div className="h-[calc(100dvh-72px)] overflow-y-auto border-t border-h-line px-4 pb-8 pt-2 lg:hidden">
           <nav aria-label="Principal (mobile)" className="flex flex-col">
-            {navItems.map((item, i) => (
+            {items.map((item, i) => (
               <div key={item.label} className="h-rise border-b border-h-line py-4" style={{ animationDelay: `${i * 60}ms` }}>
                 {item.links ? (
                   <>

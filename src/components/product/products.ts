@@ -27,42 +27,6 @@ export type ProductPageData = {
 };
 
 export const productPages = {
-  crm: {
-    slug: "crm",
-    name: "Kelmor CRM",
-    visual: "crm",
-    live: true,
-    title: "Kelmor CRM — Vendas no WhatsApp, organizadas do primeiro oi ao fechamento",
-    description: "CRM para quem vende pelo WhatsApp: conversas do time num lugar só, funil de vendas, follow-up, campanhas e relatórios.",
-    headline: ["Sua venda acontece no WhatsApp.", "Seu controle também."],
-    sub: "O Kelmor CRM junta as conversas do time, mostra em que etapa cada cliente está e quais viraram venda.",
-    cta: "Quero conhecer o CRM",
-    message: siteMessages.crm,
-    pain: {
-      title: "Quantas vendas morreram numa conversa sem resposta?",
-      items: [
-        "O cliente pediu preço e ninguém voltou a falar com ele.",
-        "Cada vendedor no seu celular, e você sem ver nada.",
-        "No fim do mês, ninguém sabe o que vendeu pelo WhatsApp.",
-      ],
-    },
-    featuresTitle: "Do primeiro oi à venda, tudo na mesma tela.",
-    features: [
-      { title: "WhatsApp do time inteiro", desc: "Todos atendem no mesmo sistema, com filas por setor e histórico de cada cliente." },
-      { title: "Funil de vendas", desc: "Arraste o cliente de etapa e veja quem está perto de fechar." },
-      { title: "Follow-up em dia", desc: "Tarefas, agenda e mensagens agendadas para ninguém ser esquecido." },
-      { title: "Automações", desc: "Monte fluxos que respondem e encaminham o atendimento sozinhos." },
-      { title: "Campanhas", desc: "Chame a base de volta com mensagens em lote, no horário que você escolher." },
-      { title: "Relatórios e metas", desc: "Acompanhe atendimentos, vendas e metas do time em números." },
-    ],
-    stepsTitle: "Como começa",
-    steps: [
-      { title: "Você chama no WhatsApp", desc: "Conta como seu time vende hoje." },
-      { title: "A gente mostra funcionando", desc: "Você vê o sistema com um exemplo do seu negócio." },
-      { title: "Seu número entra no sistema", desc: "Conectamos o WhatsApp, montamos o funil e treinamos o time." },
-    ],
-    closing: "Pare de perder venda dentro do WhatsApp.",
-  },
   financas: {
     slug: "financas",
     name: "Kelmor Finanças",

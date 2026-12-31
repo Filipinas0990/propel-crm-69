@@ -11,7 +11,7 @@ import {
 // ── Navegação ────────────────────────────────────────────────
 // Todos os produtos, cada um com a sua página. Alimenta o menu "Produtos" e o rodapé.
 export const products = [
-  { name: "Kelmor CRM", href: "/crm", summary: "Para quem vende pelo WhatsApp" },
+  { name: "Kelmor CRM", href: "/crm-whatsapp", summary: "Para quem vende pelo WhatsApp" },
   { name: "Kelmor Finanças", href: "/financas", summary: "Organização pessoal e profissional" },
   { name: "Kelmor Finanças para Empresas", href: "/financas-empresas", summary: "Vendas, clientes e lucro por loja" },
   { name: "Kelmor Conciliador", href: "/conciliador", summary: "Confere o sistema com o banco" },
