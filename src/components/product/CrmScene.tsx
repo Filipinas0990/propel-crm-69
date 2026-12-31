@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MainCta } from "@/components/home/ContactLink";
-import { crmContacts } from "./crmWhatsapp";
+import { Check } from "lucide-react";
+import { crmContacts, hero, seals, steps } from "./crmWhatsapp";
 import { sceneProgress, useReducedMotion } from "./useScrollScene";
 
 type Talk = { name: string; text: string; tag: "Vendas" | "Suporte"; owner: string; stage: 0 | 1 | 2; lost?: boolean; chaos: [x: number, y: number, rotate: number] };
@@ -65,10 +66,11 @@ const layout = (W: number, H: number) => {
       // sem resposta: os perdidos caem e apagam
       talks.map((t) => (t.lost ? { ...loose(t, H * 0.07, 2.2), o: 0.6 } : loose(t, -H * 0.02, 1.2))),
       inbox.poses,
+      inbox.poses,
       queues.poses,
       pipeline.poses,
     ],
-    heads: [[], inbox.heads, queues.heads, pipeline.heads],
+    heads: [[], inbox.heads, inbox.heads.map((h) => ({ ...h, t: "Cada conversa com dono" })), queues.heads, pipeline.heads],
   };
 };
 
@@ -77,33 +79,36 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 const h2 = "font-editorial text-[clamp(2rem,4.3vw,3.5rem)] font-semibold leading-[1.04] text-h-ink";
-const body = "mt-4 max-w-md text-[16px] leading-relaxed text-h-soft md:mt-5 md:text-[18px]";
+
+const label = "mb-3 font-term text-[12px] tracking-[0.14em] text-h-blue md:mb-4";
 
 const phases: ReactNode[] = [
   <>
-    <h2 className={h2}>O problema não é falta de cliente. É conversa perdida no caminho.</h2>
-    <p className={body}>O lead das 21h que ninguém viu. O orçamento sem follow-up. E, se a pessoa do celular sai, o histórico vai junto.</p>
-    <div className="mt-5 md:mt-7">
-      <MainCta contact={crmContacts.dor} label="Quero organizar meu WhatsApp" />
-    </div>
+    <p className={label}>COMO FUNCIONA</p>
+    <h2 className={h2}>Do número bagunçado ao atendimento organizado, em quatro passos.</h2>
   </>,
-  <>
-    <h2 className={h2}>Uma caixa só, para o time inteiro.</h2>
-    <p className={body}>Seu número entra por QR code, como no WhatsApp Web, e o aplicativo continua no celular. Cada conversa ganha histórico e dono.</p>
-  </>,
-  <>
-    <h2 className={h2}>O robô recebe e tria.</h2>
-    <p className={body}>Fora do horário ou na correria, ele faz as suas perguntas, marca a etiqueta e coloca na fila certa.</p>
-  </>,
-  <>
-    <h2 className={h2}>Cada conversa anda no pipeline.</h2>
-    <p className={body}>Você vê em que etapa está cada venda. O próximo contato fica agendado, sem depender de memória.</p>
-  </>,
+  ...steps.map((s, i) => (
+    <>
+      <h3 className="font-editorial text-[clamp(1.6rem,3.4vw,2.8rem)] font-semibold leading-[1.06] text-h-ink">
+        <span className="text-h-blue">{i + 1}.</span> {s.title}
+      </h3>
+      <p className="mt-3 max-w-md text-[15px] leading-relaxed text-h-soft md:mt-5 md:text-[17px]">{s.desc}</p>
+      <p className="mt-3 max-w-md text-[15px] leading-snug text-h-ink md:mt-5 md:text-[16px]">
+        <strong className="font-semibold text-h-ok">Você recebe:</strong> {s.get}
+      </p>
+      {i === steps.length - 1 && (
+        <div className="mt-4 md:mt-7">
+          <MainCta contact={crmContacts.piloto} label="Começar pelo piloto" />
+          <p className="mt-3 hidden text-[14px] text-h-soft md:block">Implantação acompanhada por quem constrói, com treinamento do time incluso.</p>
+        </div>
+      )}
+    </>
+  )),
 ];
 const last = phases.length - 1;
 
 const Card = ({ t, phase }: { t: Talk; phase: number }) => {
-  const extra = phase === 0 && t.lost ? "sem resposta" : phase === 2 ? t.tag : phase === 3 ? t.owner : "";
+  const extra = phase === 0 && t.lost ? "sem resposta" : phase === 3 ? t.tag : phase >= 2 ? t.owner : "";
   return (
     <div className="flex h-[46px] items-center gap-2 rounded-xl bg-white px-2.5 shadow-[0_10px_24px_-14px_rgba(11,26,51,0.5)] ring-1 ring-black/[0.06] min-[900px]:h-[58px] min-[900px]:px-3.5">
       <div className="min-w-0 flex-1">
@@ -113,7 +118,7 @@ const Card = ({ t, phase }: { t: Talk; phase: number }) => {
         </p>
       </div>
       {phase >= 2 && (
-        <span className={`h-pop hidden shrink-0 rounded-md px-1.5 py-0.5 text-[12px] font-medium min-[1100px]:block ${phase === 3 ? "bg-h-ok/15 text-[#146b43]" : t.tag === "Vendas" ? "bg-h-blue/10 text-h-blue" : "bg-[#fdf0dc] text-[#8a4b0a]"}`}>
+        <span className={`h-pop shrink-0 rounded-md px-1.5 py-0.5 text-[12px] font-medium ${phase === 2 ? "" : "hidden min-[1100px]:block"} ${phase !== 3 ? "bg-h-ok/15 text-[#146b43]" : t.tag === "Vendas" ? "bg-h-blue/10 text-h-blue" : "bg-[#fdf0dc] text-[#8a4b0a]"}`}>
           {extra}
         </span>
       )}
@@ -126,19 +131,16 @@ export const CrmHero = () => (
   <section className="pb-16 pt-28 md:flex md:min-h-[min(100svh,860px)] md:items-center md:pb-14 md:pt-28">
     <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 md:grid-cols-[1.05fr_1fr] md:items-center md:px-6 lg:gap-16">
       <div>
-        <h1 className="font-editorial text-[clamp(2.3rem,4.7vw,4rem)] font-semibold leading-[1.02] text-h-ink">
-          O WhatsApp da empresa não pode morar no celular de uma pessoa só.
-        </h1>
-        <p className={body}>
-          Seu time inteiro atende no mesmo número, com o histórico de cada cliente à mão. Fora do horário, o robô recebe e
-          tria. Quem fecha é gente.
-        </p>
+        <p className={label}>{hero.label}</p>
+        <h1 className="font-editorial text-[clamp(2.2rem,4.2vw,3.6rem)] font-semibold leading-[1.03] text-h-ink">{hero.title}</h1>
+        <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-h-soft md:mt-5 lg:text-[17px]">{hero.body}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 md:mt-8">
           <MainCta contact={crmContacts.hero} label="Quero ver o CRM funcionando" />
           <a href="#preco" className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-h-ink underline decoration-h-ink/30 underline-offset-[6px] hover:decoration-h-ink">
             Ver preço e piloto
           </a>
         </div>
+        <p className="mt-3 max-w-xl text-[14px] leading-snug text-h-soft">{hero.note}</p>
       </div>
       <figure>
         <div role="img" aria-label="Ilustração do CRM: conversas de WhatsApp nas etapas Novo, Proposta e Fechado, cada uma com um responsável." className="rounded-[20px] bg-h-deep p-3 md:p-4">
@@ -164,6 +166,14 @@ export const CrmHero = () => (
         </div>
         <figcaption className="mt-3 text-[13px] text-h-soft">Ilustração do sistema, com dados de exemplo.</figcaption>
       </figure>
+      <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2 md:col-span-2 lg:grid-cols-4">
+        {seals.map((x) => (
+          <li key={x} className="flex gap-2.5 text-[14.5px] leading-snug text-h-ink">
+            <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-h-ok" strokeWidth={2.6} />
+            {x}
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 );
@@ -181,7 +191,7 @@ const StillScene = () => (
 
 /**
  * Logo abaixo da abertura: a tela fica parada enquanto a rolagem troca o texto e leva as conversas
- * da bagunça até o pipeline. Com mouse, os cards soltos acompanham o ponteiro.
+ * da bagunça até o pipeline, um passo por vez. Com mouse, os cards soltos acompanham o ponteiro.
  */
 const MovingScene = () => {
   const section = useRef<HTMLElement>(null);
@@ -253,7 +263,7 @@ const MovingScene = () => {
   }, []);
 
   return (
-    <section ref={section} className="relative h-[270svh] bg-white">
+    <section ref={section} className="relative h-[340svh] bg-white">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div className="mx-auto grid h-full max-w-6xl grid-rows-[auto_1fr] gap-4 px-4 pb-6 pt-[88px] md:grid-cols-[1fr_1.05fr] md:grid-rows-1 md:items-center md:gap-10 md:px-6 md:pb-8 lg:gap-16">
           <div>

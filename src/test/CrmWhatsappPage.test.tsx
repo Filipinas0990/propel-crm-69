@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import CrmWhatsappPage from "@/pages/CrmWhatsappPage";
-import { crmContacts, meta } from "@/components/product/crmWhatsapp";
+import { crmContacts, meta, seals, steps, symptoms } from "@/components/product/crmWhatsapp";
 import { products } from "@/components/home/content";
 import { whatsappUrl } from "@/components/home/contact";
 
@@ -16,7 +16,7 @@ describe("CrmWhatsappPage", () => {
   it("cada botão abre o WhatsApp com a sua mensagem", () => {
     const { container } = render(<CrmWhatsappPage />);
     const hrefs = [...container.querySelectorAll('main a[href*="wa.me"]')].map((a) => a.getAttribute("href"));
-    expect([...hrefs].sort()).toEqual(Object.values(crmContacts).map((c) => whatsappUrl(c.message)).sort());
+    expect([...new Set(hrefs)].sort()).toEqual(Object.values(crmContacts).map((c) => whatsappUrl(c.message)).sort());
   });
 
   it("links internos existem na página e os da barra voltam para a home", () => {
@@ -24,6 +24,14 @@ describe("CrmWhatsappPage", () => {
     container.querySelectorAll('a[href^="#"]').forEach((a) => expect(container.querySelector(a.getAttribute("href")!)).not.toBeNull());
     expect(container.querySelector('nav a[href="/#inicio"]')).not.toBeNull();
     expect(products.map((p) => p.href)).toContain("/crm-whatsapp");
+  });
+});
+
+describe("copy da página", () => {
+  it("traz os sintomas, os quatro passos e os selos", () => {
+    const { container } = render(<CrmWhatsappPage />);
+    [...symptoms, ...steps].forEach((x) => expect(container.textContent).toContain(x.desc));
+    seals.forEach((x) => expect(container.textContent).toContain(x));
   });
 });
 

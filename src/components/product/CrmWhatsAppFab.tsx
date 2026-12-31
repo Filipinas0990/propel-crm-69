@@ -19,7 +19,7 @@ const CrmWhatsAppFab = ({ contact }: { contact: Contact }) => {
       },
       { rootMargin: "-80% 0px 0px 0px" }, // só os 20% de baixo da tela, onde o botão fica
     );
-    document.querySelectorAll("main > section:nth-of-type(-n + 2), main > section:last-of-type, footer").forEach((el) => obs.observe(el));
+    document.querySelectorAll("main > section:nth-of-type(-n + 3), main > section:last-of-type, footer").forEach((el) => obs.observe(el));
     return () => obs.disconnect();
   }, []);
 

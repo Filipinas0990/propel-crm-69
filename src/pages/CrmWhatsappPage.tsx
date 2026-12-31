@@ -20,16 +20,40 @@ import {
   peopleDo,
   plans,
   robotDoes,
-  seals,
+  symptoms,
   type Plan,
 } from "@/components/product/crmWhatsapp";
 
 const wrap = "mx-auto max-w-6xl px-4 md:px-6";
 
+const Symptoms = () => (
+  <section className="bg-white py-16 md:py-20">
+    <div className={wrap}>
+      <SectionHeading label="ONDE O ATENDIMENTO QUEBRA" title="O problema não é falta de cliente. É conversa perdida no caminho.">
+        <p>Sua empresa reconhece estes sintomas?</p>
+      </SectionHeading>
+      <ul className="mt-10 grid gap-4 md:grid-cols-2">
+        {symptoms.map((x) => (
+          <li key={x.title} className="rounded-[20px] bg-h-paper p-6 md:p-7">
+            <h3 className="font-editorial text-[22px] font-semibold leading-tight text-h-ink">{x.title}</h3>
+            <p className="mt-2 text-[15.5px] leading-relaxed text-h-soft">{x.desc}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-8 flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <p className="max-w-xl text-[16.5px] leading-relaxed text-h-ink">
+          Não é falta de esforço do time. É falta de sistema: conversa sem dono, sem histórico e sem próximo passo vira venda perdida.
+        </p>
+        <MainCta contact={crmContacts.dor} label="Quero organizar meu WhatsApp" />
+      </div>
+    </div>
+  </section>
+);
+
 const Features = () => (
   <section id="funcoes" className="bg-white pt-10 md:pt-14">
     <div className={wrap}>
-      <SectionHeading title="Tudo que o atendimento precisa, num lugar só." />
+      <SectionHeading label="O QUE TEM DENTRO" title="Tudo que o atendimento precisa, num lugar só." />
       <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
         {featureGroups.map((g) => (
           <div key={g.title}>
@@ -53,10 +77,10 @@ const Features = () => (
           <div>
             <h2 className="font-editorial text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold leading-[1.05]">O robô tria. Quem fecha é gente.</h2>
             <p className="mt-5 max-w-md text-[16px] leading-relaxed text-white/75">
-              Ele segue o roteiro que você aprovou. Fora do roteiro, a conversa vai para o seu time.
+              Ele segue o roteiro que você aprovou. Decisão sensível passa por uma pessoa, e a conversa inteira fica no histórico do cliente.
             </p>
             <div className="mt-8">
-              <MainCta light contact={crmContacts.robo} label="Quero o robô de triagem" />
+              <MainCta light contact={crmContacts.robo} label="Quero o robô qualificando meus leads" />
             </div>
           </div>
           <div className="grid gap-8 sm:grid-cols-2">
@@ -125,8 +149,8 @@ const Pricing = () => {
   return (
   <section id="preco" className="py-16 md:py-20">
     <div className={wrap}>
-      <SectionHeading title="Comece pelo piloto. A mensalidade só faz sentido com resultado.">
-        <p>O sistema roda no seu número, com meta combinada antes. No fim, você decide se continua com o relatório na mão.</p>
+      <SectionHeading label="PREÇO, SEM LETRA MIÚDA" title="Comece pelo piloto. A mensalidade só faz sentido com resultado.">
+        <p>Nada de assinar ferramenta no escuro e torcer. Você começa com o sistema rodando no seu número, com meta combinada antes, e decide se continua com o relatório na mão.</p>
       </SectionHeading>
       <ul ref={list} className="mt-12 grid gap-4 md:grid-cols-[1fr_1.12fr_1fr] lg:gap-6">
         {plans.map((p, i) => (
@@ -139,16 +163,8 @@ const Pricing = () => {
         ))}
       </ul>
       <p className="mx-auto mt-10 max-w-2xl text-center text-[15px] leading-relaxed text-h-soft">
-        Estes são os valores de partida. O preço do seu caso depende do tamanho da operação e vai por escrito na proposta, antes de começar.
+        Estes são os valores de partida: o preço do seu caso vai por escrito, antes de começar, sem hora trabalhada. Ferramenta pronta te entrega um tutorial; aqui, implantação e treinamento estão inclusos no piloto, feitos por quem construiu o sistema.
       </p>
-      <ul className="mt-10 grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-4">
-        {seals.map((x) => (
-          <li key={x} className="flex gap-2.5 text-[14.5px] leading-snug text-h-ink">
-            <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-h-ok" strokeWidth={2.6} />
-            {x}
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
   );
@@ -216,7 +232,7 @@ const Comparison = () => (
 
       <p className="mt-10 max-w-3xl text-[16px] leading-relaxed text-h-soft">
         Ferramenta pronta resolve para quem quer configurar sozinho pelo menor preço. A Kelmor é para quem quer o sistema
-        rodando no processo da empresa, com gente responsável do outro lado.
+        rodando no processo da empresa, com gente responsável do outro lado: a mesma que construiu.
       </p>
     </div>
   </section>
@@ -225,10 +241,11 @@ const Comparison = () => (
 const Fit = () => (
   <section className="py-16 md:py-20">
     <div className={wrap}>
-      <SectionHeading title="Produto rodando, não slide bonito.">
+      <SectionHeading label="PROVA, SEM ENFEITE" title="Produto rodando, não slide bonito.">
         <p>
-          O CRM é produto próprio, operado pela Kelmor todos os dias. No piloto você vê o sistema no seu próprio número, com
-          relatório no fim.
+          O CRM de WhatsApp da Kelmor é produto próprio, em produção e operado pela Kelmor todos os dias. Depoimento e case com
+          número entram nesta página quando o cliente autorizar publicar. Até lá, a prova é simples: no piloto, você vê o sistema
+          rodando no seu próprio número, com meta combinada antes e relatório no fim.
         </p>
       </SectionHeading>
       <div className="mt-8">
@@ -282,7 +299,7 @@ const Closing = () => (
         Quantos clientes estão esperando resposta no seu WhatsApp agora?
       </h2>
       <p className="mx-auto mt-5 max-w-xl text-[16.5px] leading-relaxed text-white/75">
-        Conte em poucas linhas como é o atendimento hoje. A gente responde com o próximo passo.
+        Conte em poucas linhas como é o atendimento hoje. A gente responde pelo WhatsApp com o próximo passo: ver o CRM rodando com o seu processo e, se fizer sentido, começar pelo piloto com meta combinada.
       </p>
       <div className="mt-9">
         <MainCta light contact={crmContacts.final} label="Chamar no WhatsApp" />
@@ -309,6 +326,7 @@ const CrmWhatsappPage = () => {
       <HomeNavbar page="Produtos" />
       <main>
         <CrmHero />
+        <Symptoms />
         <CrmScene />
         <CrmDemo />
         <Features />
