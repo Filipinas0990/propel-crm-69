@@ -8,7 +8,7 @@ import GovernanceSection from "@/components/home/GovernanceSection";
 import CasesSection from "@/components/home/CasesSection";
 import ProcessSection from "@/components/home/ProcessSection";
 import { ForWhoSection, WhySection } from "@/components/home/WhySection";
-import { ProofStrip, SocialProofSection } from "@/components/home/ProofSection";
+import { ProofStrip } from "@/components/home/ProofSection";
 import DiagnosticoSection from "@/components/home/DiagnosticoSection";
 import { FinalCta, HomeFooter } from "@/components/home/HomeFooter";
 import { WhatsAppFab } from "@/components/home/ContactLink";
@@ -56,7 +56,6 @@ const HomePage = () => {
         <CasesSection />
         <ProcessSection />
         <WhySection />
-        <SocialProofSection />
         <ForWhoSection />
         <DiagnosticoSection />
         <FinalCta />

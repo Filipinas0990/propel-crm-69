@@ -1,5 +1,4 @@
 import Reveal from "./Reveal";
-import SectionHeading from "./SectionHeading";
 
 const running = [
   "CRM para imobiliárias",
@@ -24,24 +23,5 @@ export const ProofStrip = () => (
         ))}
       </ul>
     </Reveal>
-  </section>
-);
-
-/**
- * Prova social. Enquanto não há depoimento autorizado, o texto diz isso.
- * Depoimento ou case só entra com texto real e autorização expressa do cliente.
- */
-export const SocialProofSection = () => (
-  <section className="pb-20 md:pb-28">
-    <div className="mx-auto max-w-6xl px-4 md:px-6">
-      <div className="rounded-[28px] border border-dashed border-h-ink/20 px-6 py-10 md:px-12 md:py-14">
-        <SectionHeading label="PROVA, SEM ENFEITE" title="Quem já usa, em produção todos os dias.">
-          <p>
-            Os produtos desta página rodam em produção, operados pela Kelmor. Depoimento e case com número entram aqui com
-            nome, cargo e autorização de quem viveu o resultado — a gente não inventa cliente para enfeitar página.
-          </p>
-        </SectionHeading>
-      </div>
-    </div>
   </section>
 );

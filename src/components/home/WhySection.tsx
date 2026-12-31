@@ -27,8 +27,13 @@ export const WhySection = () => (
         ))}
       </ol>
 
+      {/* Depoimento ou case só entra com texto real e autorização expressa do cliente. */}
+      <p className="mt-6 text-center text-[15px] leading-relaxed text-h-soft">
+        Nome e resultado de cliente, a gente só publica com autorização. Nada de número inventado.
+      </p>
+
       {/* Fundador. Falta a foto real (a mesma do Instagram), ao lado do texto. */}
-      <Reveal className="mt-5 rounded-[24px] bg-white p-7 ring-1 ring-h-line md:p-12">
+      <Reveal className="mt-6 rounded-[24px] bg-white p-7 ring-1 ring-h-line md:p-12">
         <div className="mx-auto max-w-3xl space-y-4 text-[16.5px] leading-relaxed text-h-soft">
           <p className="font-editorial text-[clamp(1.5rem,2.6vw,2rem)] font-semibold leading-tight text-h-ink">
             Eu sou o Filipe Oliveira, fundador da Kelmor.
