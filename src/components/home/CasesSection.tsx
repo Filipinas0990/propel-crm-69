@@ -2,10 +2,10 @@ import { ArrowRight, Briefcase, CircleAlert, CircleCheck, Package, Server } from
 import ContactLink from "./ContactLink";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import { contacts, productContact } from "./contact";
+import { contacts } from "./contact";
 import { projectKinds, projects, type Project, type ProjectKind } from "./content";
 import { trackSpotlight } from "./hooks";
-import { ProjectVisual } from "./PortfolioVisuals";
+import { ProductVisual } from "./PortfolioVisuals";
 
 const kindIcon: Record<ProjectKind, typeof Package> = {
   "Produto Kelmor": Package,
@@ -82,8 +82,8 @@ const ProjectCta = ({ p, dark }: { p: Project; dark?: boolean }) => {
       {arrow}
     </a>
   ) : (
-    <ContactLink contact={p.askProduct ? productContact(p.title) : contacts.projeto} className={cls}>
-      {p.askProduct ? "Quero conhecer" : "Quero um projeto assim"}
+    <ContactLink contact={contacts.projeto} className={cls}>
+      Quero um projeto assim
       {arrow}
     </ContactLink>
   );
@@ -95,9 +95,9 @@ const VisualStage = ({ p, className = "" }: { p: Project; className?: string }) 
     <div aria-hidden className="dots pointer-events-none absolute inset-0 opacity-70" />
     <div aria-hidden className="h-glow pointer-events-none absolute -right-10 -top-10 h-40 w-40" style={{ color: `${p.accent}26` }} />
     <div className="relative flex w-full justify-center transition-transform duration-500 ease-out group-hover/card:scale-[1.03]">
-      <ProjectVisual project={p} />
+      <ProductVisual id={p.id} />
     </div>
-    <span className="absolute bottom-2.5 right-3.5 text-[11.5px] text-h-soft">Tela ilustrativa do produto em produção</span>
+    <span className="absolute bottom-2.5 right-3.5 text-[11.5px] text-h-soft">{p.live ? "Tela ilustrativa do produto em produção" : "Tela ilustrativa"}</span>
   </div>
 );
 
@@ -131,7 +131,7 @@ const FeaturedProject = ({ p, i }: { p: Project; i: number }) => (
 // ── Demais projetos: ilustração grande em cima, explicação embaixo ──
 const ProjectCard = ({ p, i }: { p: Project; i: number }) => (
   <article className="group/card flex h-full flex-col overflow-hidden rounded-[24px] border border-h-line bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-34px_rgba(11,19,36,0.5)]">
-    <VisualStage p={p} className="m-2 h-[320px] rounded-[18px] px-5 pb-8 pt-3" />
+    <VisualStage p={p} className="m-2 h-[350px] rounded-[18px] px-5 pb-9 pt-3" />
     <div className="flex flex-1 flex-col px-6 pb-6 pt-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-term text-[12px]" style={{ color: p.accent }}>

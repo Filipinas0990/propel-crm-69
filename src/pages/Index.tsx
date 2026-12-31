@@ -8,7 +8,6 @@ import PainPitchSection from "@/components/PainPitchSection";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import ComparisonSection from "@/components/ComparisonSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
 import CtaSection from "@/components/CtaSection";
 import FaqSection from "@/components/FaqSection";
 import KelmorLogo from "@/components/KelmorLogo";
@@ -19,7 +18,7 @@ const footerLinks = {
     { label: "kelmor IA",          href: "/ia" },
     { label: "kelmor Chat",        href: "/whatsapp" },
     { label: "kelmor Sites",       href: "/sites" },
-    { label: "Sistema de atendimento", href: "/speedchat" },
+    { label: "Kelmor CRM",         href: "/crm" },
   ],
   Empresa: [
     { label: "FAQ",        href: "#faq" },
@@ -45,7 +44,6 @@ const Index = () => {
     <ProblemSection />
     <FeaturesSection />
     <PainPitchSection />
-    <TestimonialsSection />
     <FaqSection />
     <CtaSection />
 

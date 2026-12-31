@@ -1,19 +1,9 @@
 import {
-  Bot,
-  Building2,
   CalendarCheck,
   ChartColumn,
-  Code2,
   FileCog,
   Headphones,
-  House,
-  LineChart,
-  MapPin,
-  MessageCircle,
   Receipt,
-  RefreshCw,
-  Rocket,
-  Search,
   TrendingUp,
   type LucideIcon,
 } from "lucide-react";
@@ -28,31 +18,13 @@ export const navLinks = [
   { id: "faq", label: "FAQ" },
 ] as const;
 
-export type Product = { name: string; desc: string; href: string; icon: LucideIcon };
-
-export const products: Product[] = [
-  { name: "Kelmor para Imobiliárias", desc: "CRM, WhatsApp e IA para corretores e imobiliárias", href: "/imobiliarias", icon: Building2 },
-  { name: "Sistema de atendimento", desc: "WhatsApp, e-mail e chat num só lugar", href: "/speedchat", icon: Headphones },
-  { name: "kelmor IA", desc: "Agente de IA que atende 24h no WhatsApp", href: "/ia", icon: Bot },
-  { name: "kelmor Chat", desc: "Assistente virtual no seu próprio número", href: "/whatsapp", icon: MessageCircle },
+export const products = [
+  { name: "Kelmor CRM", href: "/crm" },
+  { name: "Kelmor Finanças", href: "/financas" },
+  { name: "Kelmor Finanças para Empresas", href: "/financas-empresas" },
+  { name: "Kelmor Conciliador", href: "/conciliador" },
+  { name: "CRM para Imobiliárias", href: "/imobiliarias" },
 ];
-
-// ── Formulário de contato ────────────────────────────────────
-// O valor escolhido é gravado na coluna `cargo` da tabela `leads`
-// (mesma tabela das landings de produto), para aparecer no /admin.
-// Ao mudar um valor aqui, atualize também a lista `cargos` em src/pages/admin.tsx.
-export const interesses = [
-  { valor: "Diagnóstico gratuito", icon: Search },
-  { valor: "Volta pra Casa", icon: House },
-  { valor: "Presença Digital Express", icon: MapPin },
-  { valor: "Reativação de Base", icon: RefreshCw },
-  { valor: "Piloto Kelmor", icon: Rocket },
-  { valor: "Projeto sob medida", icon: Code2 },
-  { valor: "Kelmor Acompanha", icon: LineChart },
-  { valor: "Ainda não sei", icon: MessageCircle },
-] as const;
-
-export type Interesse = (typeof interesses)[number]["valor"];
 
 // ── Portfólio ────────────────────────────────────────────────
 // Cada projeto: o problema que existia e o que a Kelmor entregou. Sem números inventados.
@@ -66,7 +38,7 @@ export const projectKinds: { kind: ProjectKind; hint: string }[] = [
 
 export type Project = {
   /** Escolhe a ilustração em PortfolioVisuals.tsx */
-  id: "imob" | "speedchat" | "api" | "desktop" | "farmacias";
+  id: "crm" | "financas" | "empresas" | "conciliador" | "imob" | "api" | "farmacias";
   kind: ProjectKind;
   live?: boolean;
   title: string;
@@ -79,16 +51,65 @@ export type Project = {
   /** Fundo claro da área da ilustração */
   tint: string;
   link?: { label: string; href: string };
-  /** Sem link: true = mensagem cita o produto; senão, mensagem de projeto sob medida */
-  askProduct?: boolean;
 };
 
 export const projects: Project[] = [
   {
+    id: "crm",
+    kind: "Produto Kelmor",
+    live: true,
+    title: "Kelmor CRM",
+    summary: "CRM para quem vende pelo WhatsApp.",
+    problem: "Cliente pede preço, ninguém volta a falar e o dono não sabe o que virou venda.",
+    solution: "Conversas do time num lugar só, funil de vendas, follow-up e relatório do que fechou.",
+    tags: ["WhatsApp do time", "Funil de vendas", "Campanhas", "App Windows e Linux"],
+    accent: "#1f9d63",
+    tint: "#e4f5ee",
+    link: { label: "Conhecer o CRM", href: "/crm" },
+  },
+  {
+    id: "financas",
+    kind: "Produto Kelmor",
+    live: true,
+    title: "Kelmor Finanças",
+    summary: "Organização pessoal e profissional num app só.",
+    problem: "Tarefas num lugar, agenda em outro, hábitos e finanças em mais dois.",
+    solution: "Finanças, tarefas, agenda e metas juntas, com assistente de IA para lançar em segundos.",
+    tags: ["Finanças", "Tarefas", "Agenda", "Assistente de IA"],
+    accent: "#1452b0",
+    tint: "#e8eefb",
+    link: { label: "Conhecer o Finanças", href: "/financas" },
+  },
+  {
+    id: "empresas",
+    kind: "Produto Kelmor",
+    live: true,
+    title: "Kelmor Finanças para Empresas",
+    summary: "Para o financeiro da empresa parar de sangrar.",
+    problem: "A empresa vende bem, mas ninguém sabe quanto sobrou nem qual loja dá prejuízo.",
+    solution: "Lucro por loja, DRE, fluxo de caixa, vendas, clientes e comissões no mesmo sistema.",
+    tags: ["Lucro por loja", "DRE", "Fluxo de caixa", "Vendas"],
+    accent: "#e11d48",
+    tint: "#fdecef",
+    link: { label: "Conhecer para empresas", href: "/financas-empresas" },
+  },
+  {
+    id: "conciliador",
+    kind: "Produto Kelmor",
+    title: "Kelmor Conciliador",
+    summary: "Confere se o dinheiro do sistema caiu no banco.",
+    problem: "Horas comparando extrato com sistema, linha por linha, para achar o que não bate.",
+    solution: "A conferência é automática e você vê só as diferenças para resolver.",
+    tags: ["Sistema × banco", "Conferência automática", "Só as diferenças"],
+    accent: "#c2700a",
+    tint: "#fbf1e1",
+    link: { label: "Conhecer o Conciliador", href: "/conciliador" },
+  },
+  {
     id: "imob",
     kind: "Produto Kelmor",
     live: true,
-    title: "Kelmor para Imobiliárias",
+    title: "CRM para Imobiliárias",
     summary: "CRM completo para corretores e imobiliárias.",
     problem: "Leads chegando pelo WhatsApp e se perdendo entre conversas, planilhas e anotações.",
     solution: "Pipeline de vendas, WhatsApp dentro do sistema, IA que qualifica os leads e financeiro, tudo em um lugar só.",
@@ -96,18 +117,6 @@ export const projects: Project[] = [
     accent: "#1452b0",
     tint: "#e8eefb",
     link: { label: "Conhecer o produto", href: "/imobiliarias" },
-  },
-  {
-    id: "speedchat",
-    kind: "Produto Kelmor",
-    title: "Sistema de atendimento",
-    summary: "Central de atendimento multicanal para qualquer empresa.",
-    problem: "Cliente falando no WhatsApp, no e-mail e no chat do site, e o time sem saber quem respondeu o quê.",
-    solution: "Uma caixa de entrada única, com o time inteiro atendendo e o histórico de cada cliente à mão.",
-    tags: ["WhatsApp", "E-mail", "Chat do site", "Time inteiro"],
-    accent: "#e11d48",
-    tint: "#fdecef",
-    link: { label: "Conhecer o sistema", href: "/speedchat" },
   },
   {
     id: "farmacias",
@@ -131,18 +140,6 @@ export const projects: Project[] = [
     tags: ["Conexão própria", "Operada pela Kelmor", "Ligável ao seu sistema"],
     accent: "#6d4ee0",
     tint: "#efebfd",
-  },
-  {
-    id: "desktop",
-    kind: "Produto Kelmor",
-    title: "App desktop de atendimento",
-    summary: "O CRM como aplicativo para Windows e Linux.",
-    problem: "Atendimento aberto numa aba do navegador, que fecha, se perde e some no meio das outras.",
-    solution: "Versão desktop com o mesmo login do sistema web, para o time atender o dia inteiro.",
-    tags: ["Windows", "Linux", "Mesmo login"],
-    accent: "#c2700a",
-    tint: "#fbf1e1",
-    askProduct: true,
   },
 ];
 

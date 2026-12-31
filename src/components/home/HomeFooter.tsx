@@ -58,7 +58,7 @@ export const HomeFooter = () => (
           <ul className="space-y-2.5">
             {offers.map((o) => (
               <li key={o.id}>
-                <a href={`#oferta-${o.id}`} className={linkCls}>
+                <a href={`/#oferta-${o.id}`} className={linkCls}>
                   {o.title}
                 </a>
               </li>
@@ -83,13 +83,13 @@ export const HomeFooter = () => (
           <p className="mb-4 font-term text-[11px] text-white/40">empresa</p>
           <ul className="space-y-2.5">
             <li>
-              <a href="#agentes" className={linkCls}>Agentes</a>
+              <a href="/#agentes" className={linkCls}>Agentes</a>
             </li>
             <li>
-              <a href="#como-funciona" className={linkCls}>Como funciona</a>
+              <a href="/#como-funciona" className={linkCls}>Como funciona</a>
             </li>
             <li>
-              <a href="#faq" className={linkCls}>Perguntas frequentes</a>
+              <a href="/#faq" className={linkCls}>Perguntas frequentes</a>
             </li>
             <li>
               <a href="/privacidade" className={linkCls}>Privacidade</a>

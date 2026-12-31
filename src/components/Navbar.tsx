@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { ChevronDown, ArrowRight, LayoutGrid, Bot, MessageCircle, Globe, Headphones, Menu, X } from "lucide-react";
-import { supabase } from "../lib/supabaseClient";
+import { openWhatsApp, siteMessages } from "@/components/home/contact";
 import KelmorLogo from "./KelmorLogo";
 
 const products = [
@@ -16,136 +16,27 @@ const products = [
   {
     group: "Para qualquer empresa",
     items: [
-      { icon: Headphones,  color: "#e11d48", bg: "#fff0f3", name: "Sistema de atendimento", desc: "WhatsApp, e-mail e chat num só lugar", href: "/speedchat" },
+      { icon: Headphones,  color: "#e11d48", bg: "#fff0f3", name: "Kelmor CRM", desc: "Vendas organizadas no WhatsApp", href: "/crm" },
     ],
   },
 ];
-
-const cargos = [
-  { valor: "Corretor",            emoji: "🏠", label: "Corretor" },
-  { valor: "Corretor Autônomo",   emoji: "🧑‍💼", label: "Corretor Autônomo" },
-  { valor: "Gerente de Vendas",   emoji: "📊", label: "Gerente de Vendas" },
-  { valor: "Dono de Imobiliária", emoji: "🏢", label: "Dono de Imobiliária" },
-];
-
-const inputStyle: React.CSSProperties = { width: "100%", padding: "12px 16px", marginBottom: 16, border: "1.5px solid #e5e5e5", borderRadius: 10, fontSize: 15, boxSizing: "border-box", outline: "none", color: "#111" };
-const labelStyle: React.CSSProperties = { display: "block", fontSize: 13, fontWeight: 500, color: "#444", marginBottom: 6 };
-const btnStyle:   React.CSSProperties = { width: "100%", padding: "14px", background: "#1452B0", color: "#fff", border: "none", borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: "pointer", marginBottom: 8 };
-const backBtn:    React.CSSProperties = { width: "100%", padding: "10px", background: "transparent", color: "#888", border: "none", borderRadius: 10, fontSize: 14, cursor: "pointer" };
-
-const LeadFormModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
-  const [step, setStep]     = useState(1);
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [form, setForm]     = useState({ nome: "", whatsapp: "", email: "", cargo: "" });
-
-  if (!isOpen) return null;
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
-
-  const handleClose = () => {
-    setStep(1); setSuccess(false);
-    setForm({ nome: "", whatsapp: "", email: "", cargo: "" });
-    onClose();
-  };
-
-  const handleSubmit = async () => {
-    setLoading(true);
-    const { error } = await supabase.from("leads").insert([form]);
-    setLoading(false);
-    if (!error) setSuccess(true);
-  };
-
-  return (
-    <div
-      style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, padding: "1rem" }}
-      onClick={(e) => e.target === e.currentTarget && handleClose()}
-    >
-      <div style={{ background: "#fff", borderRadius: 20, padding: "2rem", width: "100%", maxWidth: 420, position: "relative", boxShadow: "0 32px 80px rgba(0,0,0,0.25)" }}>
-        <button onClick={handleClose} style={{ position: "absolute", top: 16, right: 16, background: "#f1f1f1", border: "none", borderRadius: "50%", width: 32, height: 32, fontSize: 18, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#666" }}>×</button>
-
-        {success ? (
-          <div style={{ textAlign: "center", padding: "1rem 0" }}>
-            <div style={{ fontSize: 48, marginBottom: 12 }}>🎉</div>
-            <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 8, color: "#111" }}>Agendamento confirmado!</h2>
-            <p style={{ color: "#666", marginBottom: 24 }}>Entraremos em contato em breve pelo WhatsApp.</p>
-            <button onClick={handleClose} style={btnStyle}>Fechar</button>
-          </div>
-        ) : (
-          <>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, marginBottom: 8 }}>
-              {[1, 2, 3].map((n) => (
-                <div key={n} style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <div style={{ width: 32, height: 32, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 600, background: step >= n ? "#1452B0" : "#eee", color: step >= n ? "#fff" : "#999", transition: "all 0.2s" }}>{n}</div>
-                  {n < 3 && <div style={{ width: 24, height: 2, background: step > n ? "#1452B0" : "#eee", transition: "all 0.2s" }} />}
-                </div>
-              ))}
-            </div>
-            <p style={{ textAlign: "center", color: "#999", fontSize: 13, marginBottom: 4 }}>Passo {step} de 3 — {step === 1 ? "Dados" : step === 2 ? "Contato" : "Confirmação"}</p>
-            <h2 style={{ textAlign: "center", fontSize: 22, fontWeight: 700, marginBottom: 4, color: "#111" }}>Preencha seus dados</h2>
-            <p style={{ textAlign: "center", color: "#888", fontSize: 14, marginBottom: 24 }}>Para garantir sua vaga na reunião</p>
-
-            {step === 1 && (
-              <>
-                <label style={labelStyle}>Nome completo</label>
-                <input name="nome" placeholder="Ex: João Silva" value={form.nome} onChange={handleChange} style={inputStyle} />
-                <label style={labelStyle}>WhatsApp</label>
-                <input name="whatsapp" placeholder="(64) 99999-9999" value={form.whatsapp} onChange={handleChange} style={inputStyle} />
-                <button onClick={() => form.nome && form.whatsapp && setStep(2)} style={{ ...btnStyle, opacity: form.nome && form.whatsapp ? 1 : 0.5 }}>Continuar →</button>
-              </>
-            )}
-
-            {step === 2 && (
-              <>
-                <label style={labelStyle}>Email</label>
-                <input name="email" placeholder="seuemail@gmail.com" value={form.email} onChange={handleChange} style={inputStyle} />
-                <label style={labelStyle}>Qual cargo você ocupa?</label>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 16 }}>
-                  {cargos.map(({ valor, emoji, label }) => (
-                    <button key={valor} onClick={() => setForm({ ...form, cargo: valor })} style={{ padding: "12px 8px", border: form.cargo === valor ? "2px solid #1452B0" : "2px solid #eee", borderRadius: 12, background: form.cargo === valor ? "#eff4ff" : "#fafafa", cursor: "pointer", textAlign: "center", transition: "all 0.15s", display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-                      <span style={{ fontSize: 24 }}>{emoji}</span>
-                      <span style={{ fontSize: 12, fontWeight: 600, lineHeight: 1.3, color: form.cargo === valor ? "#1452B0" : "#555" }}>{label}</span>
-                    </button>
-                  ))}
-                </div>
-                <button onClick={() => form.email && form.cargo && setStep(3)} style={{ ...btnStyle, opacity: form.email && form.cargo ? 1 : 0.5 }}>Continuar →</button>
-                <button onClick={() => setStep(1)} style={backBtn}>← Voltar</button>
-              </>
-            )}
-
-            {step === 3 && (
-              <>
-                <div style={{ background: "#f9f9f9", borderRadius: 12, padding: "1rem", marginBottom: 16, fontSize: 14 }}>
-                  {[{ label: "Nome", value: form.nome }, { label: "WhatsApp", value: form.whatsapp }, { label: "Email", value: form.email }, { label: "Cargo", value: form.cargo }].map(({ label, value }) => (
-                    <div key={label} style={{ display: "flex", justifyContent: "space-between", padding: "6px 0", borderBottom: "1px solid #eee" }}>
-                      <span style={{ color: "#888" }}>{label}</span>
-                      <span style={{ color: "#111", fontWeight: 500 }}>{value}</span>
-                    </div>
-                  ))}
-                </div>
-                <button onClick={handleSubmit} disabled={loading} style={btnStyle}>{loading ? "Enviando..." : "✓ Confirmar agendamento"}</button>
-                <button onClick={() => setStep(2)} style={backBtn}>← Voltar</button>
-              </>
-            )}
-          </>
-        )}
-      </div>
-    </div>
-  );
-};
 
 const allMobileProducts = [
   { icon: LayoutGrid, color: "#1452B0", bg: "#e8eeff", name: "kelmor Gestão", href: "/gestao" },
   { icon: Bot,        color: "#7c3aed", bg: "#f0ecff", name: "kelmor IA",     href: "/ia" },
   { icon: MessageCircle, color: "#059669", bg: "#e8fdf4", name: "kelmor Chat", href: "/whatsapp" },
   { icon: Globe,      color: "#d97706", bg: "#fff7e6", name: "kelmor Sites",  href: "/sites" },
-  { icon: Headphones, color: "#e11d48", bg: "#fff0f3", name: "Sistema de atendimento",     href: "/speedchat" },
+  { icon: Headphones, color: "#e11d48", bg: "#fff0f3", name: "Kelmor CRM",     href: "/crm" },
 ];
+
+/** O menu é o mesmo em várias páginas: a mensagem segue a página aberta. */
+const pageMessage = () => {
+  const byPath: Record<string, string> = { "/ia": siteMessages.ia, "/whatsapp": siteMessages.chat, "/speedchat": siteMessages.crm };
+  return byPath[window.location.pathname] ?? siteMessages.imobiliarias;
+};
 
 const Navbar = () => {
   const [open, setOpen]           = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -224,7 +115,7 @@ const Navbar = () => {
                               <div
                                 className="mt-3 rounded-xl p-4 cursor-pointer"
                                 style={{ background: "#f0f5ff", border: "1px solid rgba(20,82,176,0.12)" }}
-                                onClick={() => { setOpen(false); setModalOpen(true); }}
+                                onClick={() => { setOpen(false); openWhatsApp(pageMessage()); }}
                               >
                                 <div className="text-[13px] font-bold text-[#1452B0] mb-1">Novo na kelmor?</div>
                                 <p className="text-[11.5px] text-[#555] leading-snug">Veja em 15 minutos como tudo se encaixa no seu dia a dia.</p>
@@ -245,7 +136,7 @@ const Navbar = () => {
 
             {/* Desktop CTA */}
             <button
-              onClick={() => setModalOpen(true)}
+              onClick={() => openWhatsApp(pageMessage())}
               className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white rounded-full transition-all hover:brightness-110 active:scale-95"
               style={{
                 background: "linear-gradient(135deg, #1452B0, #2563eb)",
@@ -259,7 +150,7 @@ const Navbar = () => {
             {/* Mobile right side */}
             <div className="flex md:hidden items-center gap-2">
               <button
-                onClick={() => setModalOpen(true)}
+                onClick={() => openWhatsApp(pageMessage())}
                 className="inline-flex items-center gap-1 px-4 py-2 text-xs font-semibold text-white rounded-full"
                 style={{ background: "linear-gradient(135deg, #1452B0, #2563eb)" }}
               >
@@ -310,7 +201,7 @@ const Navbar = () => {
                   FAQ
                 </a>
                 <button
-                  onClick={() => { setMobileOpen(false); setModalOpen(true); }}
+                  onClick={() => { setMobileOpen(false); openWhatsApp(pageMessage()); }}
                   className="mt-3 w-full py-3.5 text-sm font-semibold text-white rounded-xl flex items-center justify-center gap-2"
                   style={{ background: "linear-gradient(135deg, #1452B0, #2563eb)", boxShadow: "0 4px 14px rgba(20,82,176,0.35)" }}
                 >
@@ -331,7 +222,6 @@ const Navbar = () => {
         />
       )}
 
-      <LeadFormModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </>
   );
 };

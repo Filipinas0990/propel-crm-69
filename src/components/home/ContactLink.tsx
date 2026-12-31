@@ -1,30 +1,15 @@
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
-import { contacts, useOpenForm, whatsappUrl, WHATSAPP_NUMBER, type Contact } from "./contact";
+import { contacts, whatsappUrl, type Contact } from "./contact";
 
 type LinkProps = { contact: Contact; className?: string; children: ReactNode; onClick?: () => void };
 
-/** Botão de contato: abre o WhatsApp com a mensagem pronta ou, sem número configurado, o formulário. */
-const ContactLink = ({ contact, className, children, onClick }: LinkProps) => {
-  const openForm = useOpenForm();
-  const url = whatsappUrl(contact.message);
-  return url ? (
-    <a href={url} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
-      {children}
-    </a>
-  ) : (
-    <button
-      type="button"
-      className={className}
-      onClick={() => {
-        onClick?.();
-        openForm(contact.interesse);
-      }}
-    >
-      {children}
-    </button>
-  );
-};
+/** Botão de contato: abre o WhatsApp com a mensagem pronta. */
+const ContactLink = ({ contact, className, children, onClick }: LinkProps) => (
+  <a href={whatsappUrl(contact.message)} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
+    {children}
+  </a>
+);
 
 /** CTA principal da página: o texto é sempre o mesmo. */
 export const MainCta = ({ light, contact = contacts.diagnostico, label = "Pedir meu diagnóstico gratuito" }: { light?: boolean; contact?: Contact; label?: string }) => (
@@ -41,11 +26,10 @@ export const MainCta = ({ light, contact = contacts.diagnostico, label = "Pedir 
   </ContactLink>
 );
 
-/** Botão fixo no canto da tela. Só existe quando há número: ele promete WhatsApp, não formulário. */
-export const WhatsAppFab = () =>
-  WHATSAPP_NUMBER ? (
+/** Botão fixo no canto da tela. */
+export const WhatsAppFab = ({ contact = contacts.fixo }: { contact?: Contact }) => (
     <ContactLink
-      contact={contacts.fixo}
+      contact={contact}
       className="fixed bottom-4 right-4 z-40 inline-flex h-14 items-center gap-2.5 rounded-full bg-h-deep px-4 text-[14px] font-semibold text-white shadow-[0_14px_32px_-10px_rgba(11,19,36,0.6)] ring-1 ring-white/15 transition-colors hover:bg-h-deep2 md:bottom-6 md:right-6 md:px-5"
     >
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden>
@@ -53,6 +37,6 @@ export const WhatsAppFab = () =>
       </svg>
       <span className="sr-only md:not-sr-only">WhatsApp</span>
     </ContactLink>
-  ) : null;
+);
 
 export default ContactLink;

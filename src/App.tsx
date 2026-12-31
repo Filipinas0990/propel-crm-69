@@ -5,6 +5,7 @@ import HomePage from "./pages/HomePage.tsx";
 // Só a home vai no pacote inicial. As outras páginas (admin com gráficos, landings, Supabase…)
 // viram arquivos separados, baixados apenas quando alguém abre a rota.
 const Index = lazy(() => import("./pages/Index.tsx"));
+const ProductPage = lazy(() => import("./pages/ProductPage.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const Metrics = lazy(() => import("@/pages/metrics.tsx"));
 const Admin = lazy(() => import("@/pages/admin.tsx"));
@@ -22,6 +23,11 @@ const App = () => (
     <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<HomePage />} />
+        {/* key: cada produto monta a página do zero */}
+        <Route path="/crm" element={<ProductPage key="crm" slug="crm" />} />
+        <Route path="/financas" element={<ProductPage key="financas" slug="financas" />} />
+        <Route path="/financas-empresas" element={<ProductPage key="financas-empresas" slug="financas-empresas" />} />
+        <Route path="/conciliador" element={<ProductPage key="conciliador" slug="conciliador" />} />
         <Route path="/imobiliarias" element={<Index />} />
         <Route path="/gestao" element={<GestaoPage />} />
         <Route path="/ia" element={<IaPage />} />

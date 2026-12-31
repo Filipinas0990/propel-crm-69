@@ -3,7 +3,9 @@ import { Plus } from "lucide-react";
 import Reveal, { SplitText } from "./Reveal";
 import { faqs } from "./content";
 
-const HomeFaq = () => {
+type Props = { items?: { q: string; a: string }[]; intro?: string };
+
+const HomeFaq = ({ items = faqs, intro = "O que costumam nos perguntar antes da primeira conversa." }: Props) => {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
@@ -13,12 +15,12 @@ const HomeFaq = () => {
           <h2 className="font-editorial text-[clamp(2.1rem,4.4vw,3.4rem)] font-semibold leading-[1.05] text-h-ink">
             <SplitText text="Perguntas frequentes" />
           </h2>
-          <p className="mt-4 text-[16.5px] leading-relaxed text-h-soft">O que costumam nos perguntar antes da primeira conversa.</p>
+          <p className="mt-4 text-[16.5px] leading-relaxed text-h-soft">{intro}</p>
         </Reveal>
 
         <Reveal delay={100}>
           <ul className="h-stagger border-t border-h-line">
-            {faqs.map((f, i) => {
+            {items.map((f, i) => {
               const isOpen = open === i;
               return (
                 <li key={f.q} style={{ "--i": i } as React.CSSProperties} className="border-b border-h-line">

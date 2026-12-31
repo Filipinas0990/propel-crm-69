@@ -12,7 +12,7 @@ describe("HomePage", () => {
 
   it("todo link interno aponta para algo que existe na página", () => {
     const { container } = render(<HomePage />);
-    const hrefs = [...container.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute("href")!.slice(1));
+    const hrefs = [...container.querySelectorAll('a[href^="#"], a[href^="/#"]')].map((a) => a.getAttribute("href")!.replace(/^\/?#/, ""));
     expect(hrefs).toEqual(expect.arrayContaining(navLinks.map((l) => l.id)));
     hrefs.forEach((id) => expect(container.querySelector(`[id="${id}"]`), id).not.toBeNull());
   });
@@ -24,8 +24,8 @@ describe("HomePage", () => {
   });
 
   it("monta o link do WhatsApp com a mensagem da origem", () => {
-    const url = new URL(whatsappUrl(contacts.volta.message, "5500000000000")!);
-    expect(url.pathname).toBe("/5500000000000");
+    const url = new URL(whatsappUrl(contacts.volta.message));
+    expect(url.pathname).toBe("/5564993307382");
     expect(url.searchParams.get("text")).toBe(contacts.volta.message);
   });
 });
