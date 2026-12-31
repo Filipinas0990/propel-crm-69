@@ -1,5 +1,4 @@
-import { useCallback, useRef, useState } from "react";
-import { sceneProgress, useOnScrollFrame, useReducedMotion } from "./useScrollScene";
+import { useState } from "react";
 
 type Msg = { from: "cliente" | "robo" | "time"; text: string };
 
@@ -33,32 +32,17 @@ const stages = [
 const who = { robo: "Robô", time: "Paulo" };
 
 /**
- * A mesma conversa em quatro momentos. A tela fica parada e a rolagem avança o relógio;
- * clicar num horário leva direto a ele.
+ * A mesma conversa em quatro momentos. O relógio só anda quando a pessoa clica num horário.
  */
 const CrmDemo = () => {
   const [at, setAt] = useState(0);
-  const section = useRef<HTMLElement>(null);
-  const still = useReducedMotion();
   const m = moments[at];
 
-  const follow = useCallback((el: HTMLElement) => setAt(Math.min(moments.length - 1, Math.floor(sceneProgress(el) * moments.length))), []);
-  useOnScrollFrame(section, follow, !still);
-
-  const goTo = (i: number) => {
-    setAt(i);
-    const el = section.current;
-    if (still || !el) return;
-    const room = el.offsetHeight - window.innerHeight;
-    if (room > 0) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + room * ((i + 0.5) / moments.length), behavior: "instant" });
-  };
-
   return (
-    <section ref={section} className={`relative ${still ? "py-16" : "h-[220svh]"}`}>
-      <div className={still ? "" : "sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-[72px]"}>
+    <section className="py-16 md:py-20">
         <div className="mx-auto w-full max-w-6xl px-4 md:px-6">
           <h2 className="mb-4 font-editorial text-[clamp(1.7rem,3.4vw,2.7rem)] font-semibold leading-[1.05] text-h-ink md:mb-5">
-            Uma mensagem às 21:03. Veja o que acontece.
+            Uma mensagem às 21:03. Clique e veja o que acontece.
           </h2>
     <figure>
       <div className="overflow-hidden rounded-[20px] bg-h-deep p-2 md:p-3">
@@ -68,7 +52,7 @@ const CrmDemo = () => {
               key={x.when}
               type="button"
               aria-pressed={i === at}
-              onClick={() => goTo(i)}
+              onClick={() => setAt(i)}
               className={`rounded-xl px-2 py-2.5 text-left md:px-4 md:py-3 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
                 i === at ? "bg-white text-h-ink" : "text-white/80 hover:bg-white/10"
               }`}
@@ -102,14 +86,14 @@ const CrmDemo = () => {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-h-line bg-white px-4 py-3 text-[13px]">
               <span className="font-semibold text-h-ink">Marina Alves</span>
               <span className="text-h-soft">{m.status}</span>
-              {m.tag && <span className="rounded bg-[#fdf0dc] px-2 py-0.5 font-medium text-[#8a4b0a]">{m.tag}</span>}
+              {m.tag && <span className="rounded bg-h-ink/[0.06] px-2 py-0.5 font-medium text-h-ink">{m.tag}</span>}
             </div>
             <div className="flex min-h-0 flex-1 flex-col justify-end gap-2 overflow-hidden p-4">
               {talk.slice(0, m.upTo).map((t) => (
                 <p
                   key={t.text}
                   className={`h-rise w-fit max-w-[85%] shrink-0 rounded-xl px-3 py-2 text-[13.5px] leading-snug text-h-ink ${
-                    t.from === "cliente" ? "bg-white" : t.from === "robo" ? "ml-auto bg-h-blue/[0.12]" : "ml-auto bg-h-ok/20"
+                    t.from === "cliente" ? "bg-white" : t.from === "robo" ? "ml-auto bg-h-blue/[0.12]" : "ml-auto bg-h-ink/[0.08]"
                   }`}
                 >
                   {t.from !== "cliente" && <span className="block text-[12px] font-semibold text-h-soft">{who[t.from]}</span>}
@@ -117,8 +101,8 @@ const CrmDemo = () => {
                 </p>
               ))}
               {m.scheduled && (
-                <p className="h-rise ml-auto w-fit max-w-[85%] shrink-0 rounded-xl border border-dashed border-h-ok px-3 py-2 text-[13.5px] leading-snug text-h-ink">
-                  <span className="block text-[12px] font-semibold text-h-ok">Agendada para quinta, 10:00</span>
+                <p className="h-rise ml-auto w-fit max-w-[85%] shrink-0 rounded-xl border border-dashed border-h-blue px-3 py-2 text-[13.5px] leading-snug text-h-ink">
+                  <span className="block text-[12px] font-semibold text-h-blue">Agendada para quinta, 10:00</span>
                   {m.scheduled}
                 </p>
               )}
@@ -144,7 +128,6 @@ const CrmDemo = () => {
       <figcaption className="mt-3 text-[13px] text-h-soft">Ilustração do sistema, com dados de exemplo.</figcaption>
     </figure>
         </div>
-      </div>
     </section>
   );
 };

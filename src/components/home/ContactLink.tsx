@@ -18,7 +18,7 @@ export const MainCta = ({ light, contact = contacts.diagnostico, label = "Pedir 
     className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-semibold transition-[background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 ${
       light
         ? "bg-white text-h-ink hover:bg-h-paper hover:shadow-[0_0_0_8px_rgba(156,188,243,0.15)]"
-        : "h-shine h-shine-auto bg-h-blue text-white shadow-[0_12px_28px_-10px_rgba(20,82,176,0.7)] hover:bg-h-bluehover"
+        : "h-shine bg-h-blue text-white shadow-[0_12px_28px_-10px_rgba(20,82,176,0.7)] hover:bg-h-bluehover"
     }`}
   >
     {label}

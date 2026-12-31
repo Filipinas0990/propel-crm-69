@@ -52,8 +52,7 @@ const ProductPage = ({ slug }: { slug: ProductSlug }) => {
               <p className="flex flex-wrap items-center gap-3 text-[15px] font-semibold text-h-ink">
                 {p.name}
                 {p.live && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-h-ok/10 px-2.5 py-1 text-[12px] font-medium text-h-ok">
-                    <span aria-hidden className="h-live h-1.5 w-1.5 rounded-full bg-current" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-h-blue/10 px-2.5 py-1 text-[12px] font-medium text-h-blue">
                     Em produção
                   </span>
                 )}
@@ -86,7 +85,7 @@ const ProductPage = ({ slug }: { slug: ProductSlug }) => {
               <ul className="mt-10 grid gap-4 md:grid-cols-3">
                 {p.pain.items.map((t) => (
                   <li key={t} className="flex gap-3 rounded-2xl bg-white/[0.06] p-5 text-[16px] leading-relaxed text-white/85">
-                    <X aria-hidden className="mt-1 h-4 w-4 shrink-0 text-[#f3a868]" strokeWidth={2.8} />
+                    <X aria-hidden className="mt-1 h-4 w-4 shrink-0 text-white/50" strokeWidth={2.8} />
                     {t}
                   </li>
                 ))}
@@ -102,7 +101,7 @@ const ProductPage = ({ slug }: { slug: ProductSlug }) => {
               {p.features.map((f, i) => (
                 <Reveal as="li" key={f.title} delay={(i % 3) * 80}>
                   <div className="h-full rounded-[22px] border border-h-line bg-white p-6 md:p-7">
-                    <Check aria-hidden className="h-5 w-5 text-h-ok" strokeWidth={2.6} />
+                    <Check aria-hidden className="h-5 w-5 text-h-blue" strokeWidth={2.6} />
                     <h3 className="mt-4 font-editorial text-[21px] font-semibold leading-tight text-h-ink">{f.title}</h3>
                     <p className="mt-2.5 text-[15px] leading-relaxed text-h-soft">{f.desc}</p>
                   </div>

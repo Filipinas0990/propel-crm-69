@@ -7,7 +7,7 @@ type Props = { label?: string; title: string; dark?: boolean; className?: string
 const SectionHeading = ({ label, title, dark, className = "max-w-3xl", children }: Props) => (
   <Reveal className={className}>
     {label && (
-      <p className={`mb-4 flex items-center gap-2 font-term text-[12px] tracking-[0.18em] ${dark ? "text-h-okdark" : "text-h-blue"}`}>
+      <p className={`mb-4 flex items-center gap-2 font-term text-[12px] tracking-[0.18em] ${dark ? "text-h-sky" : "text-h-blue"}`}>
         <span aria-hidden className="h-px w-6 bg-current" />
         {label}
       </p>

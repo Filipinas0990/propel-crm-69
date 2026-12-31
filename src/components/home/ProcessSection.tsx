@@ -17,23 +17,17 @@ const ProcessSection = () => {
           <div ref={ref} className={`relative mt-14 ${inView ? "is-in" : ""}`}>
             {/* Linha que liga os passos e se desenha ao aparecer: vertical no mobile, horizontal a partir de md */}
             <div aria-hidden className="absolute bottom-8 left-[15px] top-4 w-px md:hidden">
-              <span className="h-grow-y absolute inset-0 bg-h-okdark/40" />
-              {inView && (
-                <span className="h-scan-y absolute -left-[3px] h-10 w-[7px] -translate-y-1/2 rounded-full bg-gradient-to-b from-transparent via-h-okdark to-transparent blur-[1px]" />
-              )}
+              <span className="h-grow-y absolute inset-0 bg-white/20" />
             </div>
             <div aria-hidden className="absolute left-4 right-4 top-[15px] hidden h-px md:block">
-              <span className="h-grow-x absolute inset-0 bg-h-okdark/40" />
-              {inView && (
-                <span className="h-scan-x absolute -top-[3px] h-[7px] w-16 -translate-x-1/2 rounded-full bg-gradient-to-r from-transparent via-h-okdark to-transparent blur-[1px]" />
-              )}
+              <span className="h-grow-x absolute inset-0 bg-white/20" />
             </div>
 
             <ol className="relative grid gap-10 md:grid-cols-3 md:gap-10">
               {steps.map((s, i) => (
                 <li key={s.title} className="relative pl-12 md:pl-0">
                   <span
-                    className={`absolute left-0 top-0 grid h-8 w-8 place-items-center rounded-full border border-h-okdark/50 bg-h-deep font-term text-[12px] text-h-okdark md:relative ${
+                    className={`absolute left-0 top-0 grid h-8 w-8 place-items-center rounded-full border border-white/30 bg-h-deep font-term text-[12px] text-h-sky md:relative ${
                       inView ? "h-pop" : "opacity-0"
                     }`}
                     style={{ animationDelay: `${300 + i * 320}ms` }}
@@ -44,7 +38,7 @@ const ProcessSection = () => {
                     <h3 className="text-[18px] font-semibold leading-snug md:mt-6">{s.title}</h3>
                     <p className="mt-2 text-[14.5px] leading-relaxed text-white/65">{s.desc}</p>
                     <p className="mt-4 rounded-xl bg-white/[0.06] px-4 py-3 text-[14px] leading-relaxed text-white/80">
-                      <strong className="font-semibold text-h-okdark">Você recebe:</strong> {s.get}
+                      <strong className="font-semibold text-h-sky">Você recebe:</strong> {s.get}
                     </p>
                   </div>
                 </li>

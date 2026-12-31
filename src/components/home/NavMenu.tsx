@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import type { NavItem } from "./content";
 
 const itemCls = (on: boolean) =>
-  `relative flex items-center gap-1.5 rounded-full px-6 py-2.5 text-[15px] font-semibold transition-colors duration-300 xl:px-7 ${
+  `relative flex items-center gap-1.5 rounded-full px-4 py-2.5 text-[15px] font-semibold transition-colors duration-300 lg:px-7 ${
     on ? "text-white" : "text-h-soft hover:text-h-ink"
   }`;
 

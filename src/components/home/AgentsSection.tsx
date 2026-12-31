@@ -36,8 +36,8 @@ const AgentsSection = () => (
                 <Fact label="Ligado em">{connected}</Fact>
                 <Fact label="Pede aprovação para">{approval}</Fact>
               </dl>
-              <p className="mb-6 mt-5 rounded-xl bg-h-ok/[0.08] px-3.5 py-3 text-[14px] leading-snug text-h-ink">
-                <strong className="font-semibold text-h-ok">Resultado:</strong> {result}
+              <p className="mb-6 mt-5 rounded-xl bg-h-blue/[0.06] px-3.5 py-3 text-[14px] leading-snug text-h-ink">
+                <strong className="font-semibold text-h-blue">Resultado:</strong> {result}
               </p>
               <ContactLink
                 contact={agentContact(name)}

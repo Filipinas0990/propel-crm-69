@@ -32,17 +32,21 @@ export const WhySection = () => (
         Nome e resultado de cliente, a gente só publica com autorização. Nada de número inventado.
       </p>
 
-      {/* Fundador. Falta a foto real (a mesma do Instagram), ao lado do texto. */}
-      <Reveal className="mt-6 rounded-[24px] bg-white p-7 ring-1 ring-h-line md:p-12">
-        <div className="mx-auto max-w-3xl space-y-4 text-[16.5px] leading-relaxed text-h-soft">
-          <p className="font-editorial text-[clamp(1.5rem,2.6vw,2rem)] font-semibold leading-tight text-h-ink">
+      {/* Fundador. A foto entra na coluna da esquerda, acima do nome, quando houver o arquivo. */}
+      <Reveal className="mt-6 grid gap-8 rounded-[24px] bg-white p-7 ring-1 ring-h-line md:grid-cols-[0.8fr_1.2fr] md:gap-12 md:p-12">
+        <div className="flex flex-col justify-between gap-8">
+          <p className="font-editorial text-[clamp(1.9rem,3.4vw,2.75rem)] font-semibold leading-[1.08] text-h-ink">
             Eu sou o Filipe Oliveira, fundador da Kelmor.
           </p>
+          <p className="hidden border-l-2 border-h-blue pl-4 text-[16.5px] font-semibold leading-snug text-h-ink md:block">
+            É comigo que você fala, do diagnóstico à entrega.
+          </p>
+        </div>
+        <div className="space-y-4 text-[16.5px] leading-relaxed text-h-soft">
           <p>
             Eu construo software e automação para empresas pararem de perder tempo — e cliente — com trabalho repetitivo. Os
-            produtos da Kelmor são meus: eu criei, eu opero e eu mantenho. Quando a sua empresa contrata a
-            Kelmor, é comigo que você fala do diagnóstico à entrega — sem telefone sem fio e sem ser jogado de setor em
-            setor.
+            produtos da Kelmor são meus: eu criei, eu opero e eu mantenho. Quando a sua empresa contrata a Kelmor, é comigo
+            que você fala do diagnóstico à entrega — sem telefone sem fio e sem ser jogado de setor em setor.
           </p>
           <p>
             A Kelmor atende de Goiás para todo o Brasil, pelo WhatsApp e por chamada. Se fizer sentido para a sua empresa, o
@@ -64,7 +68,7 @@ export const ForWhoSection = () => (
           <ul className="h-stagger mt-5 space-y-4">
             {fitChecks.map(({ text, step, offer }, i) => (
               <li key={text} style={{ "--i": i } as React.CSSProperties} className="flex gap-3 text-[15px] leading-relaxed text-h-soft">
-                <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-h-ok/10 text-h-ok">
+                <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-h-blue/10 text-h-blue">
                   <Check className="h-3 w-3" strokeWidth={3} />
                 </span>
                 <span>
@@ -99,7 +103,7 @@ export const ForWhoSection = () => (
         <ul className="mt-5 grid gap-5 md:grid-cols-3 md:gap-8">
           {notForYou.map((t) => (
             <li key={t} className="flex gap-3 text-[14.5px] leading-relaxed text-h-soft">
-              <X aria-hidden className="mt-1 h-4 w-4 shrink-0 text-h-warn" strokeWidth={2.6} />
+              <X aria-hidden className="mt-1 h-4 w-4 shrink-0 text-h-muted" strokeWidth={2.6} />
               {t}
             </li>
           ))}

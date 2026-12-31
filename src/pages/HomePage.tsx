@@ -11,28 +11,12 @@ import { ProofStrip } from "@/components/home/ProofSection";
 import DiagnosticoSection from "@/components/home/DiagnosticoSection";
 import { FinalCta, HomeFooter } from "@/components/home/HomeFooter";
 import { WhatsAppFab } from "@/components/home/ContactLink";
-import { getIntro } from "@/components/home/hooks";
 
 /**
  * Home institucional da Kelmor (software, automações e IA).
  * A antiga landing de CRM para imobiliárias agora vive em /imobiliarias.
  */
 const HomePage = () => {
-  // A abertura (index.html) cobre a tela enquanto o site monta por baixo, já com navbar e hero pausados.
-  // Quando o site foi pintado, avisamos que a cortina pode subir assim que o tempo dela acabar.
-  useEffect(() => {
-    const intro = getIntro();
-    if (!intro || intro.leaving) return;
-    let raf2 = 0;
-    const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => intro.appReady());
-    });
-    return () => {
-      cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
-    };
-  }, []);
-
   useEffect(() => {
     document.title = "Kelmor — Automação, agentes de IA e software sob medida para PMEs | Goiás e todo o Brasil";
   }, []);

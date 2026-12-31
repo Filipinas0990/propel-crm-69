@@ -14,7 +14,7 @@ const output: { text: string; tone: "ok" | "hint" }[] = [
   { text: "✓ plano de automação enviado no WhatsApp", tone: "ok" },
 ];
 
-const toneClass = { ok: "text-white/80", hint: "text-[#f3a868]" } as const;
+const toneClass = { ok: "text-white/80", hint: "text-h-sky" } as const;
 
 const diagSteps = [
   { title: "Você conta onde trava", desc: "Pelo WhatsApp ou numa chamada rápida: qual tarefa mais consome seu time hoje, do jeito que ela acontece." },
@@ -22,11 +22,10 @@ const diagSteps = [
   { title: "Você recebe o documento", desc: "Os 3 processos de maior retorno, o custo do jeito atual e o preço fechado para começar — em até 2 dias úteis." },
 ];
 
-/** Digita o comando, imprime a saída linha a linha e recomeça depois de uma pausa. */
+/** Digita o comando, imprime a saída linha a linha, uma vez, e para. */
 function useTerminal(active: boolean) {
   const [typed, setTyped] = useState(0);
   const [shown, setShown] = useState(0);
-  const [cycle, setCycle] = useState(0);
 
   useEffect(() => {
     if (!active) return;
@@ -52,7 +51,6 @@ function useTerminal(active: boolean) {
     const showLine = (n: number) => {
       setShown(n);
       if (n < output.length) later(() => showLine(n + 1), 430);
-      else later(() => setCycle((c) => c + 1), 6500);
     };
     later(typeNext, 500);
 
@@ -60,7 +58,7 @@ function useTerminal(active: boolean) {
       cancelled = true;
       timers.forEach(clearTimeout);
     };
-  }, [active, cycle]);
+  }, [active]);
 
   return { typed, shown, typing: typed < CMD.length, finished: shown >= output.length };
 }
@@ -98,7 +96,7 @@ const DiagnosticoSection = () => {
             </SectionHeading>
 
             <Reveal delay={120}>
-              <div ref={ref} className="overflow-hidden rounded-2xl border border-h-okdark/25 bg-black/30 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
+              <div ref={ref} className="overflow-hidden rounded-2xl border border-white/10 bg-black/30 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
                 <div className="flex items-center gap-1.5 border-b border-white/[0.06] px-4 py-2.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
                   <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
@@ -108,7 +106,7 @@ const DiagnosticoSection = () => {
                 <div className="min-h-[222px] p-5 font-term text-[12px] leading-[1.9] sm:text-[12.5px]" aria-label="Exemplo de diagnóstico">
                   <p className="break-words text-white">
                     {CMD.slice(0, typed)}
-                    {typing && <span aria-hidden className="term-caret ml-0.5 text-h-okdark" />}
+                    {typing && <span aria-hidden className="term-caret ml-0.5 text-h-sky" />}
                   </p>
                   {output.slice(0, shown).map((l) => (
                     <p key={l.text} className={`h-rise break-words ${toneClass[l.tone]}`} style={{ animationDuration: "0.35s" }}>
@@ -117,7 +115,7 @@ const DiagnosticoSection = () => {
                   ))}
                   {finished && (
                     <p className="h-rise text-white">
-                      $ <span aria-hidden className="term-caret text-h-okdark" />
+                      $ <span aria-hidden className="term-caret text-h-sky" />
                     </p>
                   )}
                 </div>
@@ -131,7 +129,7 @@ const DiagnosticoSection = () => {
               <Reveal as="li" key={s.title} delay={i * 110}>
                 {/* hover num div interno: o .reveal controla o transform do <li> */}
                 <div className="h-full rounded-2xl bg-white/[0.05] p-5 ring-1 ring-white/[0.06] transition-[background-color,transform] duration-300 hover:-translate-y-1 hover:bg-white/[0.08]">
-                  <span className="font-term text-[11px] text-h-okdark">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-term text-[11px] text-h-sky">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="mt-2 text-[15.5px] font-semibold">{s.title}</h3>
                   <p className="mt-1 text-[13.5px] leading-relaxed text-white/60">{s.desc}</p>
                 </div>

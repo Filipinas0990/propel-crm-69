@@ -12,7 +12,7 @@ export const ProofStrip = () => (
   <section aria-label="Produtos em produção" className="pb-16 md:pb-20">
     <Reveal className="mx-auto max-w-6xl px-4 text-center md:px-6">
       <p className="flex items-center justify-center gap-2.5 text-[15px] font-semibold text-h-ink">
-        <span aria-hidden className="h-live inline-block h-2 w-2 shrink-0 rounded-full bg-h-ok text-h-ok" />
+        <span aria-hidden className="inline-block h-2 w-2 shrink-0 rounded-full bg-h-blue" />
         Produto próprio em produção, operado pela Kelmor todos os dias
       </p>
       <ul className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">

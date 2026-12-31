@@ -4,7 +4,6 @@ import KelmorLogo from "@/components/KelmorLogo";
 import ContactLink from "./ContactLink";
 import { contacts } from "./contact";
 import { navItems } from "./content";
-import { useIntroReleased } from "./hooks";
 import NavMenu from "./NavMenu";
 
 const toHome = (href: string) => (href.startsWith("#") ? `/${href}` : href);
@@ -15,8 +14,6 @@ const HomeNavbar = ({ page }: { page?: string }) => {
   const [active, setActive] = useState<string>("inicio");
   const [mobileOpen, setMobileOpen] = useState(false);
   const progressRef = useRef<HTMLSpanElement>(null);
-  // com a abertura na tela, as animações de entrada esperam a cortina subir (classe ki-hold, src/index.css)
-  const released = useIntroReleased();
 
   useEffect(() => {
     let raf = 0;
@@ -62,7 +59,7 @@ const HomeNavbar = ({ page }: { page?: string }) => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${released ? "" : "ki-hold"}`}
+      className="fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300"
       style={{
         background: solid ? "rgba(245,244,239,0.9)" : "transparent",
         borderColor: scrolled ? "rgba(11,19,36,0.08)" : "transparent",
@@ -79,7 +76,7 @@ const HomeNavbar = ({ page }: { page?: string }) => {
         }`}
         style={{ transform: "scaleX(0)" }}
       />
-      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 md:px-6">
+      <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-2 px-4 sm:gap-4 md:px-6">
         <span className="h-rise">
           <KelmorLogo variant="dark" size={20} />
         </span>
@@ -87,7 +84,7 @@ const HomeNavbar = ({ page }: { page?: string }) => {
         {/* Desktop */}
         <nav
           aria-label="Principal"
-          className="h-rise relative hidden items-center rounded-full border border-h-line bg-white/70 p-1 shadow-[0_1px_2px_rgba(11,19,36,0.04)] lg:flex"
+          className="h-rise relative hidden items-center rounded-full border border-h-line bg-white/70 p-1 shadow-[0_1px_2px_rgba(11,19,36,0.04)] md:flex"
           style={{ animationDelay: "120ms" }}
         >
           {items.map((item) => (
@@ -109,7 +106,7 @@ const HomeNavbar = ({ page }: { page?: string }) => {
             aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-h-line bg-white/70 text-h-ink lg:hidden"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-h-line bg-white/70 text-h-ink md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -118,14 +115,14 @@ const HomeNavbar = ({ page }: { page?: string }) => {
 
       {/* Mobile */}
       {mobileOpen && (
-        <div className="h-[calc(100dvh-72px)] overflow-y-auto border-t border-h-line px-4 pb-8 pt-2 lg:hidden">
+        <div className="h-[calc(100dvh-72px)] overflow-y-auto border-t border-h-line px-4 pb-8 pt-2 md:hidden">
           <nav aria-label="Principal (mobile)" className="flex flex-col">
             {items.map((item, i) => (
               <div key={item.label} className="h-rise border-b border-h-line py-4" style={{ animationDelay: `${i * 60}ms` }}>
                 {item.links ? (
                   <>
                     <p className="font-editorial text-[22px] font-medium text-h-ink">{item.label}</p>
-                    <ul className="mt-2">
+                    <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">
                       {item.links.map((l) => (
                         <li key={l.href}>
                           <a href={l.href} onClick={closeMenu} className="block py-2.5 text-[16px] text-h-ink">

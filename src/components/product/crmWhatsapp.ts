@@ -20,13 +20,13 @@ export const crmContacts = {
 };
 
 export const meta = {
-  title: "CRM de WhatsApp para PMEs — time atendendo junto, pipeline e triagem automática | Kelmor",
+  title: "CRM de WhatsApp para empresas — time atendendo junto, pipeline e triagem automática | Kelmor",
   description:
     "O WhatsApp da empresa fora do celular de uma pessoa só: time inteiro no mesmo número, histórico do cliente, pipeline de vendas e robô que tria. Implantação feita por quem constrói, preço por escrito antes de começar e sem fidelidade forçada.",
 };
 
 export const hero = {
-  title: "PARA PMES QUE VENDEM E ATENDEM PELO WHATSAPP",
+  title: "PARA EMPRESAS QUE VENDEM E ATENDEM PELO WHATSAPP",
   body: "Com o CRM de WhatsApp da Kelmor, seu time inteiro atende no mesmo número, com o histórico de cada cliente à mão e cada conversa virando oportunidade no pipeline. O robô recebe e tria, inclusive fora do horário, e quem fecha é gente.",
   note: "Conversa de 30–45 min, sem custo e sem compromisso. A gente mostra o sistema rodando com o seu processo, não uma apresentação genérica.",
 };

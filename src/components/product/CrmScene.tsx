@@ -94,7 +94,7 @@ const phases: ReactNode[] = [
       </h3>
       <p className="mt-3 max-w-md text-[15px] leading-relaxed text-h-soft md:mt-5 md:text-[17px]">{s.desc}</p>
       <p className="mt-3 max-w-md text-[15px] leading-snug text-h-ink md:mt-5 md:text-[16px]">
-        <strong className="font-semibold text-h-ok">Você recebe:</strong> {s.get}
+        <strong className="font-semibold text-h-blue">Você recebe:</strong> {s.get}
       </p>
       {i === steps.length - 1 && (
         <div className="mt-4 md:mt-7">
@@ -113,12 +113,12 @@ const Card = ({ t, phase }: { t: Talk; phase: number }) => {
     <div className="flex h-[46px] items-center gap-2 rounded-xl bg-white px-2.5 shadow-[0_10px_24px_-14px_rgba(11,26,51,0.5)] ring-1 ring-black/[0.06] min-[900px]:h-[58px] min-[900px]:px-3.5">
       <div className="min-w-0 flex-1">
         <p className="truncate text-[12.5px] font-semibold leading-tight text-h-ink min-[900px]:text-[14px]">{t.name}</p>
-        <p className={`truncate text-[12px] leading-tight min-[900px]:mt-0.5 min-[900px]:text-[13px] ${phase === 0 && t.lost ? "font-medium text-[#a8420c]" : "text-h-soft"}`}>
+        <p className={`truncate text-[12px] leading-tight min-[900px]:mt-0.5 min-[900px]:text-[13px] ${phase === 0 && t.lost ? "font-medium text-h-ink" : "text-h-soft"}`}>
           {phase === 0 && t.lost ? extra : t.text}
         </p>
       </div>
       {phase >= 2 && (
-        <span className={`h-pop shrink-0 rounded-md px-1.5 py-0.5 text-[12px] font-medium ${phase === 2 ? "" : "hidden min-[1100px]:block"} ${phase !== 3 ? "bg-h-ok/15 text-[#146b43]" : t.tag === "Vendas" ? "bg-h-blue/10 text-h-blue" : "bg-[#fdf0dc] text-[#8a4b0a]"}`}>
+        <span className={`h-pop shrink-0 rounded-md px-1.5 py-0.5 text-[12px] font-medium ${phase === 2 ? "" : "hidden min-[1100px]:block"} ${phase !== 3 ? "bg-h-ink/[0.06] text-h-ink" : t.tag === "Vendas" ? "bg-h-blue/10 text-h-blue" : "bg-h-ink/[0.06] text-h-ink"}`}>
           {extra}
         </span>
       )}
@@ -155,7 +155,7 @@ export const CrmHero = () => (
                       <div key={t.name} className="rounded-lg bg-white px-2.5 py-2">
                         <p className="text-[12.5px] font-semibold leading-tight text-h-ink lg:text-[14px]">{t.name}</p>
                         <p className="text-[12px] leading-snug text-h-soft lg:text-[13px]">{t.text}</p>
-                        <p className="mt-1.5 text-[12px] font-medium text-[#146b43]">{t.owner}</p>
+                        <p className="mt-1.5 text-[12px] font-medium text-h-blue">{t.owner}</p>
                       </div>
                     ))}
                 </div>
@@ -168,7 +168,7 @@ export const CrmHero = () => (
       <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2 md:col-span-2 lg:grid-cols-4">
         {seals.map((x) => (
           <li key={x} className="flex gap-2.5 text-[14.5px] leading-snug text-h-ink">
-            <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-h-ok" strokeWidth={2.6} />
+            <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-h-blue" strokeWidth={2.6} />
             {x}
           </li>
         ))}

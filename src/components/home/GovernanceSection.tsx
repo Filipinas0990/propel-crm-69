@@ -21,7 +21,7 @@ const GovernanceSection = () => (
             <ul className="mt-9 grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {guarantees.map((g) => (
                 <li key={g.title} className="flex gap-3">
-                  <Check aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-h-okdark" strokeWidth={2.4} />
+                  <Check aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-h-sky" strokeWidth={2.4} />
                   <p className="text-[14.5px] leading-relaxed text-white/70">
                     <strong className="font-semibold text-white">{g.title}:</strong> {g.desc}
                   </p>
@@ -44,7 +44,7 @@ const GovernanceSection = () => (
               Cliente pediu 8% de desconto no pedido #2041, fora da tabela. Posso aprovar?
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              <span className={`${actionCls} bg-h-ok text-white`}>Aprovar</span>
+              <span className={`${actionCls} bg-h-blue text-white`}>Aprovar</span>
               <span className={`${actionCls} bg-h-ink/[0.06]`}>Recusar</span>
               <span className={`${actionCls} bg-h-ink/[0.06]`}>Assumir a conversa</span>
             </div>

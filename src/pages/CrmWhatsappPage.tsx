@@ -85,8 +85,8 @@ const Features = () => (
           </div>
           <div className="grid gap-8 sm:grid-cols-2">
             {[
-              { t: "O robô faz sozinho", items: robotDoes, dot: "bg-h-okdark" },
-              { t: "Fica com o seu time", items: peopleDo, dot: "bg-[#f3a868]" },
+              { t: "O robô faz sozinho", items: robotDoes, dot: "bg-h-sky" },
+              { t: "Fica com o seu time", items: peopleDo, dot: "bg-white/50" },
             ].map((c) => (
               <div key={c.t} className="border-t-2 border-white/25 pt-5">
                 <h3 className="text-[16px] font-semibold">{c.t}</h3>
@@ -120,7 +120,7 @@ const PlanCard = ({ p }: { p: Plan }) => (
     <ul className="mb-7 mt-5 space-y-2.5 border-t border-h-line pt-5">
       {p.bullets.map((b) => (
         <li key={b} className="flex gap-2.5 text-[14.5px] leading-snug text-h-soft">
-          <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-h-ok" strokeWidth={2.6} />
+          <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-h-blue" strokeWidth={2.6} />
           {b}
         </li>
       ))}
@@ -203,7 +203,7 @@ const Comparison = () => (
                     c.key === "kelmor" ? `bg-h-blue/[0.07] font-medium text-h-ink ${i === comparison.length - 1 ? "rounded-b-2xl" : ""}` : "text-h-soft"
                   }`}
                 >
-                  {c.key === "kelmor" && <Check aria-hidden className="mr-2 inline h-4 w-4 align-[-3px] text-h-ok" strokeWidth={2.6} />}
+                  {c.key === "kelmor" && <Check aria-hidden className="mr-2 inline h-4 w-4 align-[-3px] text-h-blue" strokeWidth={2.6} />}
                   {r[c.key]}
                 </td>
               ))}
@@ -253,8 +253,8 @@ const Fit = () => (
       </div>
       <div className="mt-14 grid gap-5 md:grid-cols-2">
         {[
-          { t: "É para você se…", items: fits, icon: Check, color: "text-h-ok" },
-          { t: "Não é para você se…", items: notFits, icon: X, color: "text-h-warn" },
+          { t: "É para você se…", items: fits, icon: Check, color: "text-h-blue" },
+          { t: "Não é para você se…", items: notFits, icon: X, color: "text-h-muted" },
         ].map(({ t, items, icon: Icon, color }) => (
           <div key={t} className="rounded-[22px] bg-white p-6 ring-1 ring-h-line md:p-8">
             <h3 className="font-editorial text-[22px] font-semibold text-h-ink">{t}</h3>

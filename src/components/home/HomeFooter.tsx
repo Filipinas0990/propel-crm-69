@@ -29,35 +29,40 @@ export const FinalCta = () => (
   </section>
 );
 
-const linkCls = "text-[14px] text-white/70 transition-colors hover:text-white";
+const linkCls = "text-[15px] text-white/75 transition-colors hover:text-white";
 
 export const HomeFooter = () => (
-  <footer className="bg-h-deep pb-10 pt-16 text-white">
-    <div className="mx-auto max-w-6xl px-4 md:px-6">
-      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div>
-          <KelmorLogo variant="light" size={20} />
-          <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-white/70">
-            Automação, agentes de IA e software sob medida para PMEs
-          </p>
-          <p className="mt-3 max-w-xs text-[13.5px] leading-relaxed text-white/55">
-            Goiás e todo o Brasil · atendimento pelo WhatsApp e por chamada
-          </p>
-          <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+  <footer className="bg-h-deep pb-8 pt-14 text-white">
+    <div className="mx-auto max-w-[1320px] px-4 md:px-6">
+      <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.6fr_1.2fr_0.8fr] lg:grid-cols-[1.5fr_1.6fr_1.1fr_0.7fr] lg:gap-14">
+        <div className="sm:col-span-2 md:col-span-3 md:flex md:items-end md:justify-between md:gap-10 lg:col-span-1 lg:block">
+          <div>
+            <KelmorLogo variant="light" size={24} />
+            <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-white/80">
+              Automação, agentes de IA e software sob medida para PMEs
+            </p>
+            <p className="mt-2 max-w-sm text-[14px] leading-relaxed text-white/60">
+              Goiás e todo o Brasil · atendimento pelo WhatsApp e por chamada
+            </p>
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-0 lg:mt-6">
+            <ContactLink
+              contact={contacts.fixo}
+              className="inline-flex min-h-[44px] items-center rounded-full bg-white px-5 text-[14px] font-semibold text-h-ink transition-colors hover:bg-h-paper"
+            >
+              Chamar no WhatsApp
+            </ContactLink>
             <a href="https://www.instagram.com/kelmordigital" target="_blank" rel="noopener noreferrer" className={linkCls}>
-              Instagram: @kelmordigital
+              @kelmordigital
             </a>
-            <a href="https://kelmor.online" className={linkCls}>
-              kelmor.online
-            </a>
-          </p>
+          </div>
         </div>
 
         <div>
-          <p className="mb-4 font-term text-[11px] text-white/40">ofertas</p>
-          <ul className="space-y-2.5">
+          <p className="mb-4 font-term text-[12px] text-white/60">ofertas</p>
+          <ul className="gap-x-8 md:columns-2">
             {offers.map((o) => (
-              <li key={o.id}>
+              <li key={o.id} className="mb-2.5 break-inside-avoid">
                 <a href={`/#oferta-${o.id}`} className={linkCls}>
                   {o.title}
                 </a>
@@ -67,7 +72,7 @@ export const HomeFooter = () => (
         </div>
 
         <div>
-          <p className="mb-4 font-term text-[11px] text-white/40">produtos</p>
+          <p className="mb-4 font-term text-[12px] text-white/60">produtos</p>
           <ul className="space-y-2.5">
             {products.map((p) => (
               <li key={p.href}>
@@ -80,7 +85,7 @@ export const HomeFooter = () => (
         </div>
 
         <div>
-          <p className="mb-4 font-term text-[11px] text-white/40">empresa</p>
+          <p className="mb-4 font-term text-[12px] text-white/60">empresa</p>
           <ul className="space-y-2.5">
             <li>
               <a href="/#agentes" className={linkCls}>Agentes</a>
@@ -91,16 +96,11 @@ export const HomeFooter = () => (
             <li>
               <a href="/privacidade" className={linkCls}>Privacidade</a>
             </li>
-            <li>
-              <ContactLink contact={contacts.fixo} className={linkCls}>
-                Contato
-              </ContactLink>
-            </li>
           </ul>
         </div>
       </div>
 
-      <div className="mt-14 flex flex-col gap-2 border-t border-white/10 pt-6 text-[12.5px] text-white/40 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-[13px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} Kelmor. Todos os direitos reservados.</p>
         <p>Feito no Brasil</p>
       </div>

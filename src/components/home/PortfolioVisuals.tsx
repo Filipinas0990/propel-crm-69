@@ -15,13 +15,13 @@ const FinancasVisual = () => (
         <span className="block text-[11px] text-h-muted">Saldo do mês</span>
         <span className="text-[22px] font-semibold leading-tight tracking-tight text-h-ink">R$ 2.340</span>
       </span>
-      <span className="rounded-full bg-h-warnsoft px-2.5 py-1 text-[11px] font-medium text-[#9a4a14]">Aluguel vence sexta</span>
+      <span className="rounded-full bg-h-ink/[0.06] px-2.5 py-1 text-[11px] font-medium text-h-ink">Aluguel vence sexta</span>
     </div>
     <ul className="mt-3 space-y-2">
       {[
         { n: "Mercado", v: 72, c: "#1452b0" },
-        { n: "Transporte", v: 45, c: "#1f9d63" },
-        { n: "Lazer", v: 88, c: "#d9772b" },
+        { n: "Transporte", v: 45, c: "#9cbcf3" },
+        { n: "Lazer", v: 88, c: "#0b1a33" },
       ].map((g) => (
         <li key={g.n} className="grid grid-cols-[74px_1fr_32px] items-center gap-2 text-[11.5px] text-h-ink">
           {g.n}
@@ -36,7 +36,7 @@ const FinancasVisual = () => (
       <div className="rounded-xl bg-h-paper p-2.5">
         <p className="mb-1 font-semibold text-h-ink">Tarefas</p>
         <p className="flex items-center gap-1 text-h-muted line-through">
-          <Check className="h-3 w-3 text-h-ok" strokeWidth={3} /> Enviar proposta
+          <Check className="h-3 w-3 text-h-soft" strokeWidth={3} /> Enviar proposta
         </p>
         <p className="mt-0.5 text-h-soft">Renovar CNH</p>
       </div>
@@ -62,13 +62,13 @@ const EmpresasVisual = () => (
         { n: "Norte", v: "+ R$ 4.150", ok: true },
         { n: "Shopping", v: "− R$ 6.800", ok: false },
       ].map((l) => (
-        <li key={l.n} className={`flex items-center justify-between rounded-lg px-3 py-2 text-[12.5px] ${l.ok ? "bg-h-paper" : "bg-[#fdecef]"}`}>
+        <li key={l.n} className={`flex items-center justify-between rounded-lg px-3 py-2 text-[12.5px] ${l.ok ? "bg-h-paper" : "bg-h-blue/10"}`}>
           <span className="font-medium text-h-ink">Loja {l.n}</span>
-          <span className={`font-semibold tabular-nums ${l.ok ? "text-h-ok" : "text-[#c01540]"}`}>{l.v}</span>
+          <span className={`font-semibold tabular-nums ${l.ok ? "text-h-soft" : "text-h-blue"}`}>{l.v}</span>
         </li>
       ))}
     </ul>
-    <p className="mt-2 px-1 text-[11.5px] text-[#c01540]">Shopping: o aluguel é o que mais pesa</p>
+    <p className="mt-2 px-1 text-[11.5px] text-h-blue">Shopping: o aluguel é o que mais pesa</p>
     <div className="mt-3 flex items-center justify-between border-t border-h-line px-1 pt-3 text-[12.5px]">
       <span className="text-h-soft">Lucro da empresa</span>
       <span className="text-[17px] font-semibold tabular-nums text-h-ink">R$ 9.750</span>
@@ -94,11 +94,11 @@ const ConciliadorVisual = () => (
         <li
           key={l.n}
           className={`grid grid-cols-[minmax(0,1fr)_64px_64px] sm:grid-cols-[minmax(0,1fr)_84px_84px] items-center gap-2 rounded-lg px-2 py-2 text-[12px] tabular-nums ${
-            l.ok ? "text-h-muted" : "bg-h-warnsoft font-semibold text-[#9a4a14]"
+            l.ok ? "text-h-muted" : "bg-h-blue/10 font-semibold text-h-blue"
           }`}
         >
           <span className="flex items-center gap-1.5 truncate">
-            {l.ok ? <Check className="h-3 w-3 shrink-0 text-h-ok" strokeWidth={3} /> : <TriangleAlert className="h-3 w-3 shrink-0" />}
+            {l.ok ? <Check className="h-3 w-3 shrink-0 text-h-soft" strokeWidth={3} /> : <TriangleAlert className="h-3 w-3 shrink-0" />}
             {l.n}
           </span>
           <span className="text-right">{l.a}</span>

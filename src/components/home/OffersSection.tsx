@@ -19,7 +19,7 @@ const Bullets = ({ items, dark }: { items: string[]; dark?: boolean }) => (
   <ul className="space-y-2.5">
     {items.map((b) => (
       <li key={b} className={`flex gap-2.5 text-[14px] leading-snug ${dark ? "text-white/80" : "text-h-soft"}`}>
-        <Check aria-hidden className={`mt-0.5 h-4 w-4 shrink-0 ${dark ? "text-h-okdark" : "text-h-ok"}`} strokeWidth={2.6} />
+        <Check aria-hidden className={`mt-0.5 h-4 w-4 shrink-0 ${dark ? "text-h-sky" : "text-h-blue"}`} strokeWidth={2.6} />
         {b}
       </li>
     ))}
@@ -51,13 +51,13 @@ const OfferCard = ({ o }: { o: Offer }) => {
       }`}
     >
       {dark && (
-        <span className="absolute -top-3 left-6 rounded-full bg-h-okdark px-3 py-1 text-[12px] font-semibold text-h-deep">comece por aqui</span>
+        <span className="absolute -top-3 left-6 rounded-full bg-h-blue px-3 py-1 text-[12px] font-semibold text-white">comece por aqui</span>
       )}
       <h3 className={`font-editorial text-[24px] font-semibold leading-tight ${dark ? "text-white" : "text-h-ink"}`}>{o.title}</h3>
       {/* altura mínima: alinha os preços dos cards da mesma linha */}
       <p className={`mt-1 text-[13.5px] lg:min-h-[20px] ${dark ? "text-white/60" : "text-h-muted"}`}>{o.sub}</p>
       <p className={`mt-4 text-[22px] font-semibold leading-tight tracking-tight ${dark ? "text-white" : "text-h-ink"}`}>{o.price}</p>
-      <p className={`mt-1 text-[13px] leading-snug ${dark ? "text-h-okdark" : "text-h-blue"}`}>{o.term}</p>
+      <p className={`mt-1 text-[13px] leading-snug ${dark ? "text-h-sky" : "text-h-blue"}`}>{o.term}</p>
       <p className={`mt-4 text-[15px] leading-relaxed ${dark ? "text-white/85" : "text-h-ink/85"}`}>{o.pitch}</p>
       <div className={`mb-7 mt-5 border-t pt-5 ${dark ? "border-white/10" : "border-h-line"}`}>
         <Bullets items={o.bullets} dark={dark} />

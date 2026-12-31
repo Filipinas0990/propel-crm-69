@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Check } from "lucide-react";
 import Reveal, { SplitText } from "./Reveal";
 import { MainCta } from "./ContactLink";
-import { prefersReducedMotion, useInView, wordCount } from "./hooks";
+import { wordCount } from "./hooks";
 
 type Mode = "sem" | "com";
 
@@ -26,7 +26,7 @@ const Panel = ({ title, children }: { title: string; children: React.ReactNode }
 const OrderRow = ({ id, item, mode, sem, com, delay }: { id: string; item: string; mode: Mode; sem: string; com: string; delay: number }) => (
   <div
     className={`h-rise flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 font-term text-[11px] leading-tight sm:flex-col sm:items-start sm:gap-0.5 ${
-      mode === "sem" ? "bg-h-warnsoft text-[#b45a1c]" : "bg-h-ok/[0.08] text-h-ok"
+      mode === "sem" ? "bg-h-ink/[0.05] text-h-soft" : "bg-h-blue/[0.08] text-h-blue"
     }`}
     style={{ animationDelay: `${delay}ms` }}
   >
@@ -37,7 +37,6 @@ const OrderRow = ({ id, item, mode, sem, com, delay }: { id: string; item: strin
       {mode === "sem" ? (
         <>
           {sem}
-          <span aria-hidden className="term-caret !w-[0.45em] opacity-70" />
         </>
       ) : (
         <>
@@ -56,33 +55,16 @@ const Arrow = ({ mode }: { mode: Mode }) => (
         d="M0 6 H34"
         fill="none"
         strokeWidth="1.6"
-        className={mode === "com" ? "h-dash stroke-h-okdark" : "stroke-white/20"}
+        className={mode === "com" ? "stroke-h-sky" : "stroke-white/20"}
         strokeDasharray={mode === "com" ? undefined : "2 4"}
       />
-      <path d="M30 1 L36 6 L30 11" fill="none" strokeWidth="1.6" className={mode === "com" ? "stroke-h-okdark" : "stroke-white/20"} />
+      <path d="M30 1 L36 6 L30 11" fill="none" strokeWidth="1.6" className={mode === "com" ? "stroke-h-sky" : "stroke-white/20"} />
     </svg>
-    {mode === "com" && (
-      <span className="h-travel absolute -top-0.5 left-0 h-2 w-2 rounded-full bg-h-okdark shadow-[0_0_12px_2px_rgba(99,214,159,0.7)]" />
-    )}
   </div>
 );
 
 const RetrabalhoSection = () => {
-  const [mode, setMode] = useState<Mode>("sem");
-  const [touched, setTouched] = useState(false);
-  const { ref, inView } = useInView<HTMLDivElement>();
-
-  // Alterna sozinho até a pessoa clicar.
-  useEffect(() => {
-    if (!inView || touched || prefersReducedMotion()) return;
-    const t = setInterval(() => setMode((m) => (m === "sem" ? "com" : "sem")), 4200);
-    return () => clearInterval(t);
-  }, [inView, touched]);
-
-  const pick = (m: Mode) => {
-    setTouched(true);
-    setMode(m);
-  };
+  const [mode, setMode] = useState<Mode>("com"); // só muda quando a pessoa clica
 
   // No modo "com", a informação flui da esquerda para a direita.
   const d = (panel: number, row: number) => (mode === "com" ? panel * 320 + row * 90 : row * 60);
@@ -94,7 +76,7 @@ const RetrabalhoSection = () => {
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 md:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <Reveal>
-            <p className="mb-4 flex items-center gap-2 font-term text-[12px] tracking-[0.18em] text-h-okdark">
+            <p className="mb-4 flex items-center gap-2 font-term text-[12px] tracking-[0.18em] text-h-sky">
               <span aria-hidden className="h-px w-6 bg-current" />
               ONDE O TEMPO SOME
             </p>
@@ -122,7 +104,7 @@ const RetrabalhoSection = () => {
                 <li
                   key={c}
                   style={{ "--i": i + 3 } as React.CSSProperties}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-h-okdark/25 bg-h-okdark/[0.08] px-3.5 py-1.5 text-[13px] text-h-okdark"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[13px] text-white/85"
                 >
                   <Check className="h-3.5 w-3.5" strokeWidth={2.6} />
                   {c}
@@ -135,7 +117,7 @@ const RetrabalhoSection = () => {
           </Reveal>
 
           <Reveal delay={120}>
-            <div ref={ref}>
+            <div>
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div role="group" aria-label="Comparar" className="relative grid grid-cols-2 rounded-full bg-white/[0.06] p-1 ring-1 ring-white/10">
                   <span
@@ -151,7 +133,7 @@ const RetrabalhoSection = () => {
                       key={m}
                       type="button"
                       aria-pressed={mode === m}
-                      onClick={() => pick(m)}
+                      onClick={() => setMode(m)}
                       className={`relative rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors duration-300 ${
                         mode === m ? "text-h-ink" : "text-white/60 hover:text-white"
                       }`}
@@ -164,7 +146,7 @@ const RetrabalhoSection = () => {
                   key={mode}
                   aria-live="polite"
                   className={`h-pop rounded-full px-3 py-1 font-term text-[11px] ${
-                    mode === "sem" ? "bg-h-warnsoft text-[#b45a1c]" : "bg-h-okdark/15 text-h-okdark"
+                    mode === "sem" ? "bg-white/10 text-white/75" : "bg-h-sky/15 text-h-sky"
                   }`}
                 >
                   {mode === "sem" ? "digitado 3×" : "1 vez · automático"}
@@ -174,13 +156,13 @@ const RetrabalhoSection = () => {
               <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-1.5">
                 <div>
                   <Panel title="WhatsApp · pedido">
-                    <div className="max-w-[92%] rounded-2xl rounded-tl-sm bg-[#e9f7ef] px-3 py-2 text-[12.5px] leading-snug text-h-ink">
+                    <div className="max-w-[92%] rounded-2xl rounded-tl-sm bg-h-paper px-3 py-2 text-[12.5px] leading-snug text-h-ink">
                       Oi! Quero 3 caixas do modelo A20, entrega na sexta.
                     </div>
                     <p className="px-1 font-term text-[10px] text-h-muted">Cliente · 09:14</p>
                     <p
                       className={`mt-auto px-1 font-term text-[10.5px] transition-all duration-500 ${
-                        mode === "com" ? "translate-y-0 text-h-ok opacity-100" : "translate-y-1 opacity-0"
+                        mode === "com" ? "translate-y-0 text-h-blue opacity-100" : "translate-y-1 opacity-0"
                       }`}
                     >
                       ✓ lido pelo sistema

@@ -2,29 +2,29 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Check, Loader2, Zap } from "lucide-react";
 import { MainCta } from "./ContactLink";
 import { SplitText } from "./Reveal";
-import { prefersReducedMotion, useCountUp, useIntroReleased, useMounted, wordCount } from "./hooks";
+import { prefersReducedMotion, useCountUp, useMounted, wordCount } from "./hooks";
 
 const LINE_1 = "Quantas horas o seu time perde";
 const LINE_2 = "no que a IA já faz sozinha?";
-const WORD_STEP = 70;
+const WORD_STEP = 35;
 
 const seals = ["Diagnóstico gratuito com documento", "Preço fechado antes de começar", "Você fala com quem constrói", "Dados e contas no seu nome"];
 
 // Painel ilustrativo: tarefas que a Kelmor tira da mão do time.
 const autoRows = [
-  { id: "leads", hours: 18 },
+  { id: "leads", label: "Responder 37 leads no WhatsApp", hours: 18 },
   { id: "pipeline", label: "Atualizar o pipeline no CRM", hours: 12 },
   { id: "report", label: "Enviar relatório semanal de vendas", hours: 6 },
 ];
 
 // O painel cai do céu ao carregar a página (ms); o impacto acontece em ~58% da queda.
-const PANEL_DROP_AT = 650;
+const PANEL_DROP_AT = 350;
 const DROP_MS = 1150;
 const PANEL_LANDS_AT = PANEL_DROP_AT + Math.round(DROP_MS * 0.58);
 
 // Momento (ms) em que cada tarefa automática conclui (e o cartão dela cai); depois aparece a exceção.
-const DONE_AT = [2300, 3000, 3700];
-const ASK_AT = 4400;
+const DONE_AT = [1700, 2200, 2700];
+const ASK_AT = 3200;
 
 const capabilities = [
   "Pedidos do WhatsApp direto no ERP",
@@ -40,17 +40,13 @@ const capabilities = [
 ];
 
 const HomeHero = () => {
-  // com a abertura na tela, a sequência de entrada espera a cortina subir
-  const play = useIntroReleased();
-  const mounted = useMounted() && play;
+  const mounted = useMounted();
   const [done, setDone] = useState(0);
   const [ask, setAsk] = useState(false);
-  const [leads, setLeads] = useState(37);
   const stageRef = useRef<HTMLDivElement>(null);
 
   // Sequência de entrada do painel.
   useEffect(() => {
-    if (!play) return;
     if (prefersReducedMotion()) {
       setDone(autoRows.length);
       setAsk(true);
@@ -59,14 +55,7 @@ const HomeHero = () => {
     const timers = DONE_AT.map((t, i) => setTimeout(() => setDone(i + 1), t));
     timers.push(setTimeout(() => setAsk(true), ASK_AT));
     return () => timers.forEach(clearTimeout);
-  }, [play]);
-
-  // Depois de pronto, continua chegando lead "ao vivo".
-  useEffect(() => {
-    if (done < autoRows.length || prefersReducedMotion()) return;
-    const t = setInterval(() => setLeads((n) => n + 1), 3400);
-    return () => clearInterval(t);
-  }, [done]);
+  }, []);
 
   const hoursTarget = autoRows.slice(0, done).reduce((s, r) => s + r.hours, 0);
   const hours = useCountUp(hoursTarget, true, 900);
@@ -90,7 +79,7 @@ const HomeHero = () => {
       depth: 26,
       r: "-4deg",
       show: done >= 1,
-      title: `${leads} leads respondidos`,
+      title: "37 leads respondidos",
       desc: "Primeira resposta em segundos, inclusive de madrugada.",
       meta: "agora · automático",
       human: false,
@@ -135,7 +124,7 @@ const HomeHero = () => {
   return (
     <section
       id="inicio"
-      className={`relative overflow-hidden pt-32 md:pt-40 ${play ? "" : "ki-hold"}`}
+      className="relative overflow-hidden pt-32 md:pt-40"
       onMouseMove={onMove}
       onMouseLeave={onLeave}
     >
@@ -162,7 +151,7 @@ const HomeHero = () => {
           </h1>
           <p
             className="h-rise mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-h-soft md:text-[18px]"
-            style={{ animationDelay: "650ms" }}
+            style={{ animationDelay: "120ms" }}
           >
             A Kelmor desenha, constrói e mantém software, automações e agentes de IA sob medida para PMEs — começando
             pequeno: diagnóstico gratuito com documento, primeiro processo em até 30 dias e acompanhamento mensal com
@@ -170,7 +159,7 @@ const HomeHero = () => {
           </p>
           <div
             className="h-rise mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6"
-            style={{ animationDelay: "780ms" }}
+            style={{ animationDelay: "180ms" }}
           >
             <MainCta />
             <a
@@ -181,14 +170,14 @@ const HomeHero = () => {
               <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-1" />
             </a>
           </div>
-          <div className="h-rise" style={{ animationDelay: "880ms" }}>
+          <div className="h-rise" style={{ animationDelay: "240ms" }}>
             <p className="mt-5 text-[13.5px] text-h-muted">
               30–45 min de conversa · você recebe o documento com os 3 processos · sem custo e sem compromisso
             </p>
             <ul className="mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-3 text-left md:flex md:justify-center md:gap-x-7">
               {seals.map((t) => (
                 <li key={t} className="flex items-start gap-2 text-[13.5px] font-medium leading-snug text-h-ink">
-                  <Check aria-hidden className="mt-px h-4 w-4 shrink-0 text-h-ok" strokeWidth={2.8} />
+                  <Check aria-hidden className="mt-px h-4 w-4 shrink-0 text-h-blue" strokeWidth={2.8} />
                   {t}
                 </li>
               ))}
@@ -209,15 +198,15 @@ const HomeHero = () => {
                 // cada cartão cai do céu quando a tarefa dele termina
                 <div className="h-drop" style={{ "--fall-r": c.side === "l" ? "-16deg" : "14deg" } as React.CSSProperties}>
                   <div
-                    className={`h-float rounded-2xl border p-4 shadow-[0_18px_40px_-18px_rgba(11,19,36,0.25)] ${
-                      c.human ? "border-h-warn/20 bg-h-warnsoft" : "border-h-line bg-white"
+                    className={`rounded-2xl border p-4 shadow-[0_18px_40px_-18px_rgba(11,19,36,0.25)] ${
+                      c.human ? "border-h-blue/40 bg-white" : "border-h-line bg-white"
                     }`}
-                    style={{ "--r": c.r, animationDelay: `${i * -1.6}s` } as React.CSSProperties}
+                    style={{ transform: `rotate(${c.r})` }}
                   >
                     <p className="flex items-center gap-2 text-[14px] font-semibold text-h-ink">
                       <span
                         className={`grid h-5 w-5 place-items-center rounded-md text-[11px] font-bold ${
-                          c.human ? "bg-h-warn text-white" : "bg-h-ok/10 text-h-ok"
+                          c.human ? "bg-h-blue text-white" : "bg-h-ink/[0.06] text-h-soft"
                         }`}
                       >
                         {c.human ? "!" : <Check className="h-3 w-3" strokeWidth={3} />}
@@ -248,8 +237,7 @@ const HomeHero = () => {
             >
               <div className="flex items-center justify-between gap-3 px-2 pb-3 pt-1 font-term text-[11px] text-white/50">
                 <span className="inline-flex items-center gap-2">
-                  <span className="h-live inline-block h-1.5 w-1.5 rounded-full bg-h-okdark text-h-okdark" />
-                  Operação · ao vivo
+                  Operação de hoje
                 </span>
                 <span className="tabular-nums">
                   {complete ? `3 automáticas · ${ask ? 1 : 0} para você` : `processando ${done}/3…`}
@@ -259,24 +247,22 @@ const HomeHero = () => {
               <ul className="space-y-2">
                 {autoRows.map((r, i) => {
                   const isDone = done > i;
-                  const label = r.id === "leads" ? `Responder ${leads} leads no WhatsApp` : r.label;
                   return (
                     <li
                       key={r.id}
                       className="h-rise relative flex items-center gap-3 overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.04] px-3 py-3 font-term text-[12px] sm:text-[12.5px]"
                       style={{ animationDelay: `${PANEL_LANDS_AT + 300 + i * 120}ms` }}
                     >
-                      {r.id === "leads" && leads > 37 && <span key={leads} aria-hidden className="h-flash pointer-events-none absolute inset-0" />}
                       <span
                         key={isDone ? "ok" : "wait"}
                         className={`grid h-5 w-5 shrink-0 place-items-center rounded-md ${
-                          isDone ? "h-pop bg-h-okdark text-h-deep" : "text-white/40"
+                          isDone ? "h-pop bg-white/15 text-white" : "text-white/40"
                         }`}
                       >
                         {isDone ? <Check className="h-3 w-3" strokeWidth={3.2} /> : <Loader2 className="h-spin h-4 w-4" />}
                       </span>
                       <span className={`relative min-w-0 flex-1 truncate tabular-nums transition-colors duration-500 ${isDone ? "text-white/90" : "text-white/55"}`}>
-                        {label}
+                        {r.label}
                       </span>
                       <span
                         className={`relative hidden text-[11px] transition-colors duration-500 sm:inline ${isDone ? "text-white/30 line-through" : "text-white/40"}`}
@@ -286,7 +272,7 @@ const HomeHero = () => {
                       <span
                         key={isDone ? "b-ok" : "b-wait"}
                         className={`relative shrink-0 rounded-full px-2.5 py-1 text-[10.5px] ring-1 ${
-                          isDone ? "h-pop bg-h-okdark/10 text-h-okdark ring-h-okdark/25" : "text-white/40 ring-white/10"
+                          isDone ? "h-pop bg-white/[0.06] text-white/75 ring-white/15" : "text-white/40 ring-white/10"
                         }`}
                       >
                         {isDone ? "✓ automático" : "processando…"}
@@ -302,7 +288,7 @@ const HomeHero = () => {
                   <span
                     key={ask ? "ask" : "wait"}
                     className={`grid h-5 w-5 shrink-0 place-items-center rounded-md text-[11px] font-bold ${
-                      ask ? "h-pop bg-h-warn text-white" : "text-white/40"
+                      ask ? "h-pop bg-h-blue text-white" : "text-white/40"
                     }`}
                   >
                     {ask ? "!" : <Loader2 className="h-spin h-4 w-4" />}
@@ -314,10 +300,9 @@ const HomeHero = () => {
                   <span
                     key={ask ? "b-ask" : "b-wait"}
                     className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] ring-1 ${
-                      ask ? "h-pop bg-h-warn/15 text-[#f3a868] ring-h-warn/30" : "text-white/40 ring-white/10"
+                      ask ? "h-pop bg-h-blue text-white ring-h-blue" : "text-white/40 ring-white/10"
                     }`}
                   >
-                    {ask && <span className="h-live inline-block h-1.5 w-1.5 rounded-full bg-[#f3a868] text-[#f3a868]" />}
                     {ask ? "você decide" : "analisando…"}
                   </span>
                 </li>
@@ -327,7 +312,7 @@ const HomeHero = () => {
                 <span className="font-term text-[11px] text-white/55">Horas devolvidas ao time</span>
                 <span className="flex items-baseline gap-1.5">
                   <span className="font-editorial text-[40px] font-semibold leading-none text-white tabular-nums">{hours}</span>
-                  <span className="font-term text-[12px] text-h-okdark">h/mês</span>
+                  <span className="font-term text-[12px] text-h-sky">h/mês</span>
                 </span>
               </div>
             </div>
