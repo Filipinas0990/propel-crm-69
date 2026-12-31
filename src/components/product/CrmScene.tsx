@@ -131,7 +131,6 @@ export const CrmHero = () => (
   <section className="pb-16 pt-28 md:flex md:min-h-[min(100svh,860px)] md:items-center md:pb-14 md:pt-28">
     <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 md:grid-cols-[1.05fr_1fr] md:items-center md:px-6 lg:gap-16">
       <div>
-        <p className={label}>{hero.label}</p>
         <h1 className="font-editorial text-[clamp(2.2rem,4.2vw,3.6rem)] font-semibold leading-[1.03] text-h-ink">{hero.title}</h1>
         <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-h-soft md:mt-5 lg:text-[17px]">{hero.body}</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 md:mt-8">

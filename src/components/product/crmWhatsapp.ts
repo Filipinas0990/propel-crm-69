@@ -26,8 +26,7 @@ export const meta = {
 };
 
 export const hero = {
-  label: "PARA PMES QUE VENDEM E ATENDEM PELO WHATSAPP",
-  title: "O WhatsApp da empresa não pode morar no celular de uma pessoa só.",
+  title: "PARA PMES QUE VENDEM E ATENDEM PELO WHATSAPP",
   body: "Com o CRM de WhatsApp da Kelmor, seu time inteiro atende no mesmo número, com o histórico de cada cliente à mão e cada conversa virando oportunidade no pipeline. O robô recebe e tria, inclusive fora do horário, e quem fecha é gente.",
   note: "Conversa de 30–45 min, sem custo e sem compromisso. A gente mostra o sistema rodando com o seu processo, não uma apresentação genérica.",
 };
