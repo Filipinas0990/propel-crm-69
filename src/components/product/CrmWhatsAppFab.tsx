@@ -3,7 +3,7 @@ import ContactLink from "@/components/home/ContactLink";
 import type { Contact } from "@/components/home/contact";
 
 /**
- * Botão fixo da página do CRM. Só aparece no meio da página: enquanto a abertura, o CTA final
+ * Botão fixo da página do CRM. Só aparece no meio da página: enquanto a abertura, a cena das conversas, o CTA final
  * ou o rodapé ocupam a parte de baixo da tela, ele some para não tampar o que já tem botão.
  */
 const CrmWhatsAppFab = ({ contact }: { contact: Contact }) => {
@@ -19,7 +19,7 @@ const CrmWhatsAppFab = ({ contact }: { contact: Contact }) => {
       },
       { rootMargin: "-80% 0px 0px 0px" }, // só os 20% de baixo da tela, onde o botão fica
     );
-    document.querySelectorAll("main > section:first-of-type, main > section:last-of-type, footer").forEach((el) => obs.observe(el));
+    document.querySelectorAll("main > section:nth-of-type(-n + 2), main > section:last-of-type, footer").forEach((el) => obs.observe(el));
     return () => obs.disconnect();
   }, []);
 

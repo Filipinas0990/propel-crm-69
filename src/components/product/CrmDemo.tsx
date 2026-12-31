@@ -54,7 +54,7 @@ const CrmDemo = () => {
   };
 
   return (
-    <section ref={section} className={`relative bg-white ${still ? "py-16" : "h-[260svh]"}`}>
+    <section ref={section} className={`relative ${still ? "py-16" : "h-[260svh]"}`}>
       <div className={still ? "" : "sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-[72px]"}>
         <div className="mx-auto w-full max-w-6xl px-4 md:px-6">
           <h2 className="mb-4 font-editorial text-[clamp(1.7rem,3.4vw,2.7rem)] font-semibold leading-[1.05] text-h-ink md:mb-5">

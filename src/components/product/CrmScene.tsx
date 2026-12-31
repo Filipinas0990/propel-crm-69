@@ -18,6 +18,8 @@ const talks: Talk[] = [
   { name: "Nina Costa", text: "Troquei de endereço", tag: "Suporte", owner: "Bia", stage: 0, chaos: [0.82, 0.92, 4] },
 ];
 
+const stages = ["Novo", "Proposta", "Fechado"];
+
 type Pose = { x: number; y: number; w: number; r: number; o: number };
 type Head = { t: string; x: number; y: number; w: number };
 
@@ -57,17 +59,16 @@ const layout = (W: number, H: number) => {
   });
   const inbox = arrange(["Caixa de entrada do time"], () => 0, 400);
   const queues = arrange(["Fila de Vendas", "Fila de Suporte"], (t) => (t.tag === "Vendas" ? 0 : 1), 260);
-  const pipeline = arrange(["Novo", "Proposta", "Fechado"], (t) => t.stage, 210);
+  const pipeline = arrange(stages, (t) => t.stage, 210);
   return {
     poses: [
-      talks.map((t) => loose(t, 0, 1)),
       // sem resposta: os perdidos caem e apagam
       talks.map((t) => (t.lost ? { ...loose(t, H * 0.07, 2.2), o: 0.6 } : loose(t, -H * 0.02, 1.2))),
       inbox.poses,
       queues.poses,
       pipeline.poses,
     ],
-    heads: [[], [], inbox.heads, queues.heads, pipeline.heads],
+    heads: [[], inbox.heads, queues.heads, pipeline.heads],
   };
 };
 
@@ -79,18 +80,6 @@ const h2 = "font-editorial text-[clamp(2rem,4.3vw,3.5rem)] font-semibold leading
 const body = "mt-4 max-w-md text-[16px] leading-relaxed text-h-soft md:mt-5 md:text-[18px]";
 
 const phases: ReactNode[] = [
-  <>
-    <h1 className="font-editorial text-[clamp(2.15rem,4.7vw,4rem)] font-semibold leading-[1.02] text-h-ink">
-      O WhatsApp da empresa não pode morar no celular de uma pessoa só.
-    </h1>
-    <p className={body}>Seu time inteiro atende no mesmo número, com o histórico de cada cliente à mão.</p>
-    <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1 md:mt-7">
-      <MainCta contact={crmContacts.hero} label="Quero ver o CRM funcionando" />
-      <a href="#preco" className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-h-ink underline decoration-h-ink/30 underline-offset-[6px] hover:decoration-h-ink">
-        Ver preço e piloto
-      </a>
-    </div>
-  </>,
   <>
     <h2 className={h2}>O problema não é falta de cliente. É conversa perdida no caminho.</h2>
     <p className={body}>O lead das 21h que ninguém viu. O orçamento sem follow-up. E, se a pessoa do celular sai, o histórico vai junto.</p>
@@ -114,17 +103,17 @@ const phases: ReactNode[] = [
 const last = phases.length - 1;
 
 const Card = ({ t, phase }: { t: Talk; phase: number }) => {
-  const extra = phase === 1 && t.lost ? "sem resposta" : phase === 3 ? t.tag : phase === 4 ? t.owner : "";
+  const extra = phase === 0 && t.lost ? "sem resposta" : phase === 2 ? t.tag : phase === 3 ? t.owner : "";
   return (
     <div className="flex h-[46px] items-center gap-2 rounded-xl bg-white px-2.5 shadow-[0_10px_24px_-14px_rgba(11,26,51,0.5)] ring-1 ring-black/[0.06] min-[900px]:h-[58px] min-[900px]:px-3.5">
       <div className="min-w-0 flex-1">
         <p className="truncate text-[12.5px] font-semibold leading-tight text-h-ink min-[900px]:text-[14px]">{t.name}</p>
-        <p className={`truncate text-[12px] leading-tight min-[900px]:mt-0.5 min-[900px]:text-[13px] ${phase === 1 && t.lost ? "font-medium text-[#a8420c]" : "text-h-soft"}`}>
-          {phase === 1 && t.lost ? extra : t.text}
+        <p className={`truncate text-[12px] leading-tight min-[900px]:mt-0.5 min-[900px]:text-[13px] ${phase === 0 && t.lost ? "font-medium text-[#a8420c]" : "text-h-soft"}`}>
+          {phase === 0 && t.lost ? extra : t.text}
         </p>
       </div>
-      {phase >= 3 && (
-        <span className={`h-pop hidden shrink-0 rounded-md px-1.5 py-0.5 text-[12px] font-medium min-[1100px]:block ${phase === 4 ? "bg-h-ok/15 text-[#146b43]" : t.tag === "Vendas" ? "bg-h-blue/10 text-h-blue" : "bg-[#fdf0dc] text-[#8a4b0a]"}`}>
+      {phase >= 2 && (
+        <span className={`h-pop hidden shrink-0 rounded-md px-1.5 py-0.5 text-[12px] font-medium min-[1100px]:block ${phase === 3 ? "bg-h-ok/15 text-[#146b43]" : t.tag === "Vendas" ? "bg-h-blue/10 text-h-blue" : "bg-[#fdf0dc] text-[#8a4b0a]"}`}>
           {extra}
         </span>
       )}
@@ -132,9 +121,56 @@ const Card = ({ t, phase }: { t: Talk; phase: number }) => {
   );
 };
 
+/** Abertura: headline fixa e o pipeline já organizado ao lado, sem efeito de rolagem. */
+export const CrmHero = () => (
+  <section className="pb-16 pt-28 md:flex md:min-h-[min(100svh,860px)] md:items-center md:pb-14 md:pt-28">
+    <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 md:grid-cols-[1.05fr_1fr] md:items-center md:px-6 lg:gap-16">
+      <div>
+        <h1 className="font-editorial text-[clamp(2.3rem,4.7vw,4rem)] font-semibold leading-[1.02] text-h-ink">
+          O WhatsApp da empresa não pode morar no celular de uma pessoa só.
+        </h1>
+        <p className={body}>
+          Seu time inteiro atende no mesmo número, com o histórico de cada cliente à mão. Fora do horário, o robô recebe e
+          tria. Quem fecha é gente.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 md:mt-8">
+          <MainCta contact={crmContacts.hero} label="Quero ver o CRM funcionando" />
+          <a href="#preco" className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-h-ink underline decoration-h-ink/30 underline-offset-[6px] hover:decoration-h-ink">
+            Ver preço e piloto
+          </a>
+        </div>
+      </div>
+      <figure>
+        <div role="img" aria-label="Ilustração do CRM: conversas de WhatsApp nas etapas Novo, Proposta e Fechado, cada uma com um responsável." className="rounded-[20px] bg-h-deep p-3 md:p-4">
+          <p aria-hidden className="px-1 pb-3 text-[15px] font-semibold text-white">Pipeline de vendas</p>
+          <div aria-hidden className="grid grid-cols-3 gap-2">
+            {stages.map((name, i) => (
+              <div key={name} className="min-w-0 rounded-xl bg-white/[0.09] p-1.5 md:p-2">
+                <p className="px-1 pb-2 pt-1 text-[13px] font-medium text-white/85">{name}</p>
+                <div className="space-y-2">
+                  {talks
+                    .filter((t) => t.stage === i)
+                    .map((t) => (
+                      <div key={t.name} className="rounded-lg bg-white px-2.5 py-2">
+                        <p className="text-[12.5px] font-semibold leading-tight text-h-ink lg:text-[14px]">{t.name}</p>
+                        <p className="text-[12px] leading-snug text-h-soft lg:text-[13px]">{t.text}</p>
+                        <p className="mt-1.5 text-[12px] font-medium text-[#146b43]">{t.owner}</p>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <figcaption className="mt-3 text-[13px] text-h-soft">Ilustração do sistema, com dados de exemplo.</figcaption>
+      </figure>
+    </div>
+  </section>
+);
+
 /** Versão sem movimento: o resultado pronto e os mesmos textos, em ordem. */
 const StillScene = () => (
-  <section className="pb-16 pt-28 md:pt-32">
+  <section className="py-16">
     <div className="mx-auto max-w-3xl space-y-14 px-4 md:px-6">
       {phases.map((p, i) => (
         <div key={i}>{p}</div>
@@ -144,7 +180,7 @@ const StillScene = () => (
 );
 
 /**
- * Abertura da página: a tela fica parada enquanto a rolagem troca o texto e leva as conversas
+ * Logo abaixo da abertura: a tela fica parada enquanto a rolagem troca o texto e leva as conversas
  * da bagunça até o pipeline. Com mouse, os cards soltos acompanham o ponteiro.
  */
 const MovingScene = () => {
@@ -180,7 +216,7 @@ const MovingScene = () => {
         const t = ease(clamp((part - 0.28 - i * 0.022) / 0.45)); // para, depois anda, um card após o outro
         const a = plan.poses[from][i];
         const b = plan.poses[from + 1][i];
-        const loose = clamp(2 - shown); // só os cards soltos seguem o mouse
+        const loose = clamp(1 - shown); // só os cards soltos seguem o mouse
         const depth = (10 + (i % 4) * 9) * (0.12 + 0.88 * loose);
         c.style.width = `${mix(a.w, b.w, t)}px`;
         c.style.opacity = `${mix(a.o, b.o, t)}`;
@@ -217,7 +253,7 @@ const MovingScene = () => {
   }, []);
 
   return (
-    <section ref={section} className="relative h-[340svh]">
+    <section ref={section} className="relative h-[270svh] bg-white">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div className="mx-auto grid h-full max-w-6xl grid-rows-[auto_1fr] gap-4 px-4 pb-6 pt-[88px] md:grid-cols-[1fr_1.05fr] md:grid-rows-1 md:items-center md:gap-10 md:px-6 md:pb-8 lg:gap-16">
           <div>

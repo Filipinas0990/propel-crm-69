@@ -6,7 +6,7 @@ import { HomeFooter } from "@/components/home/HomeFooter";
 import HomeNavbar from "@/components/home/HomeNavbar";
 import SectionHeading from "@/components/home/SectionHeading";
 import CrmDemo from "@/components/product/CrmDemo";
-import CrmScene from "@/components/product/CrmScene";
+import CrmScene, { CrmHero } from "@/components/product/CrmScene";
 import TiltCard from "@/components/product/TiltCard";
 import { useOnScrollFrame, useReducedMotion } from "@/components/product/useScrollScene";
 import {
@@ -308,6 +308,7 @@ const CrmWhatsappPage = () => {
     <div className="home min-h-screen">
       <HomeNavbar page="Produtos" />
       <main>
+        <CrmHero />
         <CrmScene />
         <CrmDemo />
         <Features />
