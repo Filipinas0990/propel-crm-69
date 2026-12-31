@@ -1,17 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import KelmorLogo from "@/components/KelmorLogo";
-import { navLinks, products } from "./content";
+import ContactLink from "./ContactLink";
+import { contacts } from "./contact";
+import { navLinks } from "./content";
 import { useIntroReleased } from "./hooks";
 
-type Props = { onContact: () => void };
-
-const HomeNavbar = ({ onContact }: Props) => {
+const HomeNavbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("inicio");
-  const [productsOpen, setProductsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   // com a abertura na tela, as animações de entrada esperam a cortina subir (classe ki-hold, src/index.css)
   const released = useIntroReleased();
@@ -46,32 +44,13 @@ const HomeNavbar = ({ onContact }: Props) => {
   }, []);
 
   useEffect(() => {
-    if (!productsOpen) return;
-    const onDown = (e: MouseEvent) => {
-      if (!dropdownRef.current?.contains(e.target as Node)) setProductsOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setProductsOpen(false);
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [productsOpen]);
-
-  useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
 
-  const contact = () => {
-    setMobileOpen(false);
-    setProductsOpen(false);
-    onContact();
-  };
-
+  const closeMenu = () => setMobileOpen(false);
   const solid = scrolled || mobileOpen;
 
   return (
@@ -93,7 +72,7 @@ const HomeNavbar = ({ onContact }: Props) => {
         }`}
         style={{ transform: "scaleX(0)" }}
       />
-      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-4 md:px-6">
+      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 md:px-6">
         <span className="h-rise">
           <KelmorLogo variant="dark" size={20} />
         </span>
@@ -126,73 +105,23 @@ const HomeNavbar = ({ onContact }: Props) => {
               </a>
             );
           })}
-
-          <div ref={dropdownRef} className="relative" onMouseLeave={() => setProductsOpen(false)}>
-            <button
-              type="button"
-              aria-expanded={productsOpen}
-              aria-haspopup="true"
-              onMouseEnter={() => setProductsOpen(true)}
-              onClick={() => setProductsOpen((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-[14px] font-medium text-h-soft transition-colors hover:bg-black/[0.04] hover:text-h-ink"
-            >
-              Produtos
-              <ChevronDown className={`h-3.5 w-3.5 transition-transform ${productsOpen ? "rotate-180" : ""}`} />
-            </button>
-
-            {productsOpen && (
-              <div className="absolute right-0 top-full w-[420px] pt-3">
-                <div className="h-rise rounded-2xl border border-h-line bg-white p-3 shadow-[0_24px_60px_-20px_rgba(11,19,36,0.28)]" style={{ animationDuration: "0.3s" }}>
-                  <p className="px-3 pb-2 pt-1 font-term text-[11px] text-h-muted">// produtos kelmor</p>
-                  {products.map((p) => {
-                    const Icon = p.icon;
-                    return (
-                      <a
-                        key={p.href}
-                        href={p.href}
-                        className="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-h-paper"
-                      >
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-h-blue/[0.08] text-h-blue">
-                          <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-[14px] font-semibold text-h-ink group-hover:text-h-blue">{p.name}</span>
-                          <span className="block text-[12.5px] text-h-muted">{p.desc}</span>
-                        </span>
-                      </a>
-                    );
-                  })}
-                  <button
-                    type="button"
-                    onClick={contact}
-                    className="mt-2 flex w-full items-center justify-between gap-3 rounded-xl bg-h-paper px-3 py-3 text-left text-[13px] text-h-soft transition-colors hover:bg-h-paper2"
-                  >
-                    <span>
-                      Não achou o que precisa? <strong className="font-semibold text-h-ink">Construímos sob medida.</strong>
-                    </span>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-h-blue" />
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
         </nav>
 
         <div className="h-rise flex items-center gap-2" style={{ animationDelay: "200ms" }}>
-          <button
-            type="button"
-            onClick={contact}
-            className="h-shine group hidden items-center gap-2 rounded-full bg-h-blue px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_6px_18px_-6px_rgba(20,82,176,0.6)] transition-colors hover:bg-h-bluehover sm:inline-flex"
+          <ContactLink
+            contact={contacts.diagnostico}
+            onClick={closeMenu}
+            className="h-shine group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-h-blue px-3 py-2.5 text-[12.5px] min-[360px]:px-4 min-[360px]:text-[13px] font-semibold text-white shadow-[0_6px_18px_-6px_rgba(20,82,176,0.6)] transition-colors hover:bg-h-bluehover sm:px-5 sm:text-[14px]"
           >
-            Vamos conversar
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </button>
+            Diagnóstico gratuito
+            <ArrowRight className="hidden h-4 w-4 transition-transform group-hover:translate-x-1 sm:block" />
+          </ContactLink>
           <button
             type="button"
             aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
-            className="grid h-10 w-10 place-items-center rounded-full border border-h-line bg-white/70 text-h-ink lg:hidden"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-h-line bg-white/70 text-h-ink lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -207,7 +136,7 @@ const HomeNavbar = ({ onContact }: Props) => {
               <a
                 key={l.id}
                 href={`#${l.id}`}
-                onClick={() => setMobileOpen(false)}
+                onClick={closeMenu}
                 className="h-rise border-b border-h-line py-4 font-editorial text-[22px] font-medium text-h-ink"
                 style={{ animationDelay: `${i * 60}ms` }}
               >
@@ -215,28 +144,6 @@ const HomeNavbar = ({ onContact }: Props) => {
               </a>
             ))}
           </nav>
-          <p className="mb-2 mt-6 font-term text-[11px] text-h-muted">// produtos kelmor</p>
-          <div className="grid gap-1">
-            {products.map((p) => {
-              const Icon = p.icon;
-              return (
-                <a key={p.href} href={p.href} className="flex items-center gap-3 rounded-xl px-2 py-2.5 active:bg-white">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-h-blue/[0.08] text-h-blue">
-                    <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                  </span>
-                  <span className="text-[15px] font-semibold text-h-ink">{p.name}</span>
-                </a>
-              );
-            })}
-          </div>
-          <button
-            type="button"
-            onClick={contact}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-h-blue py-3.5 text-[15px] font-semibold text-white"
-          >
-            Vamos conversar
-            <ArrowRight className="h-4 w-4" />
-          </button>
         </div>
       )}
     </header>

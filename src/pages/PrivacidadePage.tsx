@@ -129,7 +129,7 @@ const sections = [
           <p style={{ margin: "4px 0", color: "#444" }}>
             WhatsApp:{" "}
             <a
-              href="https://wa.me/556499999999"
+              href="https://wa.me/5564993307382"
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: "#1452B0", fontWeight: 600 }}

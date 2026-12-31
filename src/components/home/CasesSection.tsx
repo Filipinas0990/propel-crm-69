@@ -1,10 +1,11 @@
 import { ArrowRight, Briefcase, CircleAlert, CircleCheck, Package, Server } from "lucide-react";
-import Reveal, { SplitText } from "./Reveal";
-import { projectKinds, projects, type Interesse, type Project, type ProjectKind } from "./content";
+import ContactLink from "./ContactLink";
+import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
+import { contacts, productContact } from "./contact";
+import { projectKinds, projects, type Project, type ProjectKind } from "./content";
 import { trackSpotlight } from "./hooks";
 import { ProjectVisual } from "./PortfolioVisuals";
-
-type Props = { onContact: (interesse?: Interesse) => void };
 
 const kindIcon: Record<ProjectKind, typeof Package> = {
   "Produto Kelmor": Package,
@@ -70,7 +71,7 @@ const Tags = ({ tags, dark }: { tags: string[]; dark?: boolean }) => (
   </ul>
 );
 
-const ProjectCta = ({ p, dark, onContact }: { p: Project; dark?: boolean; onContact: Props["onContact"] }) => {
+const ProjectCta = ({ p, dark }: { p: Project; dark?: boolean }) => {
   const cls = `group/cta inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold transition-colors ${
     dark ? "bg-white text-h-ink hover:bg-h-paper" : "bg-h-ink text-white hover:bg-h-deep2"
   }`;
@@ -81,10 +82,10 @@ const ProjectCta = ({ p, dark, onContact }: { p: Project; dark?: boolean; onCont
       {arrow}
     </a>
   ) : (
-    <button type="button" onClick={() => onContact(p.interesse)} className={cls}>
-      Quero um projeto assim
+    <ContactLink contact={p.askProduct ? productContact(p.title) : contacts.projeto} className={cls}>
+      {p.askProduct ? "Quero conhecer" : "Quero um projeto assim"}
       {arrow}
-    </button>
+    </ContactLink>
   );
 };
 
@@ -96,12 +97,12 @@ const VisualStage = ({ p, className = "" }: { p: Project; className?: string }) 
     <div className="relative flex w-full justify-center transition-transform duration-500 ease-out group-hover/card:scale-[1.03]">
       <ProjectVisual project={p} />
     </div>
-    <span className="absolute bottom-2.5 right-3.5 font-term text-[9.5px] text-h-muted/80">ilustração</span>
+    <span className="absolute bottom-2.5 right-3.5 text-[11.5px] text-h-soft">Tela ilustrativa do produto em produção</span>
   </div>
 );
 
 // ── Projeto em destaque: largura toda, fundo escuro ──
-const FeaturedProject = ({ p, i, onContact }: { p: Project; i: number; onContact: Props["onContact"] }) => (
+const FeaturedProject = ({ p, i }: { p: Project; i: number }) => (
   <article
     onMouseMove={trackSpotlight}
     className="h-spot h-spot-dark group/card relative grid overflow-hidden rounded-[28px] bg-h-deep text-white lg:grid-cols-[1fr_1.08fr]"
@@ -120,7 +121,7 @@ const FeaturedProject = ({ p, i, onContact }: { p: Project; i: number; onContact
       <ProblemSolution p={p} dark wide />
       <Tags tags={p.tags} dark />
       <div className="mt-7">
-        <ProjectCta p={p} dark onContact={onContact} />
+        <ProjectCta p={p} dark />
       </div>
     </div>
     <VisualStage p={p} className="order-1 m-2.5 min-h-[320px] rounded-[22px] px-5 py-10 sm:px-8 lg:order-2 lg:min-h-0" />
@@ -128,9 +129,9 @@ const FeaturedProject = ({ p, i, onContact }: { p: Project; i: number; onContact
 );
 
 // ── Demais projetos: ilustração grande em cima, explicação embaixo ──
-const ProjectCard = ({ p, i, onContact }: { p: Project; i: number; onContact: Props["onContact"] }) => (
+const ProjectCard = ({ p, i }: { p: Project; i: number }) => (
   <article className="group/card flex h-full flex-col overflow-hidden rounded-[24px] border border-h-line bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-34px_rgba(11,19,36,0.5)]">
-    <VisualStage p={p} className="m-2 h-[280px] rounded-[18px] px-5" />
+    <VisualStage p={p} className="m-2 h-[320px] rounded-[18px] px-5 pb-8 pt-3" />
     <div className="flex flex-1 flex-col px-6 pb-6 pt-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-term text-[12px]" style={{ color: p.accent }}>
@@ -144,41 +145,24 @@ const ProjectCard = ({ p, i, onContact }: { p: Project; i: number; onContact: Pr
       <ProblemSolution p={p} />
       <Tags tags={p.tags} />
       <div className="mt-auto pt-6">
-        <ProjectCta p={p} onContact={onContact} />
+        <ProjectCta p={p} />
       </div>
     </div>
   </article>
 );
 
-const CasesSection = ({ onContact }: Props) => {
+const CasesSection = () => {
   const [featured, ...rest] = projects;
 
   return (
-    <section id="cases" className="py-20 md:py-28">
+    <section id="produtos" className="py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="flex items-center gap-2 font-term text-[12px] tracking-[0.18em] text-h-blue">
-              <span className="h-px w-6 bg-h-blue" />
-              PORTFÓLIO
-            </p>
-            <h2 className="mt-4 font-editorial text-[clamp(2.1rem,4.4vw,3.4rem)] font-semibold leading-[1.05] text-h-ink">
-              <SplitText text="Projetos que já estão rodando." />
-            </h2>
-            <p className="mt-4 text-[16.5px] leading-relaxed text-h-soft">
-              Sistemas que a Kelmor criou e opera, e projetos sob medida entregues a clientes. Em cada um: qual era o
-              problema e o que construímos.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onContact()}
-            className="group inline-flex shrink-0 items-center gap-1.5 self-start text-[14px] font-semibold text-h-ink md:self-auto"
-          >
-            Falar sobre o seu projeto
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </button>
-        </Reveal>
+        <SectionHeading label="PORTFÓLIO" title="Projetos que já estão rodando.">
+          <p>
+            Não é portfólio de slide: são sistemas que a Kelmor criou, opera e mantém todos os dias — a mesma engenharia que
+            entra no seu projeto. Em cada um: qual era o problema e o que construímos.
+          </p>
+        </SectionHeading>
 
         {/* Legenda das categorias: diz de cara o que é cada tipo de projeto */}
         <Reveal delay={80}>
@@ -206,36 +190,18 @@ const CasesSection = ({ onContact }: Props) => {
 
         <div className="mt-10 space-y-5">
           <Reveal>
-            <FeaturedProject p={featured} i={0} onContact={onContact} />
+            <FeaturedProject p={featured} i={0} />
           </Reveal>
 
           {/* grid-cols-1 (minmax(0,1fr)): impede que um conteúdo largo estique o card além da tela */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {rest.map((p, i) => (
               <Reveal key={p.id} delay={(i % 2) * 120}>
-                <ProjectCard p={p} i={i + 1} onContact={onContact} />
+                <ProjectCard p={p} i={i + 1} />
               </Reveal>
             ))}
           </div>
         </div>
-
-        <Reveal className="mt-5">
-          <button
-            type="button"
-            onClick={() => onContact()}
-            onMouseMove={trackSpotlight}
-            className="h-spot group flex w-full flex-col items-start justify-between gap-3 rounded-[24px] border border-dashed border-h-ink/20 bg-transparent px-6 py-6 text-left transition-colors hover:border-h-blue/50 hover:bg-white/60 sm:flex-row sm:items-center"
-          >
-            <span>
-              <span className="block font-editorial text-[22px] font-semibold text-h-ink">O seu projeto pode ser o próximo.</span>
-              <span className="mt-1 block text-[14.5px] text-h-soft">Conte o problema. A gente mostra o que dá para construir.</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-h-blue">
-              Vamos conversar
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-          </button>
-        </Reveal>
       </div>
     </section>
   );

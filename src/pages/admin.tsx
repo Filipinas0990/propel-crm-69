@@ -24,11 +24,14 @@ const cargoEmoji: Record<string, string> = {
     // Interaesses do formulário da home institucional (gravados na coluna cargo)
     "Automação": "⚙️", "Agente de IA": "🤖", "Aplicação interna": "🗂️",
     "Software sob medida": "🧩", "Diagnóstico gratuito": "🔍", "Ainda não sei": "💬",
+    "Volta pra Casa": "🏡", "Presença Digital Express": "📍", "Reativação de Base": "🔁",
+    "Piloto Kelmor": "🚀", "Projeto sob medida": "🧩", "Kelmor Acompanha": "📈",
 };
 
 const cargos = [
     "Corretor", "Corretor Autônomo", "Gerente de Vendas", "Dono de Imobiliária",
     "Automação", "Agente de IA", "Aplicação interna", "Software sob medida", "Diagnóstico gratuito", "Ainda não sei",
+    "Volta pra Casa", "Presença Digital Express", "Reativação de Base", "Piloto Kelmor", "Projeto sob medida", "Kelmor Acompanha",
 ];
 
 const statusOpcoes = [

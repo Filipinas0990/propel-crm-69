@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowRight, Check, Loader2, Zap } from "lucide-react";
+import { ArrowDown, Check, Loader2, Zap } from "lucide-react";
+import { MainCta } from "./ContactLink";
 import { SplitText } from "./Reveal";
 import { prefersReducedMotion, useCountUp, useIntroReleased, useMounted, wordCount } from "./hooks";
-
-type Props = { onContact: () => void };
 
 const LINE_1 = "Quantas horas o seu time perde";
 const LINE_2 = "no que a IA já faz sozinha?";
 const WORD_STEP = 70;
+
+const seals = ["Diagnóstico gratuito com documento", "Preço fechado antes de começar", "Você fala com quem constrói", "Dados e contas no seu nome"];
 
 // Painel ilustrativo: tarefas que a Kelmor tira da mão do time.
 const autoRows = [
@@ -38,7 +39,7 @@ const capabilities = [
   "Integração com planilhas",
 ];
 
-const HomeHero = ({ onContact }: Props) => {
+const HomeHero = () => {
   // com a abertura na tela, a sequência de entrada espera a cortina subir
   const play = useIntroReleased();
   const mounted = useMounted() && play;
@@ -146,6 +147,9 @@ const HomeHero = ({ onContact }: Props) => {
       <div className="relative mx-auto max-w-6xl px-4 md:px-6">
         {/* treme de leve quando o painel bate no chão */}
         <div className="h-quake mx-auto max-w-5xl text-center" style={{ animationDelay: `${PANEL_LANDS_AT}ms` }}>
+          <p className="h-rise mx-auto mb-6 inline-flex items-center rounded-full border border-h-line bg-white/70 px-4 py-2 text-[13px] font-medium leading-snug text-h-soft md:text-[14px]">
+            Para PMEs que vendem e atendem pelo WhatsApp — em Goiás e em todo o Brasil
+          </p>
           <h1
             className={`font-editorial text-[clamp(2.5rem,6.2vw,4.6rem)] font-semibold leading-[1.03] text-h-ink ${mounted ? "is-in" : ""}`}
           >
@@ -157,31 +161,38 @@ const HomeHero = ({ onContact }: Props) => {
             </span>
           </h1>
           <p
-            className="h-rise mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-h-soft md:text-[19px]"
+            className="h-rise mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-h-soft md:text-[18px]"
             style={{ animationDelay: "650ms" }}
           >
-            A Kelmor desenha, constrói e mantém software, automações e agentes de IA sob medida para tirar o trabalho
-            repetitivo das mãos do seu time.
+            A Kelmor desenha, constrói e mantém software, automações e agentes de IA sob medida para PMEs — começando
+            pequeno: diagnóstico gratuito com documento, primeiro processo em até 30 dias e acompanhamento mensal com
+            relatório. Produto próprio rodando em produção, não só promessa.
           </p>
           <div
             className="h-rise mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6"
             style={{ animationDelay: "780ms" }}
           >
-            <button
-              type="button"
-              onClick={onContact}
-              className="h-shine h-shine-auto group inline-flex items-center gap-2 rounded-full bg-h-blue px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(20,82,176,0.7)] transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-h-bluehover"
-            >
-              Vamos conversar
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </button>
+            <MainCta />
             <a
-              href="#cases"
+              href="#ofertas"
               className="group inline-flex items-center gap-2 text-[15px] font-medium text-h-ink underline decoration-h-ink/25 underline-offset-[6px] transition-colors hover:decoration-h-ink"
             >
-              Veja na prática
+              Ver ofertas e preços
               <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-1" />
             </a>
+          </div>
+          <div className="h-rise" style={{ animationDelay: "880ms" }}>
+            <p className="mt-5 text-[13.5px] text-h-muted">
+              30–45 min de conversa · você recebe o documento com os 3 processos · sem custo e sem compromisso
+            </p>
+            <ul className="mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-x-4 gap-y-3 text-left md:flex md:justify-center md:gap-x-7">
+              {seals.map((t) => (
+                <li key={t} className="flex items-start gap-2 text-[13.5px] font-medium leading-snug text-h-ink">
+                  <Check aria-hidden className="mt-px h-4 w-4 shrink-0 text-h-ok" strokeWidth={2.8} />
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
@@ -343,7 +354,7 @@ const HomeHero = ({ onContact }: Props) => {
           </div>
         </div>
       </div>
-      <div className="h-20 md:h-24" />
+      <div className="h-14 md:h-16" />
     </section>
   );
 };

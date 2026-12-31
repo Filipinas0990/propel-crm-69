@@ -2,14 +2,20 @@ import { useCallback, useEffect, useState } from "react";
 import HomeNavbar from "@/components/home/HomeNavbar";
 import HomeHero from "@/components/home/HomeHero";
 import RetrabalhoSection from "@/components/home/RetrabalhoSection";
+import OffersSection from "@/components/home/OffersSection";
+import AgentsSection from "@/components/home/AgentsSection";
+import GovernanceSection from "@/components/home/GovernanceSection";
 import CasesSection from "@/components/home/CasesSection";
 import BuildSection from "@/components/home/BuildSection";
 import ProcessSection from "@/components/home/ProcessSection";
 import { ForWhoSection, WhySection } from "@/components/home/WhySection";
+import { ProofStrip, SocialProofSection } from "@/components/home/ProofSection";
 import DiagnosticoSection from "@/components/home/DiagnosticoSection";
 import HomeFaq from "@/components/home/HomeFaq";
 import { FinalCta, HomeFooter } from "@/components/home/HomeFooter";
 import ContactModal from "@/components/home/ContactModal";
+import { WhatsAppFab } from "@/components/home/ContactLink";
+import { OpenFormContext } from "@/components/home/contact";
 import type { Interesse } from "@/components/home/content";
 import { getIntro } from "@/components/home/hooks";
 
@@ -20,7 +26,6 @@ import { getIntro } from "@/components/home/hooks";
 const HomePage = () => {
   const [contact, setContact] = useState<{ open: boolean; interesse?: Interesse }>({ open: false });
   const openContact = useCallback((interesse?: Interesse) => setContact({ open: true, interesse }), []);
-  const openGeneral = useCallback(() => openContact(), [openContact]);
   const closeContact = useCallback(() => setContact((c) => ({ ...c, open: false })), []);
 
   // A abertura (index.html) cobre a tela enquanto o site monta por baixo, já com navbar e hero pausados.
@@ -39,27 +44,35 @@ const HomePage = () => {
   }, []);
 
   useEffect(() => {
-    document.title = "Kelmor — Software, automações e IA sob medida";
+    document.title = "Kelmor — Automação, agentes de IA e software sob medida para PMEs | Goiás e todo o Brasil";
   }, []);
 
   return (
-    <div className="home min-h-screen">
-      <HomeNavbar onContact={openGeneral} />
-      <main>
-        <HomeHero onContact={openGeneral} />
-        <RetrabalhoSection />
-        <CasesSection onContact={openContact} />
-        <BuildSection onContact={openContact} />
-        <ProcessSection />
-        <WhySection />
-        <ForWhoSection />
-        <DiagnosticoSection onContact={() => openContact("Diagnóstico gratuito")} />
-        <HomeFaq />
-        <FinalCta onContact={openGeneral} />
-      </main>
-      <HomeFooter onContact={openGeneral} />
-      <ContactModal open={contact.open} initialInteresse={contact.interesse} onClose={closeContact} />
-    </div>
+    <OpenFormContext.Provider value={openContact}>
+      <div className="home min-h-screen">
+        <HomeNavbar />
+        <main>
+          <HomeHero />
+          <ProofStrip />
+          <RetrabalhoSection />
+          <OffersSection />
+          <AgentsSection />
+          <GovernanceSection />
+          <CasesSection />
+          <BuildSection />
+          <ProcessSection />
+          <WhySection />
+          <SocialProofSection />
+          <ForWhoSection />
+          <DiagnosticoSection />
+          <HomeFaq />
+          <FinalCta />
+        </main>
+        <HomeFooter />
+        <WhatsAppFab />
+        <ContactModal open={contact.open} initialInteresse={contact.interesse} onClose={closeContact} />
+      </div>
+    </OpenFormContext.Provider>
   );
 };
 

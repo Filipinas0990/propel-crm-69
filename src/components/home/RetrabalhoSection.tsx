@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import Reveal, { SplitText } from "./Reveal";
+import { MainCta } from "./ContactLink";
 import { prefersReducedMotion, useInView, wordCount } from "./hooks";
 
 type Mode = "sem" | "com";
 
-const TITLE_1 = "Será que a IA é mais eficiente";
-const TITLE_2 = "que o seu atendente?";
+const TITLE_1 = "Seu time não foi contratado";
+const TITLE_2 = "para copiar dado de uma tela para outra.";
 
-const chips = ["Menos digitação", "Sistemas conversando", "Dados que batem"];
+const chips = ["Menos digitação", "Sistemas conversando", "Dados que batem", "Nenhum lead sem resposta"];
 
 const orders = [
   { id: "#2041", item: "3× A20" },
@@ -93,6 +94,10 @@ const RetrabalhoSection = () => {
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 md:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <Reveal>
+            <p className="mb-4 flex items-center gap-2 font-term text-[12px] tracking-[0.18em] text-h-okdark">
+              <span aria-hidden className="h-px w-6 bg-current" />
+              ONDE O TEMPO SOME
+            </p>
             <h2 className="font-editorial text-[clamp(2.2rem,4.2vw,3.25rem)] font-semibold leading-[1.04]">
               <span className="block">
                 <SplitText text={TITLE_1} />
@@ -101,10 +106,17 @@ const RetrabalhoSection = () => {
                 <SplitText text={TITLE_2} delay={wordCount(TITLE_1) * 55 + 60} />
               </span>
             </h2>
-            <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-white/70">
-              O pedido chega no WhatsApp, alguém copia para a planilha e depois lança no sistema. Cada passagem toma tempo
-              do time e abre espaço para erro. A Kelmor conecta essas etapas.
-            </p>
+            <div className="mt-6 max-w-lg space-y-4 text-[16.5px] leading-relaxed text-white/70">
+              <p>
+                O pedido chega no WhatsApp, alguém copia para a planilha e depois lança no sistema. O orçamento fica sem
+                retorno porque ninguém lembrou do follow-up. O lead das 22h só é respondido às 9h — depois do concorrente.
+                Cada passagem manual toma tempo do time e abre espaço para erro.
+              </p>
+              <p>
+                A Kelmor conecta essas etapas: o dado entra uma vez e anda sozinho entre WhatsApp, planilha, ERP e e-mail —
+                com uma pessoa aprovando o que é sensível.
+              </p>
+            </div>
             <ul className="h-stagger mt-8 flex flex-wrap gap-2.5">
               {chips.map((c, i) => (
                 <li
@@ -117,6 +129,9 @@ const RetrabalhoSection = () => {
                 </li>
               ))}
             </ul>
+            <div className="mt-9">
+              <MainCta light />
+            </div>
           </Reveal>
 
           <Reveal delay={120}>

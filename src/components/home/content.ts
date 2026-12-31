@@ -1,22 +1,31 @@
 import {
   Bot,
   Building2,
+  CalendarCheck,
+  ChartColumn,
   Code2,
+  FileCog,
   Headphones,
-  LayoutDashboard,
+  House,
+  LineChart,
+  MapPin,
   MessageCircle,
+  Receipt,
+  RefreshCw,
+  Rocket,
   Search,
-  Workflow,
+  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 
 // ── Navegação ────────────────────────────────────────────────
 // `id` precisa bater com o id da <section> correspondente na HomePage.
 export const navLinks = [
-  { id: "inicio", label: "Início" },
-  { id: "cases", label: "Portfólio" },
-  { id: "solucoes", label: "Soluções" },
-  { id: "processo", label: "Como funciona" },
+  { id: "ofertas", label: "Ofertas" },
+  { id: "agentes", label: "Agentes" },
+  { id: "produtos", label: "Produtos" },
+  { id: "como-funciona", label: "Como funciona" },
+  { id: "faq", label: "FAQ" },
 ] as const;
 
 export type Product = { name: string; desc: string; href: string; icon: LucideIcon };
@@ -31,12 +40,15 @@ export const products: Product[] = [
 // ── Formulário de contato ────────────────────────────────────
 // O valor escolhido é gravado na coluna `cargo` da tabela `leads`
 // (mesma tabela das landings de produto), para aparecer no /admin.
+// Ao mudar um valor aqui, atualize também a lista `cargos` em src/pages/admin.tsx.
 export const interesses = [
-  { valor: "Automação", icon: Workflow },
-  { valor: "Agente de IA", icon: Bot },
-  { valor: "Aplicação interna", icon: LayoutDashboard },
-  { valor: "Software sob medida", icon: Code2 },
   { valor: "Diagnóstico gratuito", icon: Search },
+  { valor: "Volta pra Casa", icon: House },
+  { valor: "Presença Digital Express", icon: MapPin },
+  { valor: "Reativação de Base", icon: RefreshCw },
+  { valor: "Piloto Kelmor", icon: Rocket },
+  { valor: "Projeto sob medida", icon: Code2 },
+  { valor: "Kelmor Acompanha", icon: LineChart },
   { valor: "Ainda não sei", icon: MessageCircle },
 ] as const;
 
@@ -67,8 +79,8 @@ export type Project = {
   /** Fundo claro da área da ilustração */
   tint: string;
   link?: { label: string; href: string };
-  /** Sem link: o botão abre o contato já com este interesse */
-  interesse?: Interesse;
+  /** Sem link: true = mensagem cita o produto; senão, mensagem de projeto sob medida */
+  askProduct?: boolean;
 };
 
 export const projects: Project[] = [
@@ -107,7 +119,6 @@ export const projects: Project[] = [
     tags: ["Ranking de gestores", "Campanhas", "Reuniões", "Banco de imagens"],
     accent: "#0f9d6b",
     tint: "#e4f5ee",
-    interesse: "Aplicação interna",
   },
   {
     id: "api",
@@ -116,11 +127,10 @@ export const projects: Project[] = [
     title: "API de WhatsApp própria",
     summary: "A conexão de WhatsApp que roda por baixo dos nossos produtos.",
     problem: "Depender de intermediários para enviar e receber mensagens, sem controle sobre a conexão.",
-    solution: "Conexão própria, operada pela Kelmor em cluster Kubernetes, que pode ser ligada aos seus sistemas.",
-    tags: ["Infra própria", "Kubernetes", "Integrável"],
+    solution: "Conexão de WhatsApp nossa, operada por nós e ligada ao seu sistema — sem intermediário no meio.",
+    tags: ["Conexão própria", "Operada pela Kelmor", "Ligável ao seu sistema"],
     accent: "#6d4ee0",
     tint: "#efebfd",
-    interesse: "Software sob medida",
   },
   {
     id: "desktop",
@@ -132,94 +142,263 @@ export const projects: Project[] = [
     tags: ["Windows", "Linux", "Mesmo login"],
     accent: "#c2700a",
     tint: "#fbf1e1",
-    interesse: "Software sob medida",
+    askProduct: true,
   },
 ];
 
-// ── Soluções ("O que podemos construir") ─────────────────────
-export const solutions: {
+// ── Ofertas ("Por onde começar") ─────────────────────────────
+// Preços e prazos confirmados em 31/12/2026.
+// Os mesmos valores aparecem na resposta "Quanto custa?" do FAQ, no fim deste arquivo.
+export type Offer = {
+  /** id do card na página: #oferta-<id> */
+  id: "diagnostico" | "presenca" | "reativacao" | "volta" | "piloto" | "projeto" | "acompanha";
   title: string;
-  sub: string;
-  desc: string;
+  sub?: string;
+  price: string;
+  term: string;
+  pitch: string;
   bullets: string[];
-  ideal: string;
-  interesse: Interesse;
-}[] = [
+  cta: string;
+  featured?: boolean;
+};
+
+export const offers: Offer[] = [
   {
-    title: "Automação",
-    sub: "integra o que você já usa",
-    desc: "Tiramos do time as tarefas que se repetem todo dia e fazemos seus sistemas conversarem entre si.",
+    id: "diagnostico",
+    title: "Diagnóstico Kelmor",
+    price: "Grátis para PMEs",
+    term: "conversa de 30–45 min",
+    pitch: "Você sai sabendo onde a automação paga a conta primeiro — e quanto custa começar.",
     bullets: [
-      "Pedidos e cadastros que chegam pelo WhatsApp lançados direto no sistema",
-      "Integração entre ERP, planilhas e sistemas que não têm conector pronto",
-      "Leitura de documentos (NF-e, boletos, contratos) para preencher sistemas",
-      "Relatórios e alertas enviados no WhatsApp ou por e-mail, na hora certa",
+      "Documento com os 3 processos de maior retorno",
+      "Custo estimado do jeito atual",
+      "Preço fechado do primeiro passo (e o que não vale automatizar agora)",
     ],
-    ideal: "quem perde horas copiando dados de uma tela para outra",
-    interesse: "Automação",
+    cta: "Pedir meu diagnóstico gratuito",
   },
   {
-    title: "Agente de IA",
-    sub: "atende, qualifica e agenda",
-    desc: "Um agente treinado com as regras do seu negócio, que conversa com clientes no WhatsApp e passa para o time só o que precisa de gente.",
+    id: "presenca",
+    title: "Presença Digital Express",
+    price: "R$ 297",
+    term: "até 48h úteis",
+    pitch: "Seu Google e seu Instagram prontos para quem clicar virar conversa no WhatsApp.",
     bullets: [
-      "Pré-atendimento 24h no WhatsApp, com o tom da sua marca",
-      "Qualificação de leads com as perguntas do seu processo comercial",
-      "Agendamento de visitas, reuniões e serviços direto na agenda",
-      "Transferência para um humano com o histórico completo da conversa",
+      "Google Meu Negócio completo (categoria, horário, fotos, link de WhatsApp)",
+      "Bio reescrita, destaques organizados e link direto de conversa",
+      "Checklist de antes/depois + 1 rodada de ajuste",
     ],
-    ideal: "quem recebe mais mensagens do que consegue responder a tempo",
-    interesse: "Agente de IA",
+    cta: "Quero a Presença Express",
   },
   {
-    title: "Aplicação interna",
-    sub: "painel do jeito do seu time",
-    desc: "Painéis e ferramentas internas que substituem planilhas espalhadas e mostram a operação de verdade.",
+    id: "reativacao",
+    title: "Reativação de Base",
+    price: "R$ 497 + mensagens",
+    term: "até 7 dias",
+    pitch: "Uma campanha para chamar de volta quem já pediu orçamento e não fechou.",
     bullets: [
-      "Kanban de vendas, pedidos ou atendimentos",
-      "Painéis de indicadores e ranking de equipe",
-      "Controle financeiro, comissões e metas",
-      "Acesso por perfil: cada pessoa vê o que precisa",
+      "Base organizada e limpa (só quem já foi seu cliente ou pediu orçamento)",
+      "Mensagem escrita para o seu nicho e aprovada por você antes do envio",
+      "Relatório: quantos responderam e quais conversas estão quentes",
     ],
-    ideal: "quem gerencia a operação em planilhas e grupos de WhatsApp",
-    interesse: "Aplicação interna",
+    cta: "Quero reativar minha base",
   },
   {
-    title: "Software sob medida",
-    sub: "da ideia ao produto",
-    desc: "Quando o problema pede um sistema novo, construímos do zero, com você acompanhando cada entrega.",
+    id: "volta",
+    title: "Volta pra Casa",
+    sub: "Presença Express + Reativação de Base",
+    price: "R$ 697",
+    term: "7 dias · sem mensalidade",
+    pitch: "A gente arruma a casa digital e chama a base de volta — em 7 dias, com preço fechado e relatório do que voltou.",
     bullets: [
-      "Produto digital para vender aos seus clientes (SaaS)",
-      "Aplicativo web, desktop ou mobile",
-      "Portal para clientes, parceiros ou fornecedores",
-      "Integração com pagamentos, notas fiscais e WhatsApp",
+      "Google e Instagram arrumados em até 48h",
+      "Campanha de reativação com relatório no dia 7",
+      "Avulsos sairiam R$ 794",
     ],
-    ideal: "quem tem uma ideia ou um processo que nenhum sistema pronto resolve",
-    interesse: "Software sob medida",
+    cta: "Quero o Volta pra Casa",
+    featured: true,
+  },
+  {
+    id: "piloto",
+    title: "Piloto Kelmor",
+    sub: "primeiro processo em 30 dias",
+    price: "a partir de R$ 1.500",
+    term: "fluxo simples · agente de WhatsApp completo a partir de R$ 4.000",
+    pitch: "Um processo, uma meta, preço fechado. Você sabe o resultado antes de investir mais.",
+    bullets: [
+      "Um agente ou automação em produção, ligado ao que você já usa",
+      "Meta combinada antes, por escrito, e relatório meta × resultado",
+      "Treinamento do time, manual simples e 30 dias de ajustes inclusos",
+    ],
+    cta: "Quero começar pelo Piloto",
+  },
+  {
+    id: "projeto",
+    title: "Projeto sob medida",
+    price: "a partir de R$ 7.900",
+    term: "sistema · primeira versão típica em 4–8 semanas",
+    pitch: "Da automação de uma tarefa a um produto inteiro, construído para o seu jeito de trabalhar.",
+    bullets: [
+      "Escopo, prazo e investimento definidos antes de qualquer linha de código",
+      "Entregas curtas: você testa, opina e acompanha",
+      "Treinamento, manual e contas/dados no nome da sua empresa",
+    ],
+    cta: "Falar sobre meu projeto",
+  },
+  {
+    id: "acompanha",
+    title: "Kelmor Acompanha",
+    sub: "mensalidade com relatório",
+    price: "a partir de R$ 390/mês",
+    term: "sem fidelidade forçada",
+    pitch: "A gente não entrega e some: todo mês você vê o número e a gente ajusta.",
+    bullets: [
+      "Monitoramento, ajustes e suporte no WhatsApp",
+      "Relatório mensal de resultado + reunião curta para decidir o próximo passo",
+      "Níveis conforme a operação: Essencial a partir de R$ 390/mês · Operação a partir de R$ 1.200/mês · Agente R$ 1.900–3.500/mês",
+    ],
+    cta: "Quero o acompanhamento mensal",
+  },
+];
+
+// ── Agentes por função ───────────────────────────────────────
+export const agents: { name: string; icon: LucideIcon; desc: string; connected: string; approval: string; result: string }[] = [
+  {
+    name: "Agente de Vendas",
+    icon: TrendingUp,
+    desc: "Recebe o lead no WhatsApp, responde na hora (inclusive fora do horário), qualifica, faz follow-up de orçamento parado e entrega a conversa quente para o seu vendedor fechar.",
+    connected: "WhatsApp + CRM/pipeline",
+    approval: "desconto fora da tabela, condição especial e fechamento — quem fecha é gente.",
+    result: "nenhum lead sem resposta, nenhum orçamento esquecido.",
+  },
+  {
+    name: "Agente de Atendimento",
+    icon: Headphones,
+    desc: "Responde dúvidas frequentes, informa status de pedido ou serviço, envia documento e resolve o repetitivo em segundos, 24h.",
+    connected: "WhatsApp, e-mail e chat do site, numa caixa de entrada única",
+    approval: "reclamação, exceção e qualquer caso fora do roteiro — vai para o seu time com o histórico junto.",
+    result: "cliente respondido na hora e time livre do copia-e-cola.",
+  },
+  {
+    name: "Agente de Agendamento",
+    icon: CalendarCheck,
+    desc: "Agenda, confirma, lembra e remarca compromissos pelo WhatsApp, direto na sua agenda.",
+    connected: "WhatsApp + agenda/sistema da empresa",
+    approval: "encaixe fora da grade, cancelamento com regra especial e conflito de agenda.",
+    result: "agenda cheia sem o time confirmando um por um no telefone.",
+  },
+  {
+    name: "Agente de Cobrança",
+    icon: Receipt,
+    desc: "Avisa vencimento, envia boleto/Pix, lembra quem atrasou com tom educado e registra promessa de pagamento.",
+    connected: "WhatsApp e e-mail + financeiro/ERP ou planilha",
+    approval: "negociação, desconto e parcelamento — o agente cobra o combinado; quem negocia é gente.",
+    result: "menos inadimplência por esquecimento, sem o financeiro gastar o dia cobrando na mão.",
+  },
+  {
+    name: "Agente de Operações (Backoffice)",
+    icon: FileCog,
+    desc: "Tira o trabalho invisível das costas do time: lê documentos, lança dados e faz os sistemas conversarem.",
+    connected: "WhatsApp, e-mail, planilhas, ERP e sistemas da empresa",
+    approval: "lançamento acima do valor combinado, divergência de documento e exceção de processo.",
+    result: "fim da digitação repetida — pedido do WhatsApp direto no sistema, NF-e e boleto lidos e lançados, extrato conciliado.",
+  },
+  {
+    name: "Agente de Gestão",
+    icon: ChartColumn,
+    desc: "Entrega o número pronto para o dono, sem abrir sistema nem pedir relatório para ninguém.",
+    connected: "WhatsApp do gestor, e-mail e painel web",
+    approval: "nada — ele informa e alerta; a decisão continua sendo do gestor. Acesso ao número só para quem você autorizar.",
+    result: "você enxerga a operação todo dia: vendas, ranking de lojas/gestores e alerta quando um número sai do normal.",
+  },
+];
+
+// ── Controle e segurança ─────────────────────────────────────
+export const guarantees = [
+  { title: "Decisão sensível passa por gente", desc: "desconto, negociação, reclamação e exceção são aprovados pela sua equipe antes de qualquer resposta." },
+  { title: "Tudo fica no histórico", desc: "cada conversa e cada lançamento do agente podem ser conferidos depois." },
+  { title: "Acesso só ao necessário", desc: "por perfil, com tratamento conforme a LGPD." },
+  { title: "Dados e contas no seu nome", desc: "você não fica refém — a mensalidade é sem fidelidade forçada e o histórico continua seu." },
+];
+
+// ── Frentes ("O que podemos construir") ──────────────────────
+export const fronts = [
+  {
+    title: "Automação de Processos",
+    desc: "Tiramos do time as tarefas que se repetem todo dia e fazemos seus sistemas conversarem entre si: pedido do WhatsApp lançado direto no sistema, follow-up automático, leitura de NF-e, boletos e contratos, relatórios e alertas na hora certa.",
+    ideal: "quem perde horas copiando dados de uma tela para outra.",
+  },
+  {
+    title: "Agentes de IA por Função",
+    desc: "Agentes sob medida de Vendas, Atendimento, Agendamento, Cobrança, Operações e Gestão, treinados no seu negócio e com aprovação humana no que é sensível.",
+    ideal: "quem recebe mais mensagem do que consegue responder a tempo.",
+  },
+  {
+    title: "Software Sob Medida",
+    desc: "Sistema, CRM, painel ou produto digital construído para o seu jeito de trabalhar — escopo, prazo e investimento definidos antes de qualquer linha de código.",
+    ideal: "quem tem uma ideia de produto/sistema para tirar do papel ou usa ferramenta que não se adapta.",
+  },
+  {
+    title: "Integrações e APIs",
+    desc: "Conectamos o que você já tem: WhatsApp, ERP, planilhas, e-mail e sistemas sem conector pronto. Antes de propor sistema novo, fazemos os atuais conversarem.",
+    ideal: "quem tem sistema bom, mas isolado — e o time fazendo a ponte na mão.",
+  },
+  {
+    title: "Dados, Painéis e Relatórios",
+    desc: "O número da operação pronto, na tela certa e na hora certa: painel de indicadores, ranking de gestores e lojas, relatório no WhatsApp do gestor e alerta quando algo sai do normal.",
+    ideal: "dono de rede, franquia ou operação com mais de uma unidade, que hoje depende de planilha e grupo de WhatsApp.",
+  },
+  {
+    title: "Atendimento e CRM (produtos Kelmor)",
+    desc: "Produtos próprios em produção, prontos para usar e adaptáveis: CRM para imobiliárias, atendimento multicanal numa caixa só e app desktop para o time atender o dia inteiro.",
+    ideal: "imobiliárias e qualquer empresa que atende em vários canais e perde o histórico no caminho.",
+  },
+  {
+    title: "Sustentação e Evolução (Kelmor Acompanha)",
+    desc: "Manter rodando, ajustar e melhorar todo mês, com relatório de resultado e reunião curta — sem fidelidade forçada.",
+    ideal: "todo cliente com agente, automação ou sistema em produção que não quer ser abandonado depois da entrega.",
+  },
+  {
+    title: "Treinamento e Autonomia",
+    desc: "Entregamos com o seu time sabendo usar: treinamento na entrega, manual simples, 30 dias de ajustes inclusos e contas/dados no nome da sua empresa.",
+    ideal: "toda entrega Kelmor — faz parte do pacote, não é extra escondido.",
   },
 ];
 
 // ── Como funciona ────────────────────────────────────────────
 export const steps = [
-  { title: "Você conta o problema", desc: "Pode ser uma ideia, uma planilha que ninguém aguenta mais ou uma tarefa que toma horas do time." },
-  { title: "Desenhamos a solução", desc: "Entendemos o processo e definimos escopo, prazo e investimento antes de qualquer linha de código." },
-  { title: "Construímos com você", desc: "Entregas curtas e frequentes: você testa, opina e acompanha a evolução de perto." },
-  { title: "Entregamos e seguimos junto", desc: "Colocamos em uso, ajustamos com o time e acompanhamos os primeiros ciclos." },
+  {
+    title: "Diagnóstico (30–45 min, gratuito)",
+    desc: "Você conta onde o trabalho trava.",
+    get: "documento com os 3 processos de maior retorno, o custo do jeito atual e o preço fechado do primeiro passo.",
+  },
+  {
+    title: "Primeiro passo com preço fechado",
+    desc: "Volta pra Casa em 7 dias ou Piloto de um processo em até 30 dias, com meta combinada antes.",
+    get: "resultado medido e relatório — se não bater a meta, você sabe antes de investir mais.",
+  },
+  {
+    title: "Kelmor Acompanha (mensal, sem fidelidade forçada)",
+    desc: "Monitoramento, ajustes, suporte no WhatsApp e relatório mensal de resultado, com reunião curta para decidir o próximo processo.",
+    get: "o número, todo mês, sem precisar pedir.",
+  },
 ];
 
 // ── Por que a Kelmor ─────────────────────────────────────────
 export const reasons = [
   { title: "Usamos o que construímos", desc: "Nosso CRM e nossa conexão de WhatsApp rodam em produção todos os dias, com clientes reais. Você recebe a mesma engenharia." },
-  { title: "Feito para o Brasil", desc: "WhatsApp como canal principal, PIX, nota fiscal, LGPD e sistemas nacionais: a realidade do seu negócio é o ponto de partida." },
+  { title: "Feito para o Brasil", desc: "WhatsApp como canal principal, Pix, nota fiscal, LGPD e sistemas nacionais: a realidade do seu negócio é o ponto de partida." },
   { title: "Você fala com quem constrói", desc: "Sem camadas de atendimento. Quem entende o seu processo é quem escreve o código e responde suas mensagens." },
 ];
 
 // ── Para quem ────────────────────────────────────────────────
-export const fitChecks = [
-  "Seu time gasta horas por semana copiando informação entre WhatsApp, planilha e sistema.",
-  "Você recebe mais mensagens do que consegue responder a tempo.",
-  "Tem uma ideia de produto ou sistema e quer tirá-la do papel.",
-  "Usa uma ferramenta pronta que não se adapta ao seu jeito de trabalhar.",
+// Cada dor aponta para o card da oferta que a resolve (#oferta-<id>).
+export const fitChecks: { text: string; step: string; offer: Offer["id"] }[] = [
+  { text: "Seu time gasta horas por semana copiando informação entre WhatsApp, planilha e sistema.", step: "Agente de Operações, no Piloto", offer: "piloto" },
+  { text: "Você recebe mais mensagens do que consegue responder a tempo — e lead fora do horário esfria.", step: "Agente de Vendas ou de Atendimento, no Piloto", offer: "piloto" },
+  { text: "Tem cliente antigo e orçamento parado que ninguém chamou de volta.", step: "Volta pra Casa, em 7 dias", offer: "volta" },
+  { text: "Seu Google e seu Instagram estão largados e quem clica não vira conversa.", step: "Presença Digital Express, em 48h", offer: "presenca" },
+  { text: "Tem uma ideia de produto ou sistema e quer tirá-la do papel.", step: "Projeto sob medida", offer: "projeto" },
+  { text: "Usa uma ferramenta pronta que não se adapta ao seu jeito de trabalhar.", step: "Diagnóstico gratuito para mapear a troca", offer: "diagnostico" },
 ];
 
 export const arrivalMoments = [
@@ -228,30 +407,53 @@ export const arrivalMoments = [
   "Com um sistema que já existe e precisa evoluir ou ser integrado.",
 ];
 
+export const notForYou = [
+  "Você quer uma ferramenta pronta para configurar sozinho, sem ninguém construindo junto. A Kelmor é serviço sob medida, não assinatura de plataforma.",
+  "Você espera garantia de venda. A gente entrega campanha, agente e relatório — e mede o resultado com você. Fechar a venda continua sendo da sua empresa.",
+  "Sua empresa não tem processo repetitivo nem atendimento pelo WhatsApp. Nesse caso, o diagnóstico vai te dizer isso com todas as letras — e tudo bem.",
+];
+
 // ── FAQ ──────────────────────────────────────────────────────
 export const faqs = [
   {
-    q: "Que tipo de empresa a Kelmor atende?",
-    a: "Pequenas e médias empresas que vendem e atendem pelo WhatsApp, operam com planilhas e sistemas que não conversam entre si, ou querem tirar um produto digital do papel.",
+    q: "Quanto custa?",
+    // mesmos preços e prazos de `offers`
+    a: "Depende do degrau — e você vê a ordem de grandeza antes de falar com a gente: Volta pra Casa R$ 697 em 7 dias; Piloto a partir de R$ 1.500 (fluxo simples) ou R$ 4.000 (agente de WhatsApp completo); sistema sob medida a partir de R$ 7.900; acompanhamento mensal a partir de R$ 390/mês. O número final vai escrito na proposta, com escopo e prazo, antes de começar.",
   },
   {
-    q: "Vocês só fazem sistemas para imobiliárias?",
-    a: "Não. A solução para imobiliárias é um dos nossos produtos. Construímos automações, agentes de IA e sistemas para qualquer segmento.",
+    q: "Vou ter que configurar alguma coisa?",
+    a: "Não. A Kelmor monta, liga nos seus sistemas e treina seu time. Você aprova as regras e o que o agente pode fazer sozinho.",
   },
   {
-    q: "Quanto custa um projeto?",
-    a: "Depende do escopo. Depois da primeira conversa, você recebe uma proposta com escopo, prazo e investimento definidos antes de começarmos.",
+    q: "E se a IA errar ou falar besteira com meu cliente?",
+    a: "Todo agente tem regra, limite e uma pessoa de referência na sua empresa: desconto, negociação, reclamação e exceção passam por gente, e tudo fica registrado no histórico para conferir depois.",
   },
   {
-    q: "Preciso trocar os sistemas que já uso?",
-    a: "Na maioria dos casos, não. O trabalho começa conectando o que você já tem: WhatsApp, planilhas, ERP e e-mail. Só propomos um sistema novo quando ele resolve melhor.",
+    q: "Minha equipe não é boa com tecnologia. É problema?",
+    a: "É o critério do projeto: a solução segue o jeito que seu time já trabalha, com treinamento na entrega, manual simples e 30 dias de ajustes inclusos.",
   },
   {
-    q: "Como fica a segurança dos dados?",
-    a: "Os dados ficam em servidores em nuvem, com acesso controlado por perfil, e o tratamento segue a LGPD.",
+    q: "Preciso trocar de sistema?",
+    a: "Na maioria dos casos, não. Começamos conectando o que você já tem — WhatsApp, planilhas, ERP e e-mail. Só propomos sistema novo quando ele resolve melhor.",
   },
   {
-    q: "E depois da entrega?",
-    a: "Acompanhamos o uso, ajustamos o que for preciso e seguimos disponíveis para evoluções. As condições de suporte ficam descritas na proposta.",
+    q: "O sistema e os dados ficam com quem?",
+    a: "Com você: contas e dados no nome da sua empresa, histórico acessível e mensalidade sem fidelidade forçada. Você continua no Acompanha porque quer, não porque ficou refém.",
+  },
+  {
+    q: "Vocês atendem só imobiliárias?",
+    a: "Não. Imobiliária é um dos nossos produtos em produção. Construímos automações, agentes e sistemas para qualquer PME que vende e atende pelo WhatsApp.",
+  },
+  {
+    q: "Quanto tempo leva para ver resultado?",
+    a: "Volta pra Casa: 7 dias, com relatório. Piloto: até 30 dias, com meta combinada antes. Sistema sob medida: primeira versão típica em 4–8 semanas, com entregas curtas no caminho.",
+  },
+  {
+    q: "E a LGPD?",
+    a: "Acesso só ao necessário, por perfil, histórico do que o agente fez e tratamento conforme a LGPD. Campanha de reativação só para quem já foi seu cliente ou pediu orçamento, com saída fácil (“responda SAIR”).",
+  },
+  {
+    q: "Depois da entrega, vocês somem?",
+    a: "Não. Toda entrega inclui treinamento, manual e 30 dias de ajustes. Depois, o Kelmor Acompanha mantém tudo rodando com monitoramento, suporte no WhatsApp e relatório mensal de resultado — sem fidelidade forçada.",
   },
 ];

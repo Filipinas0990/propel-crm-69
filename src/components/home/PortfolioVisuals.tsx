@@ -3,7 +3,7 @@ import type { Project } from "./content";
 
 /*
  * Ilustrações do portfólio: mini-telas desenhadas em HTML/CSS (sem prints), uma por projeto.
- * Nomes e valores são de exemplo — o card mostra "ilustração" para deixar isso claro.
+ * Nomes e valores são de exemplo — o card mostra "Tela ilustrativa" para deixar isso claro.
  */
 
 const shadow = "shadow-[0_22px_48px_-22px_rgba(11,19,36,0.45)] ring-1 ring-black/[0.06]";

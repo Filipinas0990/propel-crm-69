@@ -1,19 +1,13 @@
-import { Check } from "lucide-react";
-import Reveal, { SplitText } from "./Reveal";
-import { arrivalMoments, fitChecks, reasons } from "./content";
+import { ArrowRight, Check, X } from "lucide-react";
+import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
+import { arrivalMoments, fitChecks, notForYou, reasons } from "./content";
 import { trackSpotlight } from "./hooks";
 
 export const WhySection = () => (
   <section className="py-20 md:py-28">
     <div className="mx-auto max-w-6xl px-4 md:px-6">
-      <Reveal className="max-w-2xl">
-        <h2 className="font-editorial text-[clamp(2.1rem,4.4vw,3.4rem)] font-semibold leading-[1.05] text-h-ink">
-          <SplitText text="Por que a Kelmor" />
-        </h2>
-        <p className="mt-4 text-[16.5px] leading-relaxed text-h-soft">
-          Três motivos para confiar o seu processo a quem opera tecnologia todos os dias.
-        </p>
-      </Reveal>
+      <SectionHeading label="POR QUE A KELMOR" title="Três motivos para confiar o seu processo a quem opera tecnologia todos os dias." />
 
       <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-h-line bg-h-line md:grid-cols-3">
         {reasons.map((r, i) => (
@@ -32,6 +26,25 @@ export const WhySection = () => (
           </Reveal>
         ))}
       </ol>
+
+      {/* Fundador. Falta a foto real (a mesma do Instagram), ao lado do texto. */}
+      <Reveal className="mt-5 rounded-[24px] bg-white p-7 ring-1 ring-h-line md:p-12">
+        <div className="mx-auto max-w-3xl space-y-4 text-[16.5px] leading-relaxed text-h-soft">
+          <p className="font-editorial text-[clamp(1.5rem,2.6vw,2rem)] font-semibold leading-tight text-h-ink">
+            Eu sou o Filipe Oliveira, fundador da Kelmor.
+          </p>
+          <p>
+            Eu construo software e automação para empresas pararem de perder tempo — e cliente — com trabalho repetitivo. Os
+            produtos que você viu nesta página são meus: eu criei, eu opero e eu mantenho. Quando a sua empresa contrata a
+            Kelmor, é comigo que você fala do diagnóstico à entrega — sem telefone sem fio e sem ser jogado de setor em
+            setor.
+          </p>
+          <p>
+            A Kelmor atende de Goiás para todo o Brasil, pelo WhatsApp e por chamada. Se fizer sentido para a sua empresa, o
+            primeiro passo é uma conversa de 30 minutos — e o documento do diagnóstico fica seu, feche comigo ou não.
+          </p>
+        </div>
+      </Reveal>
     </div>
   </section>
 );
@@ -39,21 +52,23 @@ export const WhySection = () => (
 export const ForWhoSection = () => (
   <section className="bg-white py-20 md:py-28">
     <div className="mx-auto max-w-5xl px-4 md:px-6">
-      <Reveal>
-        <h2 className="font-editorial text-[clamp(2.1rem,4.4vw,3.4rem)] font-semibold leading-[1.05] text-h-ink">
-          <SplitText text="Para quem quer parar de fazer no braço" />
-        </h2>
-      </Reveal>
+      <SectionHeading title="Para quem quer parar de fazer no braço" />
       <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-14">
         <Reveal>
           <h3 className="text-[15px] font-semibold text-h-ink">Faz sentido para você se…</h3>
           <ul className="h-stagger mt-5 space-y-4">
-            {fitChecks.map((t, i) => (
-              <li key={t} style={{ "--i": i } as React.CSSProperties} className="flex gap-3 text-[15px] leading-relaxed text-h-soft">
+            {fitChecks.map(({ text, step, offer }, i) => (
+              <li key={text} style={{ "--i": i } as React.CSSProperties} className="flex gap-3 text-[15px] leading-relaxed text-h-soft">
                 <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-h-ok/10 text-h-ok">
                   <Check className="h-3 w-3" strokeWidth={3} />
                 </span>
-                {t}
+                <span>
+                  {text}{" "}
+                  <a href={`#oferta-${offer}`} className="block font-semibold text-h-blue hover:underline">
+                    <ArrowRight aria-hidden className="mr-1 inline h-3.5 w-3.5 align-[-2px]" />
+                    {step}
+                  </a>
+                </span>
               </li>
             ))}
           </ul>
@@ -73,6 +88,18 @@ export const ForWhoSection = () => (
           </p>
         </Reveal>
       </div>
+
+      <Reveal className="mt-12 rounded-[24px] bg-h-paper p-6 md:p-8">
+        <h3 className="text-[15px] font-semibold text-h-ink">Não é para você se…</h3>
+        <ul className="mt-5 grid gap-5 md:grid-cols-3 md:gap-8">
+          {notForYou.map((t) => (
+            <li key={t} className="flex gap-3 text-[14.5px] leading-relaxed text-h-soft">
+              <X aria-hidden className="mt-1 h-4 w-4 shrink-0 text-h-warn" strokeWidth={2.6} />
+              {t}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </div>
   </section>
 );
